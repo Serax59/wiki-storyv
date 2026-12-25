@@ -1,0 +1,5 @@
+# Caddy met le HTTPS en place tout seul (certificat gratuit Let's Encrypt).
+wiki.storyv.fr {
+	encode gzip
+	reverse_proxy localhost:3100
+}
