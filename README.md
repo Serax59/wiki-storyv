@@ -1,6 +1,6 @@
 # Wiki Story V
 
-Le site et wiki du serveur RP Story V : https://wiki.storyv.fr/
+Le site et wiki du serveur RP Story V : https://wiki.storyvrp.fr/
 
 Fait avec React (Next.js) et Motion pour les animations. Le site se republie tout seul à chaque modification sur `main` (1 à 2 minutes).
 
@@ -29,9 +29,9 @@ Images attendues :
 `lib/site.ts` : lien Discord, date d'ouverture (compte à rebours), FAQ.
 
 ## Pour le bot Discord
-- Liste des pages : `https://wiki.storyv.fr/sitemap.xml`
-- Index de recherche complet : `https://wiki.storyv.fr/search/search_index.json`
-- Règlement : `https://wiki.storyv.fr/wiki/reglement/`
+- Liste des pages : `https://wiki.storyvrp.fr/sitemap.xml`
+- Index de recherche complet : `https://wiki.storyvrp.fr/search/search_index.json`
+- Règlement : `https://wiki.storyvrp.fr/wiki/reglement/`
 
 ## En local
 `npm install` puis `npm run dev` et ouvrir http://localhost:3000/

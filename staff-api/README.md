@@ -1,4 +1,4 @@
-# Wiki Story V sur le VPS (wiki.storyv.fr) + Espace staff
+# Wiki Story V sur le VPS (wiki.storyvrp.fr) + Espace staff
 
 Ce dossier contient un petit serveur Node (sans dépendance) qui :
 
@@ -10,7 +10,7 @@ et le VPS récupère la nouvelle version : la page est en ligne en 2 à 3 minute
 
 ## 1. Le nom de domaine
 
-Chez ton registrar (là où tu as acheté `storyv.fr`), ajoute un enregistrement DNS :
+Chez ton registrar (là où tu as acheté `storyvrp.fr`), ajoute un enregistrement DNS :
 
 | Type | Nom  | Valeur              |
 |------|------|---------------------|
@@ -33,7 +33,7 @@ notepad .env
 
 - **DISCORD_CLIENT_ID / DISCORD_CLIENT_SECRET** : Discord Developer Portal → application « Story V - Support »
   → OAuth2. Copie le Client ID et le Client Secret. Dans **Redirects**, ajoute exactement
-  `https://wiki.storyv.fr/api/callback`.
+  `https://wiki.storyvrp.fr/api/callback`.
 - **GITHUB_TOKEN** : GitHub → Settings → Developer settings → Fine-grained tokens → Generate new token.
   Repository access : *Only select repositories* → `wiki-storyv`. Permissions : **Contents : Read and write**.
 - **SESSION_SECRET** : une longue phrase au hasard (40 caractères ou plus).
@@ -67,5 +67,5 @@ au lieu d'installer Caddy.
 
 ## Vérifier
 
-- `https://wiki.storyv.fr` affiche le wiki ;
-- `https://wiki.storyv.fr/staff/` → « Se connecter avec Discord » → la liste des pages.
+- `https://wiki.storyvrp.fr` affiche le wiki ;
+- `https://wiki.storyvrp.fr/staff/` → « Se connecter avec Discord » → la liste des pages.
