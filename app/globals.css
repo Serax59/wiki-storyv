@@ -461,6 +461,9 @@
 
 @property --fondu { syntax: '<length>'; inherits: false; initial-value: 0px; }
 @keyframes fondu { from { --fondu: 48px; } to { --fondu: 0px; } }
+::view-transition { pointer-events: none; }
+::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation-duration: 240ms; }
+.entete { view-transition-name: entete; }
 @keyframes griffer { from { clip-path: polygon(0 0, 0 0, 0 0); } to { clip-path: polygon(0 0, 200% 0, 0 200%); } }
 @keyframes poser { from { transform: translateY(26px) rotate(5deg); } }
 @keyframes pencher { to { translate: 0 28px; rotate: 7deg; } }

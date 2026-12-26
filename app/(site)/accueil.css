@@ -1,11 +1,10 @@
 .ouverture { display: flex; flex-direction: column; min-height: min(100svh, 78rem); }
-.heros { --dx: 0; --dy: 0; --glisse: 900ms var(--courbe); flex: 1; display: grid; }
-.heros > picture > .fond__vagues { scale: 1.05; translate: calc(var(--dx) * -10px) calc(var(--dy) * -7px); transition: translate var(--glisse); }
-.heros .griffe { translate: calc(var(--dx) * 7px) calc(var(--dy) * 6px); transition: translate var(--glisse); }
+.heros { flex: 1; display: grid; }
+.heros > picture > .fond__vagues { scale: 1.05; }
 .heros .griffe--bas { right: -10px; bottom: calc(var(--vague) * 0.34); }
 .heros__lumiere { position: absolute; top: 34%; left: 50%; z-index: -3; width: min(150vw, 84rem); aspect-ratio: 1.6; background: radial-gradient(closest-side, rgb(var(--camp-rvb) / 0.5), rgb(var(--camp-rvb) / 0.2) 46%, rgb(var(--camp-rvb) / 0)); mix-blend-mode: soft-light; transform: translate(-50%, -50%); pointer-events: none; }
 .heros__centre { display: flex; flex-direction: column; align-items: center; justify-content: center; padding-top: calc(var(--entete) + 4px); padding-bottom: calc(var(--vague) * 0.36 + 96px); text-align: center; }
-.heros__logo { display: grid; justify-items: center; translate: calc(var(--dx) * 11px) calc(var(--dy) * 8px); transition: translate var(--glisse); }
+.heros__logo { display: grid; justify-items: center; }
 .heros .logo-anime { width: min(28.75rem, 74vw, max(15rem, 56svh - 7.5rem)); }
 .heros .roleplay { width: clamp(7rem, 5rem + 3vw, 9.5rem); margin-top: 2px; }
 .heros h1 { margin-top: clamp(14px, 2.8svh, 30px); font-size: clamp(2.125rem, 1.35rem + 2.35vw, 4.75rem); line-height: 1.04; text-shadow: 0 2px 3px rgb(0 0 0 / 0.55), 0 12px 26px rgb(0 0 0 / 0.5); }
@@ -27,17 +26,8 @@
   .faits dl { grid-template-columns: repeat(4, auto); justify-content: space-between; gap: 32px; }
   .faits dt { font-size: 1.0625rem; }
 }
-@supports (animation-timeline: scroll()) {
-  :where(html[data-anime='oui']) {
-    .heros > picture > .fond__vagues { animation: recul linear both, houle 14s ease-in-out infinite alternate; }
-    .heros__logo { animation: avance linear both; }
-    .heros > picture > .fond__vagues { animation-timeline: scroll(root), auto; animation-range: 0 100svh, normal; }
-    .heros__logo { animation-timeline: scroll(root); animation-range: 0 100svh; }
-  }
-}
+:where(html[data-anime='oui']) .heros > picture > .fond__vagues { animation: houle 14s ease-in-out infinite alternate; }
 @keyframes houle { to { scale: 1.16; rotate: 1.4deg; } }
-@keyframes recul { to { transform: translateY(9%); } }
-@keyframes avance { to { transform: translateY(-34px); } }
 
 .manifeste { position: relative; background: var(--noir); }
 .manifeste__fond { --griffe-bas: calc(var(--vague) * 0.5); --griffe: clamp(150px, 30vw, 620px); }

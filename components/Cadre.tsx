@@ -2,6 +2,7 @@ import type { ReactNode } from 'react';
 import { Footer } from './Footer';
 import { Header } from './Header';
 import { Repere } from './recherche/Repere';
+import { Transitions } from './Transitions';
 
 export const Cadre = ({ children }: { children: ReactNode }) => (
   <>
@@ -11,5 +12,6 @@ export const Cadre = ({ children }: { children: ReactNode }) => (
     </main>
     <Footer />
     <Repere />
+    <Transitions />
   </>
 );

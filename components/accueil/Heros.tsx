@@ -5,7 +5,6 @@ import { Fond } from '../Fond';
 import { LogoAnime } from '../LogoAnime';
 import { Vague } from '../Vague';
 import { Roleplay } from '../marque/Roleplay';
-import { Profondeur } from './Profondeur';
 
 const FAITS = [
   ['Gratuit pour tous', 'GTA\u00a0V sur PC\u00a0? La ville t’est ouverte.'],
@@ -17,7 +16,6 @@ const FAITS = [
 export const Heros = () => (
   <section className="sous-entete ouverture">
     <Fond griffes="bas" etincelles="griffures" priorite sizes="max(100vw, 180vh)" className="heros">
-      <Profondeur />
       <div className="heros__lumiere" />
       <div className="cadre heros__centre">
         <div className="heros__logo">
