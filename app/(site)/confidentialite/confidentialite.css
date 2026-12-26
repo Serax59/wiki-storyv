@@ -1,0 +1,16 @@
+.discretion { display: grid; gap: 40px; padding-block: 32px calc(var(--espace-section) * 0.7); }
+.discretion > header { position: relative; }
+.discretion h1 { margin: 12px 0 0 -0.03em; font-size: clamp(2.125rem, 1.4rem + 2.7vw, 4rem); }
+.discretion .accroche { max-width: 14em; margin-top: 14px; }
+.discretion header .visuel { position: absolute; right: 0; bottom: -20px; width: auto; height: 108px; }
+.discretion__texte section { padding-block: 32px; border-top: 1px solid var(--trait); }
+.discretion h2 { font-size: 1.1875rem; line-height: 1.3; letter-spacing: -0.012em; }
+.discretion__texte p { max-width: 36em; margin-top: 12px; }
+.discretion__texte .discretion__fort { max-width: 15em; color: var(--blanc); font-size: clamp(1.5rem, 1.1rem + 1.7vw, 2.5rem); font-weight: 800; line-height: 1.15; letter-spacing: -0.024em; text-wrap: balance; }
+@media (min-width: 1024px) {
+  .discretion { grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); column-gap: calc(100% / 12); padding-top: 72px; }
+  .discretion header .visuel { position: static; height: clamp(240px, 9rem + 8vw, 340px); margin-top: 48px; }
+  .discretion__texte { padding-top: 44px; }
+  .discretion__texte section { padding-block: 40px; }
+  .discretion__texte section:first-child { padding-top: 0; border-top: 0; }
+}

@@ -1,71 +1,30 @@
-# Wiki Story V sur le VPS (wiki.storyvrp.fr) + Espace staff
+# Espace staff du wiki Story V
 
-Ce dossier contient un petit serveur Node (sans dépendance) qui :
+Petit serveur Node 22 sans dépendance. Caddy sert le site construit et envoie `/api/*` vers `127.0.0.1:3100`.
+Le staff se connecte avec Discord sur `/staff/`. Chaque publication est un commit sur `main`, que le VPS reconstruit et met en ligne en 1 à 2 minutes.
 
-- sert le wiki construit (branche `site-vps`, mise à jour toute seule chaque minute) ;
-- gère l'**Espace staff** (`/staff/`) : connexion Discord, modification et publication des pages.
+## Sur le VPS (Debian)
 
-Une publication dans l'Espace staff enregistre la page dans GitHub, GitHub reconstruit le site,
-et le VPS récupère la nouvelle version : la page est en ligne en 2 à 3 minutes.
+- Service systemd `storyv-wiki-staff`, port 3100, écoute locale seulement.
+- Réglages et secrets dans `/opt/storyv-wiki-staff/staff.env` (modèle : `.env.example`). Rien ne va dans le dépôt, qui est public.
+- S'il manque un réglage, le service démarre quand même : il écrit ce qui manque dans `journalctl -u storyv-wiki-staff` et `/staff/` affiche que l'espace est fermé.
 
-## 1. Le nom de domaine
+## Réglages
 
-Chez ton registrar (là où tu as acheté `storyvrp.fr`), ajoute un enregistrement DNS :
+- **Discord** : application « Story V - Support », OAuth2, redirection exacte `https://wiki.storyvrp.fr/api/callback`.
+- **GITHUB_TOKEN** : jeton « fine-grained » limité à ce dépôt, permission Contents en lecture et écriture.
+- **Grades** : la permission Administrateur sur le Discord staff donne le grade responsable, sans réglage. Sinon, `ROLES_ADMIN` crée, modifie et retire ; `ROLES_EDITEUR` crée et modifie ; `ROLES_REDACTEUR` modifie les pages des catégories de `REDACTEUR_CATEGORIES`.
+- **JOURNAL_STAFF** : journal privé, le dossier doit appartenir à l'utilisateur du service. Le pseudo Discord du staff et le résumé qu'il écrit sont publics : ils figurent dans le message du commit et dans l'historique affiché sur le site.
 
-| Type | Nom  | Valeur              |
-|------|------|---------------------|
-| A    | wiki | adresse IP du VPS   |
+Historique : `GET /api/historique`, `GET /api/version` (tout le staff), `PUT /api/restaurer` (éditeur ; page retirée : responsable), `GET /api/retirees` (responsable).
+Un commit dont le message contient la ligne `Historique : non` n'est pas affiché.
 
-## 2. Récupérer le wiki et le serveur sur le VPS
+Une session dure 12 heures. Un redémarrage du service déconnecte tout le monde.
 
-Dans PowerShell (Node 22 et Git installés) :
+Le grade est revérifié sur Discord toutes les 5 minutes : un grade retiré peut donc encore servir pendant 5 minutes. Si Discord est en panne ou limite les demandes, le dernier grade connu reste valable jusqu'à 30 minutes après sa dernière vérification, puis tout est bloqué jusqu'au retour de Discord. Pour couper un accès tout de suite : `systemctl restart storyv-wiki-staff`.
 
-```powershell
-mkdir C:\storyv; cd C:\storyv
-git clone --branch site-vps --single-branch https://github.com/Serax59/wiki-storyv.git wiki-site
-git clone --depth 1 https://github.com/Serax59/wiki-storyv.git wiki-source
-cd wiki-source\staff-api
-copy .env.example .env
-notepad .env
-```
-
-## 3. Remplir `.env`
-
-- **DISCORD_CLIENT_ID / DISCORD_CLIENT_SECRET** : Discord Developer Portal → application « Story V - Support »
-  → OAuth2. Copie le Client ID et le Client Secret. Dans **Redirects**, ajoute exactement
-  `https://wiki.storyvrp.fr/api/callback`.
-- **GITHUB_TOKEN** : GitHub → Settings → Developer settings → Fine-grained tokens → Generate new token.
-  Repository access : *Only select repositories* → `wiki-storyv`. Permissions : **Contents : Read and write**.
-- **SESSION_SECRET** : une longue phrase au hasard (40 caractères ou plus).
-- **Grades** (IDs de rôles du Discord staff, clic droit sur le rôle → Copier l'identifiant) :
-  - `ROLES_ADMIN` : créer, modifier et retirer des pages (ex. Fondateur, Responsables) ;
-  - `ROLES_EDITEUR` : créer et modifier toutes les pages (ex. Gérants) ;
-  - `ROLES_REDACTEUR` : modifier les pages existantes des catégories de `REDACTEUR_CATEGORIES` (ex. Staff).
-  Un membre sans aucun de ces rôles ne peut pas entrer. Un changement de grade compte à la prochaine connexion.
-
-Ne partage jamais ce fichier, ni sur Discord ni dans un chat.
-
-## 4. Lancer avec PM2 (comme le bot)
-
-```powershell
-cd C:\storyv\wiki-source\staff-api
-pm2 start server.js --name storyv-wiki
-pm2 save
-```
-
-## 5. Le HTTPS avec Caddy
-
-Télécharge Caddy pour Windows (caddyserver.com/download), place `caddy.exe` dans ce dossier, puis :
-
-```powershell
-caddy run --config Caddyfile
-```
-
-Ouvre les ports **80 et 443** dans le pare-feu Windows (et chez l'hébergeur du VPS).
-Si le VPS a déjà un serveur web (IIS, nginx…) sur ces ports, fais-le pointer vers `http://localhost:3100`
-au lieu d'installer Caddy.
+Limites : 10 publications ou retraits et 10 images par minute et par personne, 60 000 caractères, 18 colonnes et 2 000 cases de tableau par page. Connexion : 3 par minute et par réseau, 300 par minute en tout, sauf pour les réseaux d'où un membre du staff s'est déjà connecté depuis le dernier redémarrage.
 
 ## Vérifier
 
-- `https://wiki.storyvrp.fr` affiche le wiki ;
-- `https://wiki.storyvrp.fr/staff/` → « Se connecter avec Discord » → la liste des pages.
+`https://wiki.storyvrp.fr/api/etat` répond `{"ouvert":true,"connecte":false,"admin":false}` quand tout est branché.

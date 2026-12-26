@@ -1,10 +1,23 @@
 'use client';
 
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { STAFF_API, withBase } from '@/lib/site';
-import { getToken, loginUrl, setToken, StaffApiError, staffApi, type PageSummary, type StaffUser } from '@/lib/staff/api';
-import { htmlToMarkdown, joinPage, markdownToHtml, pageHref, slugify, splitPage, type Frontmatter } from '@/lib/staff/markdown';
-import { Editor, Toolbar, type OutlineItem } from './Editor';
+import { useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import { PANEL, withBase } from '@/lib/site';
+import { retenirAdmin } from '@/lib/staff/admin';
+import { loginUrl, StaffApiError, staffApi, type PageSummary, type StaffUser } from '@/lib/staff/api';
+import { preparerImage } from '@/lib/staff/image';
+import { cheminNouvellePage, htmlToMarkdown, markdownToHtml, pageHref, type Frontmatter } from '@/lib/staff/markdown';
+import { Fenetre } from '../Fenetre';
+import { Fond } from '../Fond';
+import { arrowLeft, arrowRight, chevronDown, circleCheck, clock, discord, externalLink, globe, image, lock, logOut, pencil, plus, search, send, settings, trash2, triangleAlert, type Trace as Dessin } from '../icones/traces';
+import { Logo } from '../Logo';
+import { Trace } from '../Trace';
+import { Vague } from '../Vague';
+import { Alerte, Attente, Confirmation } from './commun';
+import { Editor, insertImages, Toolbar, type OutlineItem } from './Editor';
+import { Historique } from './Historique';
+import { Plan } from './Plan';
+import { Retirees } from './Retirees';
+import { encadre, important, sousTitre, titre as traceTitre } from './traces';
 
 const CATEGORIES = ['Règlement', 'Services publics', 'Légal', 'Illégal'] as const;
 
@@ -17,161 +30,230 @@ const LOGIN_ERRORS: Record<string, string> = {
   discord: 'Discord n’a pas validé la connexion. Réessaie.',
   'pas-membre': 'Ton compte n’est pas sur le Discord staff de Story V.',
   'pas-staff': 'Ton compte n’a pas le rôle staff : l’Espace staff t’est fermé.',
+  expire: 'La connexion a expiré. Réessaie.',
+  attente: 'Trop de connexions d’un coup. Attends une minute, puis réessaie.',
+  ferme: 'L’Espace staff n’est pas encore ouvert.',
 };
 
-type Status = { kind: 'idle' | 'dirty' | 'saving' | 'saved' | 'error'; text: string };
-type Open = { path: string; sha: string | null; data: Frontmatter; html: string };
+type Status = { kind: 'idle' | 'dirty' | 'saving' | 'saved' | 'error'; text: string; detail?: string };
+type Retour = { path: string; y: number };
+type Open = { path: string; sha: string | null; data: Frontmatter; illisibles: (keyof Frontmatter)[]; body: string; html: string; rang?: number };
 
-const fileToBase64 = (file: File) =>
-  new Promise<string>((ok, fail) => {
-    const reader = new FileReader();
-    reader.onload = () => ok(String(reader.result).split(',')[1] ?? '');
-    reader.onerror = () => fail(reader.error);
-    reader.readAsDataURL(file);
-  });
+const NOUVELLE_PAGE = '## Première section';
+const CHAMP_ILLISIBLE = 'Écrit sur GitHub dans une forme que l’éditeur ne sait pas lire. Ce champ reste en ligne tel quel.';
 
-export const StaffApp = () => {
+const EN_LIGNE: Status = { kind: 'idle', text: 'En ligne, aucune modification' };
+const TITRE_VIDE: Status = { kind: 'error', text: 'Pas publié', detail: 'Donne un titre à la page avant de publier.' };
+
+const TRACE_STATUT: Record<Status['kind'], Dessin> = { idle: globe, dirty: pencil, saving: send, saved: circleCheck, error: triangleAlert };
+
+export const StaffApp = ({ scene }: { scene: ReactNode }) => {
   const [user, setUser] = useState<StaffUser | null>(null);
   const [booting, setBooting] = useState(true);
+  const [ouvert, setOuvert] = useState(false);
   const [loginError, setLoginError] = useState<string | null>(null);
 
   useEffect(() => {
-    const hash = new URLSearchParams(window.location.hash.slice(1));
-    const token = hash.get('token');
-    const error = hash.get('erreur');
-    if (token || error) history.replaceState(null, '', window.location.pathname);
-    if (token) setToken(token);
-    if (error) setLoginError(LOGIN_ERRORS[error] ?? 'La connexion a échoué.');
-    if (!STAFF_API || !getToken()) {
-      setBooting(false);
-      return;
+    const error = new URLSearchParams(window.location.hash.slice(1)).get('erreur');
+    if (error) {
+      history.replaceState(null, '', window.location.pathname);
+      setLoginError(Object.hasOwn(LOGIN_ERRORS, error) ? LOGIN_ERRORS[error]! : 'La connexion a échoué.');
     }
     staffApi
-      .me()
-      .then(setUser)
-      .catch((e: StaffApiError) => {
-        if (e.status === 401) setToken(null);
-        setLoginError(e.message);
+      .etat()
+      .then(async (etat) => {
+        setOuvert(etat.ouvert);
+        const connecte = etat.connecte ? await staffApi.me() : null;
+        if (etat.ouvert) retenirAdmin(connecte?.level === 'admin');
+        setUser(connecte);
       })
+      .catch((e: Error) => setLoginError(e.message))
       .finally(() => setBooting(false));
   }, []);
 
-  const logout = () => {
-    setToken(null);
+  const leave = useCallback((message: string | null) => {
+    retenirAdmin(false);
+    setLoginError(message);
     setUser(null);
+  }, []);
+
+  const logout = () => {
+    staffApi
+      .logout()
+      .then(() => leave(null))
+      .catch((e: Error) => leave(`${e.message} Ta session est encore ouverte : recharge la page pour te déconnecter.`));
   };
 
   if (booting)
     return (
-      <p className="staff-center" role="status">
-        Chargement de l’Espace staff…
-      </p>
+      <div className="staff-center">
+        <Logo taille={112} priorite />
+        <h1 className="sr-only">Espace staff</h1>
+        <p role="status">Chargement de l’Espace staff…</p>
+        <Attente />
+      </div>
     );
-  if (!user) return <Login error={loginError} />;
-  return <Workspace user={user} onLogout={logout} />;
+  if (!user) return <Login error={loginError} ouvert={ouvert} scene={scene} />;
+  return <Workspace user={user} onLogout={logout} onExpired={leave} />;
 };
 
-const Login = ({ error }: { error: string | null }) => (
+const Login = ({ error, ouvert, scene }: { error: string | null; ouvert: boolean; scene: ReactNode }) => (
   <div className="staff-login">
-    <div className="staff-login__card">
-      <img src={withBase('/images/logo.png')} alt="" width={72} height={72} />
-      <p className="kicker">Espace staff</p>
-      <h1>Modifier le wiki</h1>
-      <p>Connecte-toi avec ton compte Discord. Seuls les membres du staff Story V peuvent entrer.</p>
-      {error && (
-        <p className="staff-alert" role="alert">
-          {error}
-        </p>
-      )}
-      {STAFF_API ? (
-        <a className="btn btn--accent staff-login__btn" href={loginUrl()}>
-          Se connecter avec Discord
+    {scene}
+    <div className="staff-login__volet">
+      <div className="staff-login__pli">
+        <Vague />
+      </div>
+      <div className="staff-login__card">
+        <Logo taille={132} priorite />
+        <h1>Espace staff</h1>
+        <p>Connecte-toi avec ton compte Discord. Seuls les membres du staff Story&nbsp;V peuvent entrer.</p>
+        {error && <Alerte urgente>{error}</Alerte>}
+        {ouvert ? (
+          <a className="bouton bouton--principal bouton--grand staff-login__btn" href={loginUrl}>
+            <Trace trace={discord} taille={22} />
+            Se connecter avec Discord
+          </a>
+        ) : (
+          <Alerte trace={lock}>L’Espace staff est fermé pour le moment. Reviens plus tard.</Alerte>
+        )}
+        <a className="lien" href={withBase('/wiki/')}>
+          <Trace trace={arrowLeft} taille={18} />
+          Retour au wiki
         </a>
-      ) : (
-        <p className="staff-alert">L’Espace staff n’est pas encore branché à son serveur. Il sera disponible dès la mise en ligne sur le VPS.</p>
-      )}
-      <a className="staff-link" href={withBase('/wiki/')}>
-        Retour au wiki
-      </a>
+      </div>
     </div>
   </div>
 );
 
-const StaffBar = ({ user, onLogout, crumb }: { user: StaffUser; onLogout: () => void; crumb?: string }) => (
-  <header className="staff-bar">
-    <a className="staff-bar__brand" href={withBase('/staff/')}>
-      <img src={withBase('/images/logo.png')} alt="" width={34} height={34} />
-      <span>
-        Espace staff <em>Wiki</em>
-      </span>
-    </a>
-    {crumb && <span className="staff-bar__crumb">{crumb}</span>}
-    <span className="staff-bar__user">
-      {user.avatar && <img src={user.avatar} alt="" width={28} height={28} />}
-      {user.name}
-      <span className="staff-grade">{LEVEL_LABEL[user.level] ?? user.level}</span>
-    </span>
-    <a className="btn btn--card staff-bar__btn staff-bar__site" href={withBase('/wiki/')} target="_blank" rel="noreferrer">
-      Voir le wiki
-    </a>
-    <button type="button" className="btn btn--card staff-bar__btn" onClick={onLogout}>
-      Déconnexion
-    </button>
-  </header>
-);
+type BarProps = { user: StaffUser; onLogout: () => void; fil?: { titre: string; onRetour: () => void }; statut?: Status; children?: ReactNode };
 
-const Workspace = ({ user, onLogout }: { user: StaffUser; onLogout: () => void }) => {
+const StaffBar = ({ user, onLogout, fil, statut, children }: BarProps) => {
+  const barre = useRef<HTMLElement>(null);
+
+  useLayoutEffect(() => {
+    const mesurer = () => document.documentElement.style.setProperty('--tete', `${Math.floor(barre.current!.getBoundingClientRect().height)}px`);
+    mesurer();
+    const observateur = new ResizeObserver(mesurer);
+    observateur.observe(barre.current!);
+    return () => observateur.disconnect();
+  }, []);
+
+  return (
+    <header ref={barre} className={`staff-bar ${fil ? 'staff-bar--edition' : ''}`.trim()}>
+      <a className="staff-bar__brand" href={withBase('/staff/')}>
+        <Logo taille={56} priorite />
+        <span>Espace staff</span>
+      </a>
+      {fil && (
+        <nav className="staff-fil" aria-label="Fil d’Ariane">
+          <button type="button" onClick={fil.onRetour}>
+            <Trace trace={arrowLeft} taille={18} />
+            <span>Pages du wiki</span>
+          </button>
+          <span className="staff-fil__titre" aria-current="page">
+            {fil.titre || 'Nouvelle page'}
+          </span>
+        </nav>
+      )}
+      {statut && (
+        <p className={`staff-status staff-status--${statut.kind}`} role="status" aria-live="polite">
+          <Trace trace={TRACE_STATUT[statut.kind]} taille={18} />
+          <span>{statut.text}</span>
+        </p>
+      )}
+      {children}
+      <div className="staff-bar__user">
+        {user.avatar && <img src={user.avatar} alt="" width={36} height={36} />}
+        <span>
+          <b>{user.name}</b>
+          <small className="staff-grade">{LEVEL_LABEL[user.level] ?? user.level}</small>
+        </span>
+      </div>
+      {isAdmin(user) && (
+        <a className="staff-bar__btn staff-bar__site" title="Panel du bot" href={PANEL} target="_blank" rel="noreferrer">
+          <Trace trace={settings} />
+          <span>Panel du bot</span>
+        </a>
+      )}
+      <a className="staff-bar__btn staff-bar__site" title="Voir le wiki" href={withBase('/wiki/')} target="_blank" rel="noreferrer">
+        <Trace trace={externalLink} />
+        <span>Voir le wiki</span>
+      </a>
+      <button type="button" className="staff-bar__btn" title="Déconnexion" onClick={onLogout}>
+        <Trace trace={logOut} />
+        <span>Déconnexion</span>
+      </button>
+    </header>
+  );
+};
+
+type WorkspaceProps = { user: StaffUser; onLogout: () => void; onExpired: (message: string) => void };
+
+const Workspace = ({ user, onLogout, onExpired }: WorkspaceProps) => {
   const [pages, setPages] = useState<PageSummary[] | null>(null);
   const [listError, setListError] = useState<string | null>(null);
   const [open, setOpen] = useState<Open | null>(null);
   const [loadingPath, setLoadingPath] = useState<string | null>(null);
+  const [openError, setOpenError] = useState<{ path: string; message: string } | null>(null);
+  const [retour, setRetour] = useState<Retour | null>(null);
 
   const loadPages = useCallback(() => {
     setListError(null);
     staffApi
       .pages()
       .then(setPages)
-      .catch((e: Error) => setListError(e.message));
-  }, []);
+      .catch((e: StaffApiError) => (e.status === 401 ? onExpired(e.message) : setListError(e.message)));
+  }, [onExpired]);
 
   useEffect(loadPages, [loadPages]);
 
+  const montrer = (page: Open) => {
+    setRetour({ path: page.path, y: window.scrollY });
+    setOpen(page);
+  };
+
   const openPage = async (path: string) => {
+    if (loadingPath) return;
     setLoadingPath(path);
+    setOpenError(null);
     try {
-      const file = await staffApi.page(path);
-      const { data, body } = splitPage(file.text);
-      setOpen({ path, sha: file.sha, data, html: markdownToHtml(body) });
+      const page = await staffApi.page(path);
+      montrer({ ...page, html: markdownToHtml(page.body) });
     } catch (e) {
-      setListError((e as Error).message);
+      const { status, message } = e as StaffApiError;
+      if (status === 401) onExpired(message);
+      else setOpenError({ path, message });
     } finally {
       setLoadingPath(null);
     }
   };
 
   const createPage = (title: string, category: string) => {
-    const slug = slugify(title) || 'nouvelle-page';
-    const path = category === 'Règlement' ? `content/wiki/reglement/${slug}.md` : `content/wiki/${slug}.md`;
-    if (pages?.some((p) => p.path === path)) {
-      setListError('Une page avec ce titre existe déjà.');
-      return;
-    }
-    setOpen({ path, sha: null, data: { title, description: '', category, order: 99 }, html: '<h2>Première section</h2><p></p>' });
+    const path = cheminNouvellePage(title, category);
+    const prises = [pageHref('content/wiki/index.md'), ...(pages ?? []).map((p) => pageHref(p.path))];
+    if (prises.includes(pageHref(path))) return 'Une page existe déjà à cette adresse. Choisis un autre titre.';
+    montrer({ path, sha: null, data: { title, category, order: 99 }, illisibles: [], body: NOUVELLE_PAGE, html: `${markdownToHtml(NOUVELLE_PAGE)}<p><br></p>` });
+    return null;
   };
 
-  const close = () => {
+  const close = (path: string) => {
+    setRetour((r) => r && { ...r, path });
     setOpen(null);
     loadPages();
   };
 
-  return (
+  const recharger = async (path: string) => {
+    const page = await staffApi.page(path);
+    setOpen({ ...page, html: markdownToHtml(page.body), rang: Date.now() });
+  };
+
+  return open ? (
+    <PageEditor key={`${open.path} ${open.rang ?? ''}`} page={open} user={user} onClose={close} onLogout={onLogout} onRecharger={recharger} />
+  ) : (
     <div className="staff">
-      <StaffBar user={user} onLogout={onLogout} crumb={open ? String(open.data.title ?? '') : undefined} />
-      {open ? (
-        <PageEditor key={open.path} page={open} user={user} onClose={close} />
-      ) : (
-        <PageList user={user} pages={pages} error={listError} loadingPath={loadingPath} onOpen={openPage} onCreate={createPage} onRetry={loadPages} />
-      )}
+      <StaffBar user={user} onLogout={onLogout} />
+      <PageList user={user} pages={pages} error={listError} openError={openError} loadingPath={loadingPath} retour={retour} onOpen={openPage} onCreate={createPage} onRetry={loadPages} />
     </div>
   );
 };
@@ -180,13 +262,21 @@ type ListProps = {
   user: StaffUser;
   pages: PageSummary[] | null;
   error: string | null;
+  openError: { path: string; message: string } | null;
   loadingPath: string | null;
+  retour: Retour | null;
   onOpen: (path: string) => void;
-  onCreate: (title: string, category: string) => void;
+  onCreate: (title: string, category: string) => string | null;
   onRetry: () => void;
 };
 
-const PageList = ({ user, pages, error, loadingPath, onOpen, onCreate, onRetry }: ListProps) => {
+const amener = (element: HTMLElement | null) => element?.scrollIntoView({ block: 'nearest' });
+
+const PageList = ({ user, pages, error, openError, loadingPath, retour, onOpen, onCreate, onRetry }: ListProps) => {
+  const titreListe = useRef<HTMLHeadingElement>(null);
+  const listePages = useRef<HTMLDivElement>(null);
+  const champTitre = useRef<HTMLInputElement>(null);
+  const [creationError, setCreationError] = useState<string | null>(null);
   const [query, setQuery] = useState('');
   const [newTitle, setNewTitle] = useState('');
   const [newCategory, setNewCategory] = useState<string>(CATEGORIES[0]);
@@ -198,139 +288,302 @@ const PageList = ({ user, pages, error, loadingPath, onOpen, onCreate, onRetry }
       .filter((p) => (c === 'Autre' ? !CATEGORIES.includes(p.category as (typeof CATEGORIES)[number]) : p.category === c))
       .sort((a, b) => a.path.localeCompare(b.path)),
   }));
+  const ouvertes = groups.map((g) => ({ ...g, items: g.items.filter((p) => p.editable) })).filter((g) => g.items.length);
+  const fermees = groups.flatMap((g) => g.items.filter((p) => !p.editable));
+
+  useLayoutEffect(() => {
+    if (!retour) return;
+    window.scrollTo({ top: retour.y, behavior: 'instant' });
+    titreListe.current!.focus({ preventScroll: true });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  useEffect(() => {
+    if (!retour || ![titreListe.current, document.body].includes(document.activeElement as HTMLElement)) return;
+    titreListe.current!.focus({ preventScroll: true });
+    const ligne = [...listePages.current!.querySelectorAll<HTMLElement>('.staff-row')].find((l) => l.dataset.path === retour.path);
+    if (!ligne) return;
+    ligne.focus({ preventScroll: true });
+    const { top, bottom } = ligne.getBoundingClientRect();
+    if (top < 100 || bottom > window.innerHeight) ligne.scrollIntoView({ block: 'center' });
+  }, [pages, retour]);
+
+  const creer = () => {
+    const refus = onCreate(newTitle.trim(), newCategory);
+    setCreationError(refus);
+    if (refus) champTitre.current!.focus();
+  };
+
+  const ligne = (p: PageSummary, detail: string) => (
+    <li key={p.path}>
+      <button
+        type="button"
+        className={`staff-row ${p.editable ? '' : 'staff-row--ferme'}`.trim()}
+        data-path={p.path}
+        aria-busy={loadingPath === p.path || undefined}
+        onClick={(e) => {
+          if (e.detail <= 1) onOpen(p.path);
+        }}
+        disabled={!p.editable}
+      >
+        <span className="entailles" aria-hidden="true" />
+        <b>{p.title || p.path}</b>
+        <small>{detail}</small>
+        <Trace trace={p.editable ? arrowRight : lock} />
+      </button>
+      {openError?.path === p.path && (
+        <p ref={amener} className="champ__erreur" role="alert">
+          {openError.message}
+        </p>
+      )}
+    </li>
+  );
 
   return (
-    <div className="staff-wrap">
-      <p className="kicker">Espace staff</p>
-      <h1 className="staff-title">Pages du wiki</h1>
-      <p className="staff-lead">Choisis une page pour la modifier. Chaque publication met le site à jour en 1 à 2 minutes.</p>
+    <>
+      <Fond camp="staff" griffes="bas" priorite className="staff-tete">
+        <div className="staff-wrap">
+          <h1 ref={titreListe} tabIndex={-1}>
+            Pages du wiki
+          </h1>
+          <p className="accroche">Choisis une page pour la modifier. Chaque publication met le site à jour en 1 à 2&nbsp;minutes.</p>
+          <div className="staff-recherche">
+            <Trace trace={search} taille={24} />
+            <input className="champ" type="search" placeholder="Chercher une page…" aria-label="Chercher une page" value={query} onChange={(e) => setQuery(e.target.value)} />
+          </div>
+          {canCreate(user) && (
+            <button type="button" className="lien staff-tete__creer" onClick={() => champTitre.current!.focus()}>
+              <Trace trace={plus} taille={18} />
+              Créer une page
+            </button>
+          )}
+        </div>
+        <Vague trace="b" />
+      </Fond>
 
-      <div className="staff-list-tools">
-        <input
-          className="staff-input"
-          type="search"
-          placeholder="Chercher une page…"
-          aria-label="Chercher une page"
-          value={query}
-          onChange={(e) => setQuery(e.target.value)}
-        />
+      <div className={`staff-wrap staff-liste ${canCreate(user) ? 'staff-liste--creation' : ''}`.trim()}>
+        <div className="staff-pages" ref={listePages}>
+          {error && (
+            <Alerte urgente>
+              {error}{' '}
+              <button type="button" className="lien-texte" onClick={onRetry}>
+                Réessayer
+              </button>
+            </Alerte>
+          )}
+          {!pages && !error && (
+            <div className="staff-chargement">
+              <p role="status">Chargement des pages…</p>
+              <Attente />
+            </div>
+          )}
+          {pages && filtered.length === 0 && (
+            <div className="staff-vide">
+              <span className="entailles" aria-hidden="true" />
+              <p>{query ? `Aucune page ne correspond à «\u00a0${query}\u00a0».` : 'Aucune page pour le moment.'}</p>
+              {query && (
+                <button type="button" className="bouton bouton--secondaire" onClick={() => setQuery('')}>
+                  Voir toutes les pages
+                </button>
+              )}
+            </div>
+          )}
+
+          {ouvertes.map((g) => (
+            <section key={g.category} className="staff-group">
+              <h2>
+                {g.category} <small>{g.items.length}</small>
+              </h2>
+              <ul>{g.items.map((p) => ligne(p, pageHref(p.path)))}</ul>
+            </section>
+          ))}
+          {fermees.length > 0 && (
+            <details className="staff-fermees" open={query !== '' || ouvertes.length === 0}>
+              <summary>
+                Pas modifiables avec ton grade <small>{fermees.length}</small>
+                <Trace trace={chevronDown} />
+              </summary>
+              <ul>{fermees.map((p) => ligne(p, p.category))}</ul>
+            </details>
+          )}
+          {pages && isAdmin(user) && <Retirees onRestauree={onRetry} />}
+        </div>
+
         {canCreate(user) && (
           <form
             className="staff-new"
+            aria-labelledby="titre-creation"
             onSubmit={(e) => {
               e.preventDefault();
-              if (newTitle.trim()) onCreate(newTitle.trim(), newCategory);
+              if (newTitle.trim()) creer();
             }}
           >
-            <label className="sr-only" htmlFor="new-title">
-              Titre de la nouvelle page
-            </label>
-            <input
-              id="new-title"
-              className="staff-input"
-              placeholder="Titre de la nouvelle page"
-              value={newTitle}
-              onChange={(e) => setNewTitle(e.target.value)}
-            />
-            <label className="sr-only" htmlFor="new-cat">
-              Catégorie
-            </label>
-            <select id="new-cat" className="staff-input" value={newCategory} onChange={(e) => setNewCategory(e.target.value)}>
-              {CATEGORIES.map((c) => (
-                <option key={c}>{c}</option>
-              ))}
-            </select>
-            <button className="btn btn--accent" type="submit" disabled={!newTitle.trim()}>
+            <h2 id="titre-creation">Créer une page</h2>
+            <div>
+              <label className="etiquette" htmlFor="new-title">
+                Titre de la nouvelle page
+              </label>
+              <input
+                ref={champTitre}
+                id="new-title"
+                className="champ"
+                autoComplete="off"
+                value={newTitle}
+                aria-invalid={creationError ? true : undefined}
+                aria-describedby={creationError ? 'erreur-creation' : undefined}
+                onChange={(e) => {
+                  setNewTitle(e.target.value);
+                  setCreationError(null);
+                }}
+              />
+              {creationError && (
+                <p id="erreur-creation" className="champ__erreur" role="alert">
+                  {creationError}
+                </p>
+              )}
+            </div>
+            <div>
+              <label className="etiquette" htmlFor="new-cat">
+                Catégorie
+              </label>
+              <select
+                id="new-cat"
+                className="champ"
+                value={newCategory}
+                onChange={(e) => {
+                  setNewCategory(e.target.value);
+                  setCreationError(null);
+                }}
+              >
+                {CATEGORIES.map((c) => (
+                  <option key={c}>{c}</option>
+                ))}
+              </select>
+            </div>
+            <button className={`bouton bouton--${newTitle.trim() ? 'principal' : 'secondaire'}`} type="submit" disabled={!newTitle.trim()}>
+              <Trace trace={plus} />
               Nouvelle page
             </button>
           </form>
         )}
       </div>
-
-      {error && (
-        <p className="staff-alert" role="alert">
-          {error}{' '}
-          <button type="button" className="staff-link" onClick={onRetry}>
-            Réessayer
-          </button>
-        </p>
-      )}
-      {!pages && !error && (
-        <p role="status" className="staff-muted">
-          Chargement des pages…
-        </p>
-      )}
-      {pages && filtered.length === 0 && <p className="staff-muted">Aucune page ne correspond à « {query} ».</p>}
-
-      {groups
-        .filter((g) => g.items.length)
-        .map((g) => (
-          <section key={g.category} className="staff-group">
-            <h2>
-              {g.category} <small>{g.items.length}</small>
-            </h2>
-            <ul>
-              {g.items.map((p) => (
-                <li key={p.path}>
-                  <button type="button" className="staff-row" onClick={() => onOpen(p.path)} disabled={loadingPath !== null || !p.editable}>
-                    <b>{p.title || p.path}</b>
-                    <small>{p.editable ? pageHref(p.path) : 'Pas modifiable avec ton grade'}</small>
-                    <span aria-hidden="true">{p.editable ? (loadingPath === p.path ? '…' : '→') : '—'}</span>
-                  </button>
-                </li>
-              ))}
-            </ul>
-          </section>
-        ))}
-    </div>
+    </>
   );
 };
 
-const PageEditor = ({ page, user, onClose }: { page: Open; user: StaffUser; onClose: () => void }) => {
+const Outil = ({ trace, children }: { trace: Dessin; children: string }) => (
+  <b>
+    <Trace trace={trace} taille={16} /> {children}
+  </b>
+);
+
+type EditorProps = { page: Open; user: StaffUser; onClose: (path: string) => void; onLogout: () => void; onRecharger: (path: string) => Promise<void> };
+
+const PageEditor = ({ page, user, onClose, onLogout, onRecharger }: EditorProps) => {
   const editorRef = useRef<HTMLDivElement>(null);
+  const annonce = useRef<HTMLHeadingElement>(null);
+  const champTitre = useRef<HTMLTextAreaElement>(null);
   const fileInput = useRef<HTMLInputElement>(null);
-  const confirmRef = useRef<HTMLDialogElement>(null);
+  const idAide = useId();
+  const [question, setQuestion] = useState<'retirer' | 'quitter' | 'deconnexion' | null>(null);
+  const [historique, setHistorique] = useState(false);
+  const [resume, setResume] = useState('');
   const [data, setData] = useState<Frontmatter>(page.data);
-  const [sha, setSha] = useState<string | null>(page.sha);
+  const [enLigne, setEnLigne] = useState(page.sha ? { path: page.path, sha: page.sha } : null);
   const [outline, setOutline] = useState<OutlineItem[]>([]);
   const [status, setStatus] = useState<Status>(
-    page.sha ? { kind: 'idle', text: 'En ligne, aucune modification' } : { kind: 'dirty', text: 'Nouvelle page, pas encore publiée' },
+    page.rang ? { kind: 'saved', text: 'Version restaurée. Le site sera à jour dans 1 à 2 minutes.' } : page.sha ? EN_LIGNE : { kind: 'dirty', text: 'Nouvelle page, pas encore publiée' },
   );
-  const href = pageHref(page.path);
+  const version = useRef(0);
+  const enEnvoi = useRef(false);
+  const erreurImage = useRef('');
+  const contenuOuvert = useMemo(() => htmlToMarkdown(page.html), [page.html]);
+  const sha = enLigne?.sha ?? null;
+  const path = enLigne?.path ?? cheminNouvellePage(String(data.title ?? ''), String(data.category ?? ''));
+  const href = pageHref(path);
+  const unsaved = status.kind !== 'idle' && status.kind !== 'saved';
+  const titre = String(data.title ?? '');
+  const titreVide = status === TITRE_VIDE;
 
-  const markDirty = useCallback(() => setStatus({ kind: 'dirty', text: 'Modifications non publiées' }), []);
-  const setField = (key: string, value: unknown) => {
+  useLayoutEffect(() => {
+    window.scrollTo({ top: 0, behavior: 'instant' });
+    annonce.current!.focus({ preventScroll: true });
+    const avant = document.title;
+    return () => {
+      document.title = avant;
+    };
+  }, []);
+
+  useEffect(() => {
+    document.title = `${titre || 'Nouvelle page'} | Espace staff | Story V`;
+  }, [titre]);
+
+  useEffect(() => {
+    if (!unsaved) setQuestion((q) => (q === 'quitter' || q === 'deconnexion' ? null : q));
+  }, [unsaved]);
+
+  const markDirty = useCallback(() => {
+    version.current += 1;
+    if (!enEnvoi.current) setStatus({ kind: 'dirty', text: 'Modifications non publiées' });
+  }, []);
+  const setField = <K extends keyof Frontmatter>(key: K, value: Frontmatter[K]) => {
     setData((d) => ({ ...d, [key]: value }));
     markDirty();
   };
 
   const publish = useCallback(async () => {
-    if (!editorRef.current || status.kind === 'saving') return;
-    if (!String(data.title ?? '').trim()) {
-      setStatus({ kind: 'error', text: 'Donne un titre à la page avant de publier.' });
+    if (!editorRef.current || enEnvoi.current || status.kind === 'saving') return;
+    if (!titre.trim()) {
+      setStatus(TITRE_VIDE);
+      champTitre.current!.focus();
+      champTitre.current!.scrollIntoView({ block: 'nearest' });
       return;
     }
+    const versionEnvoyee = version.current;
+    enEnvoi.current = true;
+    erreurImage.current = '';
+    const finir = (fin: Status) => {
+      if (!erreurImage.current) return setStatus(fin);
+      const resultat = fin.detail ?? (fin === EN_LIGNE ? '' : fin.text);
+      setStatus({ kind: 'error', text: fin.kind === 'error' ? fin.text : 'Image pas ajoutée', detail: `${resultat} Ton image n’est pas partie : ${erreurImage.current}`.trim() });
+    };
     setStatus({ kind: 'saving', text: 'Publication…' });
     try {
-      const body = htmlToMarkdown(editorRef.current.innerHTML);
-      const essentiel = (Array.isArray(data.essentiel) ? data.essentiel : []).map((l) => l.trim()).filter(Boolean);
-      const res = await staffApi.save(page.path, joinPage({ ...data, essentiel }, body), sha);
-      setSha(res.sha);
-      setStatus({ kind: 'saved', text: 'Publié ! Le site sera à jour dans 1 à 2 minutes.' });
+      const contenu = htmlToMarkdown(editorRef.current.innerHTML);
+      const { essentiel, ...champs } = data;
+      const res = await staffApi.save({
+        path,
+        sha,
+        data: essentiel ? { ...champs, essentiel: essentiel.map((l) => l.trim()).filter(Boolean) } : champs,
+        body: contenu === contenuOuvert ? page.body : contenu,
+        resume,
+      });
+      setEnLigne({ path, sha: res.sha });
+      if (res.sha !== sha) setResume((actuel) => (actuel === resume ? '' : actuel));
+      finir(
+        version.current === versionEnvoyee
+          ? res.sha === sha
+            ? EN_LIGNE
+            : { kind: 'saved', text: 'Publié ! Le site sera à jour dans 1 à 2 minutes.' }
+          : { kind: 'dirty', text: 'Publié, sauf ce que tu as changé pendant l’envoi. Publie encore une fois.' },
+      );
     } catch (e) {
-      setStatus({ kind: 'error', text: (e as Error).message });
+      const { status: code, message } = e as StaffApiError;
+      finir({ kind: 'error', text: 'Pas publié', detail: code === 401 ? `${message} Fais-le dans un autre onglet, puis publie : ton texte reste ici.` : message });
+    } finally {
+      enEnvoi.current = false;
     }
-  }, [data, page.path, sha, status.kind]);
+  }, [contenuOuvert, data, page.body, path, resume, sha, status.kind, titre]);
 
   useEffect(() => {
     const onKey = (e: globalThis.KeyboardEvent) => {
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's') {
         e.preventDefault();
-        void publish();
+        if (!question && !historique) void publish();
       }
     };
     const onLeave = (e: BeforeUnloadEvent) => {
-      if (status.kind === 'dirty') e.preventDefault();
+      if (unsaved) e.preventDefault();
     };
     window.addEventListener('keydown', onKey);
     window.addEventListener('beforeunload', onLeave);
@@ -338,177 +591,240 @@ const PageEditor = ({ page, user, onClose }: { page: Open; user: StaffUser; onCl
       window.removeEventListener('keydown', onKey);
       window.removeEventListener('beforeunload', onLeave);
     };
-  }, [publish, status.kind]);
+  }, [historique, publish, question, unsaved]);
 
   const uploadImage = async (file: File) => {
     setStatus({ kind: 'saving', text: 'Envoi de l’image…' });
     try {
-      const { src } = await staffApi.image(file.type, await fileToBase64(file));
+      const { apercu, data: contenu } = await preparerImage(file);
+      const { src } = await staffApi.image(contenu);
       markDirty();
-      return { src: URL.createObjectURL(file), path: src };
+      return { src: apercu, path: src };
     } catch (e) {
-      setStatus({ kind: 'error', text: (e as Error).message });
+      erreurImage.current = (e as Error).message;
+      setStatus({ kind: 'error', text: 'Image pas ajoutée', detail: erreurImage.current });
       return null;
     }
   };
 
   const remove = async () => {
-    confirmRef.current?.close();
+    setQuestion(null);
     if (!sha) {
-      onClose();
+      onClose(path);
       return;
     }
     setStatus({ kind: 'saving', text: 'Retrait de la page…' });
     try {
-      await staffApi.remove(page.path, sha);
-      onClose();
+      await staffApi.remove(path, sha, resume);
+      onClose(path);
     } catch (e) {
-      setStatus({ kind: 'error', text: (e as Error).message });
+      setStatus({ kind: 'error', text: 'Page pas retirée', detail: (e as Error).message });
     }
   };
 
   const back = () => {
-    if (status.kind === 'dirty' && !window.confirm('Tu as des modifications non publiées. Quitter quand même ?')) return;
-    onClose();
+    if (unsaved) setQuestion('quitter');
+    else onClose(path);
   };
 
-  const scrollTo = (index: number) => editorRef.current?.querySelectorAll('h2, h3')[index]?.scrollIntoView({ behavior: 'smooth', block: 'center' });
-
-  const essentiel = Array.isArray(data.essentiel) ? data.essentiel.join('\n') : '';
+  const essentiel = data.essentiel?.join('\n') ?? '';
+  const illisible = (champ: keyof Frontmatter) => page.illisibles.includes(champ);
+  const lectureSeule = (champ: keyof Frontmatter) => (illisible(champ) ? { readOnly: true, placeholder: CHAMP_ILLISIBLE, 'aria-describedby': `${idAide}-${champ}` } : {});
+  const aideIllisible = (champ: keyof Frontmatter) =>
+    illisible(champ) && (
+      <span id={`${idAide}-${champ}`} className="champ__aide staff-illisible">
+        <Trace trace={lock} taille={18} />
+        {CHAMP_ILLISIBLE}
+      </span>
+    );
+  const sections = outline.filter((o) => o.level === 2).length;
+  const boutonPublier = (className = '') => (
+    <button type="button" className={`bouton bouton--${unsaved ? 'principal' : 'secondaire'} ${className}`.trim()} onClick={() => void publish()} disabled={status.kind === 'saving'}>
+      {status.kind === 'saving' ? 'Patiente…' : 'Publier'}
+    </button>
+  );
 
   return (
-    <div className="staff-wrap staff-edit">
-      <nav className="breadcrumb" aria-label="Fil d’Ariane">
-        <button type="button" className="staff-link" onClick={back}>
-          Pages du wiki
-        </button>
-        <span aria-hidden="true"> › </span>
-        <span>{String(data.title || 'Nouvelle page')}</span>
-      </nav>
-
-      <div className="staff-edit__layout">
-        <div className="staff-edit__main">
-          <p className="kicker">{String(data.category ?? '')}</p>
-          <label className="sr-only" htmlFor="f-title">
-            Titre de la page
-          </label>
-          <input
-            id="f-title"
-            className="staff-h1"
-            value={String(data.title ?? '')}
-            placeholder="Titre de la page"
-            onChange={(e) => setField('title', e.target.value)}
-          />
-
-          <div className="staff-fields">
-            <label>
-              <span>Catégorie</span>
-              <select className="staff-input" value={String(data.category ?? '')} onChange={(e) => setField('category', e.target.value)}>
-                {CATEGORIES.filter((c) => user.categories.length === 0 || user.categories.includes(c) || c === data.category).map((c) => (
-                  <option key={c}>{c}</option>
-                ))}
-              </select>
+    <div className="staff staff--edition">
+      <StaffBar user={user} onLogout={() => (unsaved ? setQuestion('deconnexion') : onLogout())} fil={{ titre, onRetour: back }} statut={status}>
+        {boutonPublier('bouton--compact staff-bar__publier')}
+      </StaffBar>
+      <div className="staff-edit">
+        <div className="staff-edit__layout">
+          <div className="staff-edit__main">
+            <h1 ref={annonce} className="sr-only" tabIndex={-1}>
+              {sha ? `Modifier la page ${titre}` : 'Nouvelle page'}
+            </h1>
+            <label className="sr-only" htmlFor="f-title">
+              Titre de la page
             </label>
-            <label className="staff-fields__wide">
-              <span>Description (sous le titre et dans la recherche)</span>
-              <input className="staff-input" value={String(data.description ?? '')} onChange={(e) => setField('description', e.target.value)} />
-            </label>
-            <label className="staff-fields__full">
-              <span>L’essentiel en 30 secondes (une règle par ligne)</span>
-              <textarea className="staff-input" rows={4} value={essentiel} onChange={(e) => setField('essentiel', e.target.value.split('\n'))} />
-            </label>
-          </div>
-
-          <p className="staff-meta">
-            <b>{outline.filter((o) => o.level === 2).length}</b> sections <span>{href}</span>
-          </p>
-
-          <div className="staff-sticky">
-            <Toolbar onPickImage={() => fileInput.current?.click()} onChange={markDirty} />
-          </div>
-          <input
-            ref={fileInput}
-            type="file"
-            accept="image/png,image/jpeg,image/webp,image/gif"
-            hidden
-            onChange={async (e) => {
-              const file = e.target.files?.[0];
-              e.target.value = '';
-              if (!file) return;
-              editorRef.current?.focus();
-              const result = await uploadImage(file);
-              if (result) document.execCommand('insertHTML', false, `<img src="${result.src}" data-path="${result.path}" alt="">`);
-            }}
-          />
-          <Editor initialHtml={page.html} editorRef={editorRef} onChange={markDirty} onImage={uploadImage} onOutline={setOutline} />
-        </div>
-
-        <aside className="staff-edit__aside">
-          <div className="staff-card staff-card--dark">
-            <h2>Publier</h2>
-            <p className={`staff-status staff-status--${status.kind}`} role="status" aria-live="polite">
-              {status.text}
-            </p>
-            <button type="button" className="btn btn--accent staff-full" onClick={() => void publish()} disabled={status.kind === 'saving'}>
-              {status.kind === 'saving' ? 'Patiente…' : 'Publier'}
-            </button>
-            <button type="button" className="btn btn--card staff-full" onClick={back}>
-              Retour à la liste
-            </button>
-            <hr />
-            {sha && (
-              <a className="staff-link" href={withBase(href)} target="_blank" rel="noreferrer">
-                Voir la page en ligne
-              </a>
+            <textarea
+              ref={champTitre}
+              id="f-title"
+              className="staff-h1"
+              rows={1}
+              value={titre}
+              placeholder="Titre de la page"
+              aria-invalid={titreVide || undefined}
+              aria-describedby={titreVide ? `${idAide}-titre` : undefined}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter') e.preventDefault();
+              }}
+              onChange={(e) => setField('title', e.target.value.replace(/[\r\n]+/g, ' '))}
+            />
+            {titreVide && (
+              <p id={`${idAide}-titre`} className="champ__erreur" role="alert">
+                {status.detail}
+              </p>
             )}
-            {(!sha || isAdmin(user)) && (
-              <button type="button" className="staff-link staff-link--danger" onClick={() => confirmRef.current?.showModal()}>
-                {sha ? 'Retirer la page du site' : 'Abandonner cette page'}
-              </button>
-            )}
-          </div>
 
-          {outline.length > 0 && (
-            <div className="staff-card">
-              <p className="staff-card__title">Sommaire</p>
-              <ol className="staff-outline">
-                {outline.map((o) => (
-                  <li key={o.index} className={o.level === 3 ? 'is-sub' : ''}>
-                    <button type="button" onClick={() => scrollTo(o.index)}>
-                      {o.text}
-                    </button>
-                  </li>
-                ))}
-              </ol>
+            <div className="staff-fields">
+              <label>
+                <span className="etiquette">Catégorie</span>
+                <select className="champ" value={String(data.category ?? '')} onChange={(e) => setField('category', e.target.value)}>
+                  {CATEGORIES.filter((c) => user.categories.length === 0 || user.categories.includes(c) || c === data.category).map((c) => (
+                    <option key={c}>{c}</option>
+                  ))}
+                </select>
+              </label>
+              <label className="staff-fields__wide">
+                <span className="etiquette">Description (sous le titre et dans la recherche)</span>
+                <input className="champ" value={String(data.description ?? '')} onChange={(e) => setField('description', e.target.value)} {...lectureSeule('description')} />
+                {aideIllisible('description')}
+              </label>
+              <label className="staff-fields__full">
+                <span className="etiquette">L’essentiel en 30 secondes (une règle par ligne)</span>
+                <textarea className="champ" rows={illisible('essentiel') ? 1 : 4} value={essentiel} onChange={(e) => setField('essentiel', e.target.value.split('\n'))} {...lectureSeule('essentiel')} />
+                {aideIllisible('essentiel')}
+              </label>
             </div>
-          )}
 
-          <div className="staff-card staff-help">
-            <p>
-              <b>Titre</b> et <b>Sous-titre</b> forment le sommaire de la page. <b>Important</b> met une règle en gras souligné rouge. <b>Encadré</b> met un
-              paragraphe en avant. <b>Image</b> ajoute une capture : tu peux aussi la coller (Ctrl+V) ou la glisser dans la page. Clique sur une image puis
-              Suppr pour l’enlever. <b>Ctrl+S</b> publie.
+            <p className="staff-meta">
+              <span>
+                <b>{sections}</b> section{sections > 1 ? 's' : ''}
+              </span>{' '}
+              <span>{href}</span>
             </p>
+
+            <div className="staff-sticky">
+              <Toolbar onPickImage={() => fileInput.current?.click()} onChange={markDirty} />
+            </div>
+            <input
+              ref={fileInput}
+              type="file"
+              accept="image/png,image/jpeg,image/webp,image/gif"
+              hidden
+              onChange={(e) => {
+                const file = e.target.files?.[0];
+                e.target.value = '';
+                if (file && editorRef.current) void insertImages(editorRef.current, [file], uploadImage);
+              }}
+            />
+            <Editor initialHtml={page.html} editorRef={editorRef} onChange={markDirty} onImage={uploadImage} onOutline={setOutline} />
           </div>
-        </aside>
+
+          <aside className="staff-edit__aside" aria-label="Publication et repères">
+            <div className="staff-resume">
+              <label className="etiquette" htmlFor={`${idAide}-resume`}>
+                Résumé de la modification
+              </label>
+              <input id={`${idAide}-resume`} className="champ" maxLength={200} autoComplete="off" value={resume} aria-describedby={`${idAide}-resume-aide`} onChange={(e) => setResume(e.target.value)} />
+              <p id={`${idAide}-resume-aide`} className="champ__aide">
+                Affiché dans l’historique public, avec ton pseudo.
+              </p>
+            </div>
+            <div className="staff-publier">
+              <div className="staff-publier__boutons">
+                {boutonPublier()}
+                <button type="button" className="bouton bouton--secondaire" onClick={back}>
+                  Retour à la liste
+                </button>
+              </div>
+              {status.detail && !titreVide && <Alerte urgente>{status.detail}</Alerte>}
+            </div>
+            <div className="staff-liens">
+              {sha && (
+                <a className="lien" href={withBase(href)} target="_blank" rel="noreferrer">
+                  <Trace trace={externalLink} taille={18} />
+                  Voir la page en ligne
+                </a>
+              )}
+              {sha && (
+                <button type="button" className="lien" onClick={() => setHistorique(true)}>
+                  <Trace trace={clock} taille={18} />
+                  Historique
+                </button>
+              )}
+              {(!sha || isAdmin(user)) && (
+                <button type="button" className="lien staff-lien--danger" onClick={() => setQuestion('retirer')}>
+                  <Trace trace={trash2} taille={18} />
+                  {sha ? 'Retirer la page du site' : 'Abandonner cette page'}
+                </button>
+              )}
+            </div>
+
+            <Plan items={outline} editorRef={editorRef} />
+
+            <details className="staff-help">
+              <summary>
+                Aide
+                <Trace trace={chevronDown} />
+              </summary>
+              <ul>
+                <li>
+                  <Outil trace={traceTitre}>Titre</Outil> et <Outil trace={sousTitre}>Sous-titre</Outil> forment le sommaire de la page.
+                </li>
+                <li>
+                  <Outil trace={important}>Important</Outil> met une règle en gras souligné rouge.
+                </li>
+                <li>
+                  <Outil trace={encadre}>Encadré</Outil> met un paragraphe en avant.
+                </li>
+                <li>
+                  <Outil trace={image}>Image</Outil> ajoute une capture&nbsp;: tu peux aussi la coller (Ctrl+V) ou la glisser dans la page. Clique sur une image puis Suppr pour l’enlever.
+                </li>
+                <li>
+                  <b>Ctrl+S</b> publie.
+                </li>
+              </ul>
+            </details>
+          </aside>
+        </div>
       </div>
 
-      <dialog ref={confirmRef} className="staff-dialog" aria-labelledby="confirm-title">
-        <h2 id="confirm-title">{sha ? 'Retirer cette page du site ?' : 'Abandonner cette page ?'}</h2>
-        <p>
-          {sha
-            ? 'Elle disparaîtra du wiki dans 1 à 2 minutes. Elle reste récupérable dans l’historique GitHub.'
-            : 'Elle n’a jamais été publiée : rien ne sera perdu sur le site.'}
-        </p>
-        <div className="staff-dialog__actions">
-          <button type="button" className="btn btn--card" onClick={() => confirmRef.current?.close()}>
-            Annuler
-          </button>
-          <button type="button" className="btn btn--danger" onClick={() => void remove()}>
-            {sha ? 'Retirer la page' : 'Abandonner'}
-          </button>
-        </div>
-      </dialog>
+      <Confirmation
+        ouverte={question === 'retirer'}
+        onFermer={() => setQuestion(null)}
+        titre={sha ? 'Retirer cette page du site\u00a0?' : 'Abandonner cette page\u00a0?'}
+        texte={
+          sha
+            ? 'Elle disparaîtra du wiki dans 1 à 2 minutes. Un responsable peut la remettre depuis «\u00a0Pages retirées\u00a0».'
+            : 'Elle n’a jamais été publiée\u00a0: ce que tu as écrit ici sera perdu.'
+        }
+        rester="Annuler"
+        partir={sha ? 'Retirer la page' : 'Abandonner'}
+        onPartir={() => void remove()}
+      />
+      <Confirmation
+        ouverte={question === 'quitter' || question === 'deconnexion'}
+        onFermer={() => setQuestion(null)}
+        titre={'Quitter quand même\u00a0?'}
+        texte="Tu as des modifications non publiées."
+        rester="Continuer à écrire"
+        partir="Quitter sans publier"
+        onPartir={() => (question === 'deconnexion' ? onLogout() : onClose(path))}
+      />
+      {sha && (
+        <Historique
+          ouverte={historique}
+          path={path}
+          sha={sha}
+          peutRestaurer={user.level !== 'redacteur'}
+          nonPublie={unsaved}
+          onFermer={() => setHistorique(false)}
+          onRestauree={() => onRecharger(path)}
+        />
+      )}
     </div>
   );
 };

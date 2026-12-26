@@ -1,17 +1,20 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import matter from 'gray-matter';
-import { Marked } from 'marked';
-import { BASE_PATH } from './site';
+import { load } from 'js-yaml';
+import { ancreDe } from './ancre';
+import { rendreSite, texteBrut, titreBrut, typographie, typographieHtml } from './rendu';
 
 const ROOT = path.join(process.cwd(), 'content');
+const HEADER = /^\ufeff?---[ \t]*\r?\n(?:([\s\S]*?)\r?\n)?---[ \t]*(?:\r?\n|$)/;
+const IMAGE_NAME = /^(?:[\w-]+\/)*[\w-]+(?:\.[a-z]{3,4})?$/i;
 
-export type Section = { id: string; title: string; html: string; text: string };
+export type Section = { id: string; title: string; plainTitle: string; html: string; text: string };
 
 export type Doc = {
   slug: string[];
   href: string;
   title: string;
+  plainTitle: string;
   card: string;
   description: string;
   category: string;
@@ -20,65 +23,70 @@ export type Doc = {
   essentiel: string[];
   image: string | null;
   date: string | null;
+  updated: string | null;
   tag: string | null;
   intro: string;
   sections: Section[];
-  readMinutes: number;
   text: string;
 };
 
 export type Collection = 'wiki' | 'guides' | 'actualites';
 
-const slugify = (value: string) =>
-  value
-    .toLowerCase()
-    .normalize('NFD')
-    .replace(/[̀-ͯ]/g, '')
-    .replace(/[^a-z0-9]+/g, '-')
-    .replace(/(^-|-$)/g, '');
+const isRecord = (value: unknown): value is Record<string, unknown> => typeof value === 'object' && value !== null && !Array.isArray(value);
 
-const stripTags = (html: string) =>
-  html
-    .replace(/<[^>]+>/g, ' ')
-    .replace(/&amp;/g, '&')
-    .replace(/&#39;/g, "'")
-    .replace(/&quot;/g, '"')
-    .replace(/\s+/g, ' ')
-    .trim();
+const toText = (value: unknown): string => {
+  if (typeof value === 'string') return value.replace(/\s+/g, ' ').trim();
+  if (typeof value === 'number' || typeof value === 'boolean') return String(value);
+  if (isRecord(value)) return Object.entries(value).map(([key, inner]) => `${key} : ${toText(inner)}`).join(', ');
+  return '';
+};
 
-const marked = new Marked({
-  gfm: true,
-  renderer: {
-    link({ href, text }) {
-      const internal = href.startsWith('/');
-      const url = internal ? `${BASE_PATH}${href}` : href;
-      const extra = internal ? '' : ' target="_blank" rel="noreferrer"';
-      return `<a href="${url}"${extra}>${text}</a>`;
-    },
-    image({ href, text }) {
-      const src = href.startsWith('/') ? `${BASE_PATH}${href}` : href;
-      return `<img src="${src}" alt="${text}" loading="lazy" decoding="async">`;
-    },
-    table(token) {
-      const head = token.header.map((cell) => `<th scope="col">${this.parser.parseInline(cell.tokens)}</th>`).join('');
-      const rows = token.rows
-        .map((row) => `<tr>${row.map((cell) => `<td>${this.parser.parseInline(cell.tokens)}</td>`).join('')}</tr>`)
-        .join('');
-      return `<div class="table-wrap"><table><thead><tr>${head}</tr></thead><tbody>${rows}</tbody></table></div>`;
-    },
-  },
-});
+const toNumber = (value: unknown) => {
+  const number = typeof value === 'string' ? Number(value.trim() || NaN) : value;
+  return typeof number === 'number' && Number.isFinite(number) ? number : null;
+};
 
-const splitSections = (body: string) => {
+const toDay = (value: unknown) => {
+  const day = toText(value).slice(0, 10);
+  return /^\d{4}-\d{2}-\d{2}$/.test(day) && !Number.isNaN(Date.parse(day)) ? day : null;
+};
+
+const toLines = (value: unknown) => {
+  const lines = (Array.isArray(value) ? value : [value]).map(toText).filter(Boolean);
+  return [...new Set(lines)].map(typographie);
+};
+
+const readPage = (file: string) => {
+  const source = fs.readFileSync(file, 'utf8');
+  const header = HEADER.exec(source);
+  const body = header ? source.slice(header[0].length) : source;
+  try {
+    const data = load(header?.[1] || '{}', { maxAliases: 0 });
+    return { data: isRecord(data) ? data : {}, body };
+  } catch {
+    console.warn(`En-tête illisible : ${path.relative(ROOT, file)}`);
+    return { data: {}, body };
+  }
+};
+
+const tableauEnPhrases = (html: string) => html.replace(/([.!?]?)((?:<\/\w+>)*)<\/t[hd]>(<\/tr>)?/g, (_, fin, balises, ligne) => `${fin || (ligne ? '.' : ',')}${balises} `);
+
+const splitSections = (body: string, title: string) => {
   const parts = body.split(/^## +(.+)$/m);
-  const intro = parts[0]!.trim();
+  const intro = rendreSite(parts[0]!.trim(), title);
+  const used = new Set<string>();
   const sections: Section[] = [];
   for (let i = 1; i < parts.length; i += 2) {
-    const title = parts[i]!.trim();
-    const html = marked.parse(parts[i + 1]!.trim(), { async: false });
-    sections.push({ id: slugify(title), title, html, text: stripTags(html) });
+    const rawTitle = parts[i]!.trim();
+    const plainTitle = titreBrut(rawTitle) || `Section ${sections.length + 1}`;
+    const base = ancreDe(rawTitle) || `section-${sections.length + 1}`;
+    let id = base;
+    for (let copy = 2; used.has(id); copy += 1) id = `${base}-${copy}`;
+    used.add(id);
+    const html = rendreSite(parts[i + 1]!.trim(), plainTitle);
+    sections.push({ id, title: typographie(plainTitle), plainTitle, html: typographieHtml(html), text: texteBrut(tableauEnPhrases(html)) });
   }
-  return { intro: intro ? marked.parse(intro, { async: false }) : '', sections };
+  return { intro, sections };
 };
 
 const walk = (dir: string): string[] =>
@@ -91,41 +99,48 @@ const walk = (dir: string): string[] =>
 const loadDoc = (collection: Collection, file: string): Doc => {
   const rel = path.relative(path.join(ROOT, collection), file).replace(/\.md$/, '');
   const slug = rel.split(path.sep).filter((part) => part !== 'index');
-  const { data, content } = matter(fs.readFileSync(file, 'utf8'));
-  const { intro, sections } = splitSections(content);
-  const text = [stripTags(intro), ...sections.map((s) => `${s.title}. ${s.text}`)].join(' ').trim();
-  const words = text.split(/\s+/).length;
-  const date = data.date instanceof Date ? data.date.toISOString().slice(0, 10) : (data.date ?? null);
+  const { data, body } = readPage(file);
+  const name = (slug.at(-1) ?? collection).replace(/-/g, ' ');
+  const plainTitle = toText(data.title).replace(/’/g, "'") || `${name.charAt(0).toUpperCase()}${name.slice(1)}`;
+  const { intro, sections } = splitSections(body, plainTitle);
+  const text = [texteBrut(tableauEnPhrases(intro)), ...sections.map((s) => `${s.plainTitle}. ${s.text}`)].join(' ').trim();
+  const image = toText(data.image);
   return {
     slug,
     href: `/${collection}/${slug.length ? `${slug.join('/')}/` : ''}`,
-    title: data.title,
-    card: data.card ?? data.title,
-    description: data.description ?? '',
-    category: data.category ?? '',
-    order: data.order ?? 99,
-    starter: data.starter ?? null,
-    essentiel: data.essentiel ?? [],
-    image: data.image ?? null,
-    date,
-    tag: data.tag ?? null,
-    intro,
+    title: typographie(plainTitle),
+    plainTitle,
+    card: typographie(toText(data.card) || plainTitle),
+    description: typographie(toText(data.description)),
+    category: toText(data.category),
+    order: toNumber(data.order) ?? 99,
+    starter: toNumber(data.starter),
+    essentiel: toLines(data.essentiel),
+    image: IMAGE_NAME.test(image) ? image : null,
+    date: toDay(data.date),
+    updated: toDay(data.updated),
+    tag: typographie(toText(data.tag)) || null,
+    intro: typographieHtml(intro),
     sections,
-    readMinutes: Math.max(1, Math.round(words / 200)),
     text,
   };
 };
 
 const cache = new Map<Collection, Doc[]>();
 
+const hasRoute = (collection: Collection, doc: Doc) => (collection === 'wiki' ? doc.slug.length > 0 : doc.slug.length === 1);
+
 export const getDocs = (collection: Collection): Doc[] => {
   const cached = cache.get(collection);
   if (cached) return cached;
-  const docs = walk(path.join(ROOT, collection))
-    .map((file) => loadDoc(collection, file))
-    .sort((a, b) =>
-      collection === 'actualites' ? (b.date ?? '').localeCompare(a.date ?? '') : a.order - b.order || a.title.localeCompare(b.title),
-    );
+  const byHref = new Map<string, Doc>();
+  for (const file of walk(path.join(ROOT, collection)).sort()) {
+    const doc = loadDoc(collection, file);
+    if (hasRoute(collection, doc) && !byHref.has(doc.href)) byHref.set(doc.href, doc);
+  }
+  const docs = [...byHref.values()].sort((a, b) =>
+    collection === 'actualites' ? (b.date ?? '').localeCompare(a.date ?? '') : a.order - b.order || a.title.localeCompare(b.title),
+  );
   cache.set(collection, docs);
   return docs;
 };
@@ -148,7 +163,6 @@ export const toEntry = (doc: Doc) => ({
   title: doc.title,
   category: doc.category,
   description: doc.description,
-  sections: doc.sections.length,
-  readMinutes: doc.readMinutes,
-  text: doc.text,
+  sectionTitles: doc.sections.map((section) => section.plainTitle),
+  text: [...doc.essentiel, doc.text].join(' '),
 });

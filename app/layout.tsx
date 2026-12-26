@@ -1,41 +1,39 @@
 import type { Metadata, Viewport } from 'next';
-import { Geist, Geist_Mono } from 'next/font/google';
-import { MotionProvider } from '@/components/MotionProvider';
-import { Header } from '@/components/Header';
-import { Footer } from '@/components/Footer';
-import { HideOnStaff } from '@/components/HideOnStaff';
+import localFont from 'next/font/local';
+import depart from '@/lib/depart.json';
 import { SITE, withBase } from '@/lib/site';
 import './globals.css';
 
-const geist = Geist({ subsets: ['latin'], weight: ['400', '500', '600', '700', '800'], variable: '--font-sans' });
-const mono = Geist_Mono({ subsets: ['latin'], weight: ['400', '500'], variable: '--font-mono' });
+const montserrat = localFont({
+  src: './fonts/montserrat-latin.woff2',
+  weight: '100 900',
+  variable: '--police',
+  display: 'swap',
+  adjustFontFallback: false,
+  fallback: ['Repli Arial', 'Repli Roboto', 'system-ui', 'sans-serif'],
+});
 
 export const metadata: Metadata = {
   metadataBase: new URL(`${SITE.url}/`),
-  title: { default: SITE.title, template: '%s | Wiki Story V' },
+  title: { default: SITE.title, template: `%s | ${SITE.name}` },
   description: SITE.description,
-  icons: { icon: withBase('/favicon.png') },
-  openGraph: { type: 'website', siteName: 'Story V', images: [withBase('/images/hero.jpg')] },
+  openGraph: { type: 'website', siteName: SITE.name, locale: 'fr_FR', images: [{ url: withBase('/og/accueil.jpg'), width: 1200, height: 630, alt: SITE.name }] },
+  twitter: { card: 'summary_large_image' },
 };
 
-export const viewport: Viewport = { themeColor: '#0a0c0b' };
+export const viewport: Viewport = { themeColor: '#0B0D0C', colorScheme: 'dark' };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="fr" className={`${geist.variable} ${mono.variable}`} style={{ '--grain': `url(${withBase('/images/grain.png')})`, '--skyline': `url(${withBase('/images/skyline.jpg')})` } as React.CSSProperties}>
+    <html lang="fr" className={montserrat.variable} data-scroll-behavior="smooth" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: depart.animations }} />
+      </head>
       <body>
-        <a className="skip" href="#contenu">
+        <a className="evitement" href="#contenu">
           Aller au contenu
         </a>
-        <MotionProvider>
-          <HideOnStaff>
-            <Header />
-          </HideOnStaff>
-          <main id="contenu">{children}</main>
-          <HideOnStaff>
-            <Footer />
-          </HideOnStaff>
-        </MotionProvider>
+        {children}
       </body>
     </html>
   );

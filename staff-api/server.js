@@ -1,79 +1,92 @@
-// Serveur de l'Espace staff du wiki Story V (Node 22, sans dépendance).
-// - /api/... : connexion Discord + publication sur GitHub (voir src/handler.js)
-// - le reste : sert le wiki construit (STATIC_DIR), si tu veux l'héberger sur ton domaine.
 import { createServer } from 'node:http';
-import { readFile, stat } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
-import { extname, join, normalize, resolve } from 'node:path';
-import { execFile } from 'node:child_process';
-import { handle } from './src/handler.js';
+import { HttpError } from './src/erreurs.js';
+import { repondre } from './src/handler.js';
+import { tropDeDemandes, visiteur } from './src/limites.js';
 
 if (existsSync('.env')) process.loadEnvFile('.env');
 
-const REQUIRED = ['DISCORD_CLIENT_ID', 'DISCORD_CLIENT_SECRET', 'GITHUB_TOKEN', 'SESSION_SECRET', 'STAFF_GUILD_ID', 'SITE_URL', 'API_URL', 'REPO'];
-const missing = REQUIRED.filter((key) => !process.env[key]);
-if (!['ROLES_ADMIN', 'ROLES_EDITEUR', 'ROLES_REDACTEUR'].some((key) => process.env[key])) missing.push('ROLES_ADMIN (au moins un grade)');
-if (missing.length) {
-  console.error(`Il manque dans .env : ${missing.join(', ')}`);
-  process.exit(1);
-}
-
 const PORT = Number(process.env.PORT || 3100);
-const STATIC_DIR = process.env.STATIC_DIR ? resolve(process.env.STATIC_DIR) : null;
+const METHODES = ['GET', 'PUT', 'POST', 'DELETE'];
+const PAR_MINUTE = 120;
+const CONNEXIONS_PAR_MINUTE = 10;
 
-// Le wiki construit vit dans la branche site-vps du dépôt : on la récupère toutes les minutes,
-// pour que chaque publication de l'Espace staff arrive en ligne toute seule.
-if (STATIC_DIR && existsSync(join(STATIC_DIR, '.git'))) {
-  const pull = () =>
-    execFile('git', ['-C', STATIC_DIR, 'pull', '--ff-only', '--quiet'], (error) => {
-      if (error) {
-        // La branche est réécrite à chaque build : on se recale sur la version distante.
-        execFile('git', ['-C', STATIC_DIR, 'fetch', '--quiet', 'origin', 'site-vps'], () =>
-          execFile('git', ['-C', STATIC_DIR, 'reset', '--hard', '--quiet', 'origin/site-vps'], () => {}),
-        );
-      }
-    });
-  pull();
-  setInterval(pull, 60_000);
-}
-const TYPES = {
-  '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.json': 'application/json',
-  '.xml': 'application/xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.webp': 'image/webp',
-  '.gif': 'image/gif', '.svg': 'image/svg+xml', '.ico': 'image/x-icon', '.woff2': 'font/woff2', '.txt': 'text/plain',
-};
+const sansBarre = (adresse) => adresse?.replace(/\/+$/, '');
+const env = { ...process.env, SITE_URL: sansBarre(process.env.SITE_URL), API_URL: sansBarre(process.env.API_URL) };
+const manquants = [
+  ...['DISCORD_CLIENT_ID', 'DISCORD_CLIENT_SECRET', 'GITHUB_TOKEN', 'STAFF_GUILD_ID', 'REPO'].filter((cle) => !env[cle]),
+  ...['SITE_URL', 'API_URL'].filter((cle) => !URL.canParse(env[cle])),
+];
+const ouvert = manquants.length === 0;
+if (!ouvert) console.error(`Espace staff fermé, il manque : ${manquants.join(', ')}`);
 
-const serveStatic = async (pathname, res) => {
-  let file = normalize(join(STATIC_DIR, decodeURIComponent(pathname)));
-  if (!file.startsWith(STATIC_DIR)) return false;
+const lireJson = async (req, max) => {
+  if (Number(req.headers['content-length'] ?? 0) > max) throw new HttpError(413, 'Envoi trop lourd.');
+  const morceaux = [];
+  let taille = 0;
   try {
-    if ((await stat(file)).isDirectory()) file = join(file, 'index.html');
-    const body = await readFile(file);
-    res.writeHead(200, { 'content-type': TYPES[extname(file)] ?? 'application/octet-stream' });
-    res.end(body);
-    return true;
+    for await (const morceau of req) {
+      taille += morceau.length;
+      if (taille > max) break;
+      morceaux.push(morceau);
+    }
   } catch {
-    return false;
+    throw new HttpError(400, 'Envoi interrompu.');
   }
+  if (taille > max) throw new HttpError(413, 'Envoi trop lourd.');
+  let corps;
+  try {
+    corps = JSON.parse(Buffer.concat(morceaux).toString('utf8'));
+  } catch {
+    throw new HttpError(400, 'Demande illisible.');
+  }
+  if (typeof corps !== 'object' || corps === null || Array.isArray(corps)) throw new HttpError(400, 'Demande illisible.');
+  return corps;
 };
 
-const readBody = (req) =>
-  new Promise((ok, fail) => {
-    const chunks = [];
-    req.on('data', (c) => chunks.push(c));
-    req.on('end', () => ok(Buffer.concat(chunks)));
-    req.on('error', fail);
+const envoyer = (req, res, { status, corps, location, cookies = [] }) => {
+  if (res.headersSent || res.destroyed) return;
+  const texte = corps === undefined ? '' : JSON.stringify(corps);
+  res.writeHead(status, {
+    'content-type': 'application/json; charset=utf-8',
+    'content-length': Buffer.byteLength(texte),
+    'cache-control': 'no-store',
+    'x-content-type-options': 'nosniff',
+    'content-security-policy': "default-src 'none'; frame-ancestors 'none'",
+    ...(location ? { location } : {}),
+    ...(cookies.length ? { 'set-cookie': cookies } : {}),
+    ...(req.complete ? {} : { connection: 'close' }),
   });
+  res.end(texte);
+};
 
-createServer(async (req, res) => {
-  const url = new URL(req.url, `http://${req.headers.host ?? 'localhost'}`);
-  if (url.pathname.startsWith('/api/')) {
-    const body = ['GET', 'HEAD', 'OPTIONS'].includes(req.method) ? undefined : await readBody(req);
-    const response = await handle(new Request(url, { method: req.method, headers: req.headers, body }), process.env);
-    res.writeHead(response.status, Object.fromEntries(response.headers));
-    res.end(Buffer.from(await response.arrayBuffer()));
-    return;
+const refuser = (status, error) => ({ status, corps: { error } });
+
+const traiter = async (req) => {
+  if (!METHODES.includes(req.method)) return refuser(405, 'Méthode refusée.');
+  const url = URL.parse(req.url, 'http://api');
+  if (!url?.pathname.startsWith('/api/')) return refuser(404, 'Introuvable.');
+  const chemin = url.pathname.slice('/api'.length);
+  const connexion = chemin === '/login' || chemin === '/callback';
+  const versSite = (erreur) => ({ status: 302, location: `${env.SITE_URL}/staff/#erreur=${erreur}` });
+  const ip = visiteur(req);
+  if (tropDeDemandes(ip, PAR_MINUTE)) return refuser(429, 'Trop de demandes. Attends une minute.');
+  if (!ouvert) {
+    if (chemin === '/etat') return { status: 200, corps: { ouvert: false, connecte: false, admin: false } };
+    return connexion && URL.canParse(env.SITE_URL) ? versSite('ferme') : refuser(503, 'L’Espace staff n’est pas encore ouvert.');
   }
-  if (STATIC_DIR && (await serveStatic(url.pathname, res))) return;
-  if (STATIC_DIR && (await serveStatic('/404.html', res))) return;
-  res.writeHead(404).end('Introuvable');
-}).listen(PORT, () => console.log(`Espace staff du wiki prêt sur le port ${PORT}`));
+  if (connexion && tropDeDemandes(`connexion ${ip}`, CONNEXIONS_PAR_MINUTE)) return versSite('attente');
+  return repondre(env, { methode: req.method, chemin, parametres: url.searchParams, entetes: req.headers, ip, lireJson: (max) => lireJson(req, max) });
+};
+
+const serveur = createServer((req, res) => {
+  traiter(req)
+    .catch((error) => {
+      if (!req.destroyed) console.error(error);
+      return refuser(500, 'Erreur du serveur. Réessaie dans un instant.');
+    })
+    .then((reponse) => envoyer(req, res, reponse));
+});
+serveur.headersTimeout = 10_000;
+serveur.requestTimeout = 60_000;
+serveur.listen(PORT, '127.0.0.1', () => console.info(`Espace staff du wiki prêt sur le port ${PORT}`));

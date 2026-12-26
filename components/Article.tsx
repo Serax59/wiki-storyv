@@ -1,90 +1,130 @@
 import type { ReactNode } from 'react';
-import Link from 'next/link';
+import { campDe } from '@/lib/camp';
 import type { Doc } from '@/lib/content';
 import { formatDate } from '@/lib/content';
-import { SITE, withBase } from '@/lib/site';
-import { Breadcrumb } from './Blocks';
-import { Reveal } from './motion';
-import { SideSearch, Toc } from './wiki/Toc';
-import { Banner } from './Banner';
+import { historiqueDe } from '@/lib/historique';
+import { adresseHistorique, momentDe } from '@/lib/registre';
+import { photoDe, SITE } from '@/lib/site';
+import { Banniere } from './Banniere';
+import { Bouton } from './Bouton';
+import type { Etape } from './Fil';
+import { Icone } from './Icone';
+import { Lien } from './Lien';
+import { Liste } from './Liste';
+import { Visuel } from './Visuel';
+import { CopierLien } from './wiki/CopierLien';
+import { Sommaire, SommaireRepliable } from './wiki/Sommaire';
+import '@/app/(site)/wiki/wiki.css';
 
-type Props = {
-  doc: Doc;
-  crumbs: { href?: string; label: string }[];
-  kicker: string;
-  source: string;
-  related?: Doc[];
-  extra?: ReactNode;
-};
+type Props = { doc: Doc; fil: Etape[]; precedent?: Doc; suivant?: Doc; aussi?: Doc[]; children?: ReactNode };
 
-export const Article = ({ doc, crumbs, kicker, source, related = [], extra }: Props) => (
-  <div className="wrap article">
-    <Breadcrumb items={crumbs} />
-    <Reveal className="article__head">
-      <p className="kicker">{kicker}</p>
-      <h1 className="article__title">{doc.title}</h1>
-      <p className="article__meta">
-        <b>{doc.sections.length}</b> sections <b>{doc.readMinutes} min</b> de lecture {doc.date && <span>{formatDate(doc.date)}</span>} <span>{source}</span>
-      </p>
-    </Reveal>
+const Voisins = ({ precedent, suivant }: Pick<Props, 'precedent' | 'suivant'>) => (
+  <nav className="voisins" aria-label="Autres chapitres">
+    {precedent && (
+      <Lien href={precedent.href} rel="prev" className="voisins__precedent" data-camp={campDe(precedent.href)}>
+        <Icone nom="arrow-left" />
+        <span>
+          <small>Précédent</small>
+          <b>{precedent.title}</b>
+        </span>
+      </Lien>
+    )}
+    {suivant && (
+      <Lien href={suivant.href} rel="next" className="voisins__suivant contour" data-camp={campDe(suivant.href)}>
+        <span className="voisins__texte">
+          <small>Suivant</small>
+          <b className="griffable">
+            <span className="entailles" aria-hidden="true" />
+            {suivant.title}
+          </b>
+          <span>{suivant.description}</span>
+        </span>
+        <span className="voisins__objet">
+          <Visuel nom={photoDe(suivant)} camp={campDe(suivant.href)} sizes="(min-width: 768px) 260px, 120px" />
+        </span>
+        <Icone nom="arrow-right" taille={28} className="voisins__fleche" />
+      </Lien>
+    )}
+  </nav>
+);
 
-    <div className="article__layout">
-      <article className="article__body">
-        {doc.image && (
-          <Reveal className="article__cover">
-            <Banner image={doc.image} label={doc.card} kicker={kicker} />
-          </Reveal>
-        )}
-        {doc.essentiel.length > 0 && (
-          <Reveal className="essentiel" delay={0.1}>
-            <p className="essentiel__title">L’essentiel en 30 secondes</p>
-            <ul>
-              {doc.essentiel.map((line) => (
-                <li key={line}>{line}</li>
-              ))}
-            </ul>
-          </Reveal>
-        )}
-        {doc.intro && <div className="prose" dangerouslySetInnerHTML={{ __html: doc.intro }} />}
-        {extra}
-        {doc.sections.map((section, i) => (
-          <Reveal key={section.id} className="article__section">
-            <section id={section.id} aria-labelledby={`${section.id}-t`}>
-              <p className="article__num serif-accent">{String(i + 1).padStart(2, '0')}</p>
-              <h2 id={`${section.id}-t`}>{section.title}</h2>
-              <div className="prose" dangerouslySetInnerHTML={{ __html: section.html }} />
+export const Article = ({ doc, fil, precedent, suivant, aussi = [], children }: Props) => {
+  const ancres = doc.sections.map(({ id, title }) => ({ id, title }));
+  const sommaire = ancres.length > 1;
+  const [version] = historiqueDe(doc.href);
+  const moment = version && momentDe(version.date);
+  return (
+    <div data-camp={campDe(doc.href)}>
+      <Banniere
+        photo={photoDe(doc)}
+        camp={campDe(doc.href)}
+        titre={doc.title}
+        accroche={doc.description}
+        fil={fil}
+        meta={[
+          ...(doc.date ? [<time key="date" dateTime={doc.date}>{formatDate(doc.date)}</time>] : []),
+          ...(version && moment
+            ? [
+                <time key="version" dateTime={version.date}>
+                  Mis à jour le {moment.jour}/{moment.annee} à {moment.heure}
+                </time>,
+                <Lien key="historique" className="lien-texte" href={adresseHistorique(doc.href)}>
+                  Voir l’historique de la page
+                </Lien>,
+              ]
+            : []),
+        ]}
+      />
+      <article className="cadre article">
+        <div className="article__corps">
+          {sommaire && <SommaireRepliable ancres={ancres} />}
+          {doc.essentiel.length > 0 && (
+            <div className="essentiel" role="region" aria-labelledby="titre-essentiel">
+              <h2 id="titre-essentiel">L’essentiel</h2>
+              <ul className="essentiel__liste">
+                {doc.essentiel.map((point) => (
+                  <li key={point}>{point}</li>
+                ))}
+              </ul>
+            </div>
+          )}
+          {doc.intro && <div className="prose" dangerouslySetInnerHTML={{ __html: doc.intro }} />}
+          {children}
+          {doc.sections.map(({ id, title, html }, i) => (
+            <section key={id} id={id} className="chapitre" aria-labelledby={`titre-${id}`}>
+              <div className="chapitre__tete">
+                <span className="chapitre__numero" aria-hidden="true">
+                  {i + 1}
+                </span>
+                <h2 id={`titre-${id}`}>{title}</h2>
+                <CopierLien ancre={id} titre={title} />
+              </div>
+              <div className="prose" dangerouslySetInnerHTML={{ __html: html }} />
             </section>
-          </Reveal>
-        ))}
-
-        {related.length > 0 && (
-          <div className="related">
-            <p className="side-card__title">À lire aussi</p>
-            <div className="related__grid">
-              {related.map((r) => (
-                <Link key={r.href} href={r.href} className="related__card">
-                  <b>{r.title}</b>
-                  <small>{r.readMinutes} min de lecture</small>
-                </Link>
-              ))}
+          ))}
+        </div>
+        <aside className="article__cote" aria-label="Repères">
+          <div className="article__reperes">
+            {sommaire && <Sommaire ancres={ancres} />}
+            <div className="aide">
+              <h2>Une question&nbsp;?</h2>
+              <p>
+                Pose-la dans le salon Questions, ou tape <code>/wiki</code> sur le Discord.
+              </p>
+              <Bouton variante="secondaire" taille="compact" href={SITE.discord} icone="discord">
+                Aller sur le Discord
+              </Bouton>
             </div>
           </div>
+        </aside>
+        {(precedent || suivant) && <Voisins precedent={precedent} suivant={suivant} />}
+        {aussi.length > 0 && (
+          <aside className="aussi" aria-labelledby="titre-aussi">
+            <h2 id="titre-aussi">À lire aussi</h2>
+            <Liste lignes={aussi.map((d) => ({ href: d.href, titre: d.title, texte: d.description, photo: photoDe(d), camp: campDe(d.href) }))} />
+          </aside>
         )}
       </article>
-
-      <aside className="article__aside">
-        <div className="aside-sticky">
-          <SideSearch wikiHref={withBase('/wiki/')} />
-          {doc.sections.length > 1 && <Toc items={doc.sections.map(({ id, title }) => ({ id, title }))} />}
-          <div className="side-card side-card--dark">
-            <p className="side-card__big">Une question ?</p>
-            <p>Ouvre un ticket sur le Discord ou tape /wiki.</p>
-            <a className="btn btn--accent btn--block" href={SITE.discord} target="_blank" rel="noreferrer">
-              Rejoindre le Discord
-            </a>
-          </div>
-        </div>
-      </aside>
     </div>
-  </div>
-);
+  );
+};

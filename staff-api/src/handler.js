@@ -1,240 +1,217 @@
-// Espace staff du wiki Story V : connexion Discord + publication sur GitHub.
-// Écrit en API web standard (Request/Response), lancé sous Node 22 par server.js (PM2 sur le VPS).
+import { randomUUID } from 'node:crypto';
+import { HttpError } from './erreurs.js';
+import { ajouterImage, enregistrerPage, listerPages, listerRetirees, listerVersions, ouvrirPage, ouvrirVersion, retirerPage, sourceDeVersion } from './github.js';
+import { noter } from './journal.js';
+import { tropDeDemandes } from './limites.js';
+import { ecrirePage, lirePage, verifierChemin } from './page.js';
+import { auMoins, demarrerConnexion, lireEtat, fermerSession, lireSession, liste, terminerConnexion } from './session.js';
 
-const DISCORD = 'https://discord.com/api/v10';
-const GITHUB = 'https://api.github.com';
-const SESSION_HOURS = 12;
-const MAX_IMAGE_BYTES = 5 * 1024 * 1024;
-const PAGE_PATH = /^content\/wiki\/[a-z0-9-]+(\/[a-z0-9-]+)*\.md$/;
-const IMAGE_EXT = { 'image/png': 'png', 'image/jpeg': 'jpg', 'image/webp': 'webp', 'image/gif': 'gif' };
+const PAGE_MAX = 1024 * 1024;
+const IMAGE_MAX = 5 * 1024 * 1024;
+const PUBLICATIONS_PAR_MINUTE = 10;
+const SHA = /^[0-9a-f]{40,64}$/;
+const AUTEUR_MAX = 60;
+const RESUME_MAX = 200;
+const FORMATS = [
+  ['png', /^\x89PNG\r\n\x1a\n/],
+  ['jpg', /^\xff\xd8\xff/],
+  ['webp', /^RIFF[\s\S]{4}WEBPVP8[ LX]/],
+  ['gif', /^GIF8[79]a/],
+];
 
-const enc = new TextEncoder();
-const b64url = (bytes) => btoa(String.fromCharCode(...new Uint8Array(bytes))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
-const fromB64url = (s) => Uint8Array.from(atob(s.replace(/-/g, '+').replace(/_/g, '/')), (c) => c.charCodeAt(0));
-const utf8ToB64 = (text) => {
-  const bytes = enc.encode(text);
-  let bin = '';
-  for (let i = 0; i < bytes.length; i += 0x8000) bin += String.fromCharCode(...bytes.subarray(i, i + 0x8000));
-  return btoa(bin);
-};
-const b64ToUtf8 = (b64) => new TextDecoder().decode(Uint8Array.from(atob(b64.replace(/\n/g, '')), (c) => c.charCodeAt(0)));
-
-// Grades : admin = tout (créer, modifier, retirer) ; editeur = créer et modifier ; redacteur = modifier
-// les pages existantes des catégories de REDACTEUR_CATEGORIES (toutes si vide).
-const LEVELS = ['redacteur', 'editeur', 'admin'];
-const roleList = (value) => (value ?? '').split(',').map((r) => r.trim()).filter(Boolean);
-const levelFor = (env, roles) => {
-  for (const level of [...LEVELS].reverse()) {
-    if (roleList(env[`ROLES_${level.toUpperCase()}`]).some((r) => roles.includes(r))) return level;
-  }
-  return null;
-};
-const atLeast = (user, level) => LEVELS.indexOf(user.level) >= LEVELS.indexOf(level);
-const canEditCategory = (env, user, category) => {
-  if (atLeast(user, 'editeur')) return true;
-  const allowed = roleList(env.REDACTEUR_CATEGORIES);
-  return allowed.length === 0 || allowed.includes(category);
-};
-const requireLevel = (user, level, message) => {
-  if (!atLeast(user, level)) throw new HttpError(403, message);
+const exiger = (user, grade, message) => {
+  if (!auMoins(user, grade)) throw new HttpError(403, message);
 };
 
-class HttpError extends Error {
-  constructor(status, message) {
-    super(message);
-    this.status = status;
-  }
-}
-
-const hmacKey = (secret) => crypto.subtle.importKey('raw', enc.encode(secret), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign', 'verify']);
-
-const signSession = async (env, user) => {
-  const payload = b64url(enc.encode(JSON.stringify({ ...user, exp: Date.now() + SESSION_HOURS * 3600e3 })));
-  const sig = await crypto.subtle.sign('HMAC', await hmacKey(env.SESSION_SECRET), enc.encode(payload));
-  return `${payload}.${b64url(sig)}`;
+const peutModifier = (env, user, categorie) => {
+  if (auMoins(user, 'editeur')) return true;
+  const permises = liste(env.REDACTEUR_CATEGORIES);
+  return permises.length === 0 || permises.includes(categorie);
 };
 
-const readSession = async (env, request) => {
-  const token = (request.headers.get('authorization') ?? '').replace(/^Bearer /, '');
-  const [payload, sig] = token.split('.');
-  if (!payload || !sig) throw new HttpError(401, 'Connecte-toi avec Discord.');
-  const ok = await crypto.subtle.verify('HMAC', await hmacKey(env.SESSION_SECRET), fromB64url(sig), enc.encode(payload));
-  if (!ok) throw new HttpError(401, 'Session invalide, reconnecte-toi.');
-  const user = JSON.parse(new TextDecoder().decode(fromB64url(payload)));
-  if (user.exp < Date.now()) throw new HttpError(401, 'Session expirée, reconnecte-toi.');
+const exigerCategorie = (env, user, categorie) => {
+  if (!peutModifier(env, user, categorie)) throw new HttpError(403, `Ton grade ne permet pas de modifier la catégorie ${categorie ?? 'de cette page'}.`);
+};
+
+const verifierSha = (sha) => {
+  if (typeof sha !== 'string' || !SHA.test(sha)) throw new HttpError(400, 'Version de la page invalide. Recharge la page.');
+  return sha;
+};
+
+const nettoyer = (texte) =>
+  texte
+    .toWellFormed()
+    .replace(/[\p{Cc}\u202a-\u202e\u2066-\u2069@#]/gu, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+
+const lireAuteur = (user) => Array.from(nettoyer(user.name)).slice(0, AUTEUR_MAX).join('').trim() || 'Staff';
+
+const lireResume = (resume = '') => {
+  if (typeof resume !== 'string') throw new HttpError(400, 'Le résumé doit être du texte.');
+  const texte = nettoyer(resume);
+  if (texte.length > RESUME_MAX) throw new HttpError(400, `Le résumé est trop long : ${RESUME_MAX} caractères au maximum.`);
+  return texte;
+};
+
+const verifierCommit = (commit) => {
+  if (typeof commit !== 'string' || !SHA.test(commit)) throw new HttpError(400, 'Version demandée invalide.');
+  return commit;
+};
+
+const lireStaff = async (env, { entetes }) => {
+  const user = await lireSession(env, entetes);
+  if (tropDeDemandes(`staff ${user.id}`, 60)) throw new HttpError(429, 'Trop de demandes. Attends une minute.');
   return user;
 };
 
-const github = async (env, path, init = {}) => {
-  const res = await fetch(`${env.GITHUB_API || GITHUB}/repos/${env.REPO}${path}`, {
-    ...init,
-    headers: {
-      authorization: `Bearer ${env.GITHUB_TOKEN}`,
-      accept: 'application/vnd.github+json',
-      'user-agent': 'storyv-wiki-staff',
-      ...(init.body ? { 'content-type': 'application/json' } : {}),
-    },
-  });
-  if (res.status === 409) throw new HttpError(409, 'Quelqu’un a modifié cette page entre-temps. Recharge-la avant de publier.');
-  if (res.status === 404) throw new HttpError(404, 'Page introuvable.');
-  if (!res.ok) throw new HttpError(502, `GitHub a refusé la demande (${res.status}).`);
-  return res.json();
+const limiterPublications = (user) => {
+  if (tropDeDemandes(`publication ${user.id}`, PUBLICATIONS_PAR_MINUTE)) throw new HttpError(429, 'Trop de publications d’un coup. Attends une minute, puis réessaie.');
 };
 
-const branch = (env) => env.BRANCH || 'main';
+const retour = (env, erreur, cookies) => ({ status: 302, location: `${env.SITE_URL}/staff/${erreur ? `#erreur=${erreur}` : ''}`, cookies });
 
-const readTitle = (text) => {
-  const fm = text.match(/^---\n([\s\S]*?)\n---/);
-  const line = (key) => fm?.[1].match(new RegExp(`^${key}:\\s*(.+)$`, 'm'))?.[1].trim().replace(/^["']|["']$/g, '');
-  return { title: line('title') ?? '', category: line('category') ?? '' };
+const lireImage = (data) => {
+  if (typeof data !== 'string' || data.length % 4 !== 0 || !/^[A-Za-z0-9+/]+={0,2}$/.test(data)) throw new HttpError(400, 'Image illisible. Réessaie avec un autre fichier.');
+  const octets = Buffer.from(data, 'base64');
+  if (octets.length > IMAGE_MAX) throw new HttpError(413, 'Image trop lourde (5 Mo maximum).');
+  const format = FORMATS.find(([, signature]) => signature.test(octets.toString('latin1', 0, 16)))?.[0];
+  if (!format) throw new HttpError(400, 'Format d’image non pris en charge (PNG, JPG, WebP ou GIF).');
+  return { octets, format };
 };
-
-const listPages = async (env) => {
-  const tree = await github(env, `/git/trees/${branch(env)}?recursive=1`);
-  const files = tree.tree.filter((f) => f.type === 'blob' && PAGE_PATH.test(f.path));
-  return Promise.all(
-    files.map(async (f) => {
-      const blob = await github(env, `/git/blobs/${f.sha}`);
-      return { path: f.path, ...readTitle(b64ToUtf8(blob.content)) };
-    }),
-  );
-};
-
-const checkPath = (path) => {
-  if (typeof path !== 'string' || !PAGE_PATH.test(path)) throw new HttpError(400, 'Chemin de page invalide.');
-  return path;
-};
-
-const commitMessage = (verb, path, user) => `Wiki : ${verb} ${path.replace(/^content\/wiki\//, '')} (par ${user.name} via l'Espace staff)`;
 
 const routes = {
-  'GET /login': async (env, request) => {
-    const params = new URLSearchParams({
-      client_id: env.DISCORD_CLIENT_ID,
-      redirect_uri: `${env.API_URL}/callback`,
-      response_type: 'code',
-      scope: 'identify guilds.members.read',
-      prompt: 'none',
-    });
-    return Response.redirect(`https://discord.com/oauth2/authorize?${params}`, 302);
+  'GET /etat': async (env, { entetes }) => ({ ouvert: true, ...lireEtat(entetes) }),
+
+  'GET /login': async (env) => {
+    const { adresse, cookies } = demarrerConnexion(env);
+    return { status: 302, location: adresse, cookies };
   },
 
-  'GET /callback': async (env, request) => {
-    const url = new URL(request.url);
-    const back = (hash) => Response.redirect(`${env.SITE_URL}/staff/#${hash}`, 302);
-    const code = url.searchParams.get('code');
-    if (!code) return back('erreur=annule');
-    const tokenRes = await fetch(`${DISCORD}/oauth2/token`, {
-      method: 'POST',
-      headers: { 'content-type': 'application/x-www-form-urlencoded' },
-      body: new URLSearchParams({
-        client_id: env.DISCORD_CLIENT_ID,
-        client_secret: env.DISCORD_CLIENT_SECRET,
-        grant_type: 'authorization_code',
-        code,
-        redirect_uri: `${env.API_URL}/callback`,
-      }),
-    });
-    if (!tokenRes.ok) return back('erreur=discord');
-    const { access_token } = await tokenRes.json();
-    const auth = { authorization: `Bearer ${access_token}` };
-    const memberRes = await fetch(`${DISCORD}/users/@me/guilds/${env.STAFF_GUILD_ID}/member`, { headers: auth });
-    if (!memberRes.ok) return back('erreur=pas-membre');
-    const member = await memberRes.json();
-    const level = levelFor(env, member.roles);
-    if (!level) return back('erreur=pas-staff');
-    const u = member.user;
-    const avatar = u.avatar ? `https://cdn.discordapp.com/avatars/${u.id}/${u.avatar}.png?size=64` : null;
-    const token = await signSession(env, { id: u.id, name: member.nick || u.global_name || u.username, avatar, level });
-    return back(`token=${token}`);
+  'GET /callback': async (env, demande) => {
+    const { user, erreur, cookies } = await terminerConnexion(env, demande);
+    if (user) noter(env.JOURNAL_STAFF, user, 'connexion');
+    return retour(env, erreur, cookies);
   },
 
-  'GET /me': async (env, request) => {
-    const user = await readSession(env, request);
-    return { ...user, categories: atLeast(user, 'editeur') ? [] : roleList(env.REDACTEUR_CATEGORIES) };
+  'POST /logout': async (env, { entetes }) => {
+    const { user, cookies } = fermerSession(entetes);
+    if (user) noter(env.JOURNAL_STAFF, user, 'deconnexion');
+    return { corps: { ok: true }, cookies };
   },
 
-  'GET /pages': async (env, request) => {
-    const user = await readSession(env, request);
-    const pages = await listPages(env);
-    return pages.map((p) => ({ ...p, editable: canEditCategory(env, user, p.category) }));
+  'GET /me': async (env, { entetes }) => {
+    const user = await lireSession(env, entetes);
+    return { ...user, categories: auMoins(user, 'editeur') ? [] : liste(env.REDACTEUR_CATEGORIES) };
   },
 
-  'GET /page': async (env, request) => {
-    await readSession(env, request);
-    const path = checkPath(new URL(request.url).searchParams.get('path'));
-    const file = await github(env, `/contents/${path}?ref=${branch(env)}`);
-    return { path, sha: file.sha, text: b64ToUtf8(file.content) };
+  'GET /pages': async (env, demande) => {
+    const user = await lireStaff(env, demande);
+    const pages = await listerPages(env);
+    return pages.map(({ path, title, category, lisible }) => ({ path, title, category, editable: lisible && peutModifier(env, user, category) }));
   },
 
-  'PUT /page': async (env, request) => {
-    const user = await readSession(env, request);
-    const { path, text, sha } = await request.json();
-    checkPath(path);
-    if (typeof text !== 'string' || text.length > 300_000) throw new HttpError(400, 'Contenu invalide.');
-    if (!sha) requireLevel(user, 'editeur', 'Ton grade ne permet pas de créer une page.');
-    const newCategory = readTitle(text).category;
-    if (!canEditCategory(env, user, newCategory)) throw new HttpError(403, `Ton grade ne permet pas de modifier la catégorie ${newCategory}.`);
-    if (sha) {
-      const current = await github(env, `/contents/${path}?ref=${branch(env)}`);
-      const oldCategory = readTitle(b64ToUtf8(current.content)).category;
-      if (!canEditCategory(env, user, oldCategory)) throw new HttpError(403, `Ton grade ne permet pas de modifier la catégorie ${oldCategory}.`);
-    }
-    const res = await github(env, `/contents/${path}`, {
-      method: 'PUT',
-      body: JSON.stringify({ message: commitMessage(sha ? 'modifie' : 'crée', path, user), content: utf8ToB64(text), sha: sha || undefined, branch: branch(env) }),
-    });
-    return { sha: res.content.sha };
+  'GET /page': async (env, demande) => {
+    await lireStaff(env, demande);
+    const path = verifierChemin(demande.parametres.get('path'));
+    const { sha, data, illisibles, body } = await ouvrirPage(env, path);
+    return { path, sha, data, illisibles, body };
   },
 
-  'DELETE /page': async (env, request) => {
-    const user = await readSession(env, request);
-    requireLevel(user, 'admin', 'Seuls les responsables peuvent retirer une page du site.');
-    const { path, sha } = await request.json();
-    checkPath(path);
-    await github(env, `/contents/${path}`, {
-      method: 'DELETE',
-      body: JSON.stringify({ message: commitMessage('retire', path, user), sha, branch: branch(env) }),
-    });
+  'PUT /page': async (env, demande) => {
+    const user = await lireStaff(env, demande);
+    const { path, sha, data, body, resume } = await demande.lireJson(PAGE_MAX);
+    verifierChemin(path);
+    if (sha) verifierSha(sha);
+    else exiger(user, 'editeur', 'Ton grade ne permet pas de créer une page.');
+    const composer = (ancienne) => {
+      if (ancienne) exigerCategorie(env, user, ancienne.data.category);
+      const page = ecrirePage(ancienne ?? lirePage(''), data, body);
+      exigerCategorie(env, user, page.data.category);
+      return page.texte;
+    };
+    const signature = { action: sha ? 'modification' : 'creation', auteur: lireAuteur(user), resume: lireResume(resume ?? '') };
+    const nouveau = await enregistrerPage(env, path, sha, composer, () => limiterPublications(user), signature);
+    if (nouveau !== sha) noter(env.JOURNAL_STAFF, user, sha ? 'modification' : 'creation', { page: path, avant: sha || null, apres: nouveau });
+    return { sha: nouveau };
+  },
+
+  'DELETE /page': async (env, demande) => {
+    const user = await lireStaff(env, demande);
+    exiger(user, 'admin', 'Seuls les responsables peuvent retirer une page du site.');
+    const { path, sha, resume } = await demande.lireJson(PAGE_MAX);
+    verifierChemin(path);
+    verifierSha(sha);
+    const signature = { action: 'retrait', auteur: lireAuteur(user), resume: lireResume(resume ?? '') };
+    limiterPublications(user);
+    await retirerPage(env, path, sha, signature);
+    noter(env.JOURNAL_STAFF, user, 'retrait', { page: path, avant: sha });
     return { ok: true };
   },
 
-  'POST /image': async (env, request) => {
-    const user = await readSession(env, request);
-    const { type, data } = await request.json();
-    const ext = IMAGE_EXT[type];
-    if (!ext || typeof data !== 'string') throw new HttpError(400, 'Format d’image non pris en charge (PNG, JPG, WebP ou GIF).');
-    if (data.length * 0.75 > MAX_IMAGE_BYTES) throw new HttpError(413, 'Image trop lourde (5 Mo maximum).');
-    const name = `${new Date().toISOString().slice(0, 10)}-${crypto.randomUUID().slice(0, 8)}.${ext}`;
-    const path = `public/images/uploads/${name}`;
-    await github(env, `/contents/${path}`, {
-      method: 'PUT',
-      body: JSON.stringify({ message: `Wiki : image ${name} (par ${user.name} via l'Espace staff)`, content: data, branch: branch(env) }),
-    });
-    return { src: `/images/uploads/${name}` };
+  'GET /historique': async (env, demande) => {
+    await lireStaff(env, demande);
+    const path = verifierChemin(demande.parametres.get('path'));
+    const page = Number(demande.parametres.get('page') ?? 1);
+    if (!Number.isInteger(page) || page < 1 || page > 1000) throw new HttpError(400, 'Numéro de page invalide.');
+    return listerVersions(env, path, page);
+  },
+
+  'GET /version': async (env, demande) => {
+    await lireStaff(env, demande);
+    const path = verifierChemin(demande.parametres.get('path'));
+    return ouvrirVersion(env, path, verifierCommit(demande.parametres.get('commit')));
+  },
+
+  'GET /retirees': async (env, demande) => {
+    const user = await lireStaff(env, demande);
+    exiger(user, 'admin', 'Seuls les responsables voient les pages retirées.');
+    return listerRetirees(env);
+  },
+
+  'PUT /restaurer': async (env, demande) => {
+    const user = await lireStaff(env, demande);
+    exiger(user, 'editeur', 'Ton grade ne permet pas de restaurer une version.');
+    const { path, sha, commit, resume } = await demande.lireJson(PAGE_MAX);
+    verifierChemin(path);
+    if (sha === null) exiger(user, 'admin', 'Seuls les responsables peuvent remettre une page retirée.');
+    else verifierSha(sha);
+    verifierCommit(commit);
+    const signature = { action: 'restauration', auteur: lireAuteur(user), resume: lireResume(resume ?? ''), version: commit };
+    const source = await sourceDeVersion(env, path, commit);
+    const nouveau = await enregistrerPage(env, path, sha, () => source, () => limiterPublications(user), signature);
+    if (nouveau !== sha) noter(env.JOURNAL_STAFF, user, 'restauration', { page: path, avant: sha, apres: nouveau, commit });
+    return { sha: nouveau };
+  },
+
+  'POST /image': async (env, demande) => {
+    const user = await lireStaff(env, demande);
+    if (tropDeDemandes(`image ${user.id}`, 10)) throw new HttpError(429, 'Trop d’images d’un coup. Attends une minute.');
+    const { data } = await demande.lireJson(Math.ceil(IMAGE_MAX / 3) * 4 + 1024);
+    const { octets, format } = lireImage(data);
+    const nom = `${new Date().toISOString().slice(0, 10)}-${randomUUID().slice(0, 8)}.${format}`;
+    await ajouterImage(env, nom, octets.toString('base64'));
+    noter(env.JOURNAL_STAFF, user, 'image', { image: nom, octets: octets.length });
+    return { src: `/images/uploads/${nom}` };
   },
 };
 
-const cors = (env) => ({
-  'access-control-allow-origin': new URL(env.SITE_URL).origin,
-  'access-control-allow-headers': 'authorization, content-type',
-  'access-control-allow-methods': 'GET, PUT, POST, DELETE, OPTIONS',
-  'access-control-max-age': '86400',
-});
+const verifierOrigine = (env, { methode, entetes }) => {
+  if (methode === 'GET') return;
+  if (entetes.origin !== new URL(env.SITE_URL).origin) throw new HttpError(403, 'Origine refusée.');
+  if (!/^application\/json\b/i.test(entetes['content-type'] ?? '')) throw new HttpError(415, 'Format refusé.');
+};
 
-export const handle = async (request, env) => {
-  if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers: cors(env) });
-  const path = new URL(request.url).pathname.replace(/^\/api(?=\/)/, '');
-  const route = routes[`${request.method} ${path}`];
-  if (!route) return new Response('Introuvable', { status: 404, headers: cors(env) });
+export const repondre = async (env, demande) => {
+  const cle = `${demande.methode} ${demande.chemin}`;
+  if (!Object.hasOwn(routes, cle)) return { status: 404, corps: { error: 'Introuvable.' } };
   try {
-    const result = await route(env, request);
-    if (result instanceof Response) return result;
-    return Response.json(result, { headers: cors(env) });
+    verifierOrigine(env, demande);
+    const resultat = await routes[cle](env, demande);
+    return resultat.status || resultat.cookies ? { status: 200, ...resultat } : { status: 200, corps: resultat };
   } catch (error) {
-    const status = error instanceof HttpError ? error.status : 500;
-    const message = error instanceof HttpError ? error.message : 'Erreur du serveur, réessaie dans un instant.';
-    if (status === 500) console.error(error);
-    return Response.json({ error: message }, { status, headers: cors(env) });
+    if (error instanceof HttpError) return { status: error.status, corps: { error: error.message } };
+    console.error(error);
+    return { status: 500, corps: { error: 'Erreur du serveur. Réessaie dans un instant.' } };
   }
 };

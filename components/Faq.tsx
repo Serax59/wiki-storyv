@@ -1,45 +1,28 @@
-'use client';
+import { ancreDe } from '@/lib/ancre';
+import type { Question } from '@/lib/site';
+import { Lien } from './Lien';
+import { OuvrirAncre } from './OuvrirAncre';
 
-import { useState } from 'react';
-import { AnimatePresence, motion } from 'motion/react';
-import { EASE } from './motion';
+type Props = { questions: Question[]; niveau?: 'h2' | 'h3'; ouverte?: boolean };
 
-export const Faq = ({ items }: { items: { q: string; a: string }[] }) => {
-  const [open, setOpen] = useState<number | null>(0);
-  return (
-    <div className="faq">
-      {items.map((item, i) => {
-        const isOpen = open === i;
-        return (
-          <div key={item.q} className={`faq__item ${isOpen ? 'is-open' : ''}`}>
-            <h3>
-              <button type="button" aria-expanded={isOpen} aria-controls={`faq-${i}`} id={`faq-q-${i}`} onClick={() => setOpen(isOpen ? null : i)}>
-                <span>{item.q}</span>
-                <span className="faq__icon" aria-hidden="true">
-                  <motion.i animate={{ rotate: isOpen ? 90 : 0, opacity: isOpen ? 0 : 1 }} />
-                  <i />
-                </span>
-              </button>
-            </h3>
-            <AnimatePresence initial={false}>
-              {isOpen && (
-                <motion.div
-                  id={`faq-${i}`}
-                  role="region"
-                  aria-labelledby={`faq-q-${i}`}
-                  className="faq__answer"
-                  initial={{ height: 0, opacity: 0 }}
-                  animate={{ height: 'auto', opacity: 1 }}
-                  exit={{ height: 0, opacity: 0 }}
-                  transition={{ duration: 0.35, ease: EASE }}
-                >
-                  <p>{item.a}</p>
-                </motion.div>
-              )}
-            </AnimatePresence>
-          </div>
-        );
-      })}
-    </div>
-  );
-};
+export const Faq = ({ questions, niveau: Titre = 'h3', ouverte = false }: Props) => (
+  <div className="faq">
+    <OuvrirAncre />
+    {questions.map(({ q, a, lien }, i) => (
+      <details key={q} id={ancreDe(q)} name="faq" open={ouverte && i === 0}>
+        <summary>
+          <Titre className="faq__question">{q}</Titre>
+          <span className="faq__signe" />
+        </summary>
+        <div className="faq__reponse">
+          <p>{a}</p>
+          {lien && (
+            <Lien className="lien" href={lien.href}>
+              {lien.texte}
+            </Lien>
+          )}
+        </div>
+      </details>
+    ))}
+  </div>
+);

@@ -1,0 +1,164 @@
+{
+  "billets": {
+    "l": 960,
+    "h": 550,
+    "largeurs": [320, 640, 960],
+    "camps": ["vert", "rouge", "rose"]
+  },
+  "bombe": {
+    "l": 511,
+    "h": 904,
+    "largeurs": [181, 362, 511],
+    "camps": ["vert", "rouge", "rose"]
+  },
+  "cadenas": {
+    "l": 652,
+    "h": 911,
+    "largeurs": [229, 458, 652],
+    "camps": ["vert", "rose"]
+  },
+  "cafe": {
+    "l": 940,
+    "h": 943,
+    "largeurs": [319, 638, 940],
+    "camps": ["vert"]
+  },
+  "cagoule": {
+    "l": 636,
+    "h": 920,
+    "largeurs": [221, 442, 636],
+    "camps": ["vert", "rouge", "rose"]
+  },
+  "carte": {
+    "l": 981,
+    "h": 679,
+    "largeurs": [320, 640, 960],
+    "camps": ["vert", "rose"]
+  },
+  "casque": {
+    "l": 926,
+    "h": 896,
+    "largeurs": [320, 640, 926],
+    "camps": ["vert", "jaune", "orange", "turquoise", "violet", "rose"]
+  },
+  "cigare": {
+    "l": 837,
+    "h": 527,
+    "largeurs": [320, 640, 837],
+    "camps": ["vert"]
+  },
+  "cles": {
+    "l": 891,
+    "h": 739,
+    "largeurs": [320, 640, 891],
+    "camps": ["vert", "rose"]
+  },
+  "contrat": {
+    "l": 713,
+    "h": 943,
+    "largeurs": [242, 484, 713],
+    "camps": ["vert", "turquoise"]
+  },
+  "des": {
+    "l": 912,
+    "h": 663,
+    "largeurs": [320, 640, 912],
+    "camps": ["vert", "jaune", "rose"]
+  },
+  "fivem": {
+    "l": 736,
+    "h": 924,
+    "largeurs": [255, 510, 736],
+    "camps": ["vert", "jaune"]
+  },
+  "insigne": {
+    "l": 943,
+    "h": 873,
+    "largeurs": [320, 640, 943],
+    "camps": ["vert", "bleu", "rose"]
+  },
+  "journal": {
+    "l": 960,
+    "h": 802,
+    "largeurs": [320, 640, 960],
+    "camps": ["vert", "orange"]
+  },
+  "livre": {
+    "l": 646,
+    "h": 960,
+    "largeurs": [215, 431, 646],
+    "camps": ["vert", "orange"]
+  },
+  "maillet": {
+    "l": 942,
+    "h": 498,
+    "largeurs": [320, 640, 942],
+    "camps": ["vert", "bleu", "rose"]
+  },
+  "mallette": {
+    "l": 960,
+    "h": 863,
+    "largeurs": [320, 640, 960],
+    "camps": ["vert"]
+  },
+  "megaphone": {
+    "l": 772,
+    "h": 742,
+    "largeurs": [320, 640, 772],
+    "camps": ["vert", "orange", "rose"]
+  },
+  "menottes": {
+    "l": 891,
+    "h": 515,
+    "largeurs": [320, 640, 891],
+    "camps": ["vert", "rouge", "rose"]
+  },
+  "micro": {
+    "l": 525,
+    "h": 892,
+    "largeurs": [188, 377, 525],
+    "camps": ["vert", "orange", "rose"]
+  },
+  "molette": {
+    "l": 799,
+    "h": 678,
+    "largeurs": [320, 640, 799],
+    "camps": ["vert", "jaune"]
+  },
+  "montre": {
+    "l": 367,
+    "h": 931,
+    "largeurs": [126, 252, 367],
+    "camps": ["vert", "rose"]
+  },
+  "passeport": {
+    "l": 741,
+    "h": 915,
+    "largeurs": [259, 518, 741],
+    "camps": ["vert", "jaune", "rose"]
+  },
+  "piedbiche": {
+    "l": 794,
+    "h": 645,
+    "largeurs": [320, 640, 794],
+    "camps": ["vert", "rouge", "rose"]
+  },
+  "radio": {
+    "l": 435,
+    "h": 970,
+    "largeurs": [144, 287, 431],
+    "camps": ["vert", "jaune", "rose"]
+  },
+  "stetho": {
+    "l": 617,
+    "h": 894,
+    "largeurs": [221, 442, 617],
+    "camps": ["vert", "turquoise", "rose"]
+  },
+  "telephone": {
+    "l": 568,
+    "h": 933,
+    "largeurs": [195, 390, 568],
+    "camps": ["vert", "rouge", "violet", "rose"]
+  }
+}

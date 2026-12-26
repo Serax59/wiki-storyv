@@ -1,38 +1,91 @@
+import type { Metadata } from 'next';
+
+export const PANEL = 'https://panel.storyvrp.fr';
+
 export const SITE = {
   name: 'Story V',
   title: 'Story V | Serveur GTA RP français sur FiveM',
   description:
-    "Story V est un serveur GTA RP français sur FiveM. Wiki officiel : règlement, guides pour débuter, légal, illégal et services publics.",
+    'Story V est un serveur GTA RP français sur FiveM. Wiki officiel\u00a0: règlement, guides pour débuter, légal, illégal et services publics.',
   url: process.env.NEXT_PUBLIC_SITE_URL ?? 'https://wiki.storyvrp.fr',
   discord: 'https://discord.gg/storyv',
+  offres: 'https://discord.gg/TZwAuqecZ5',
   fivem: 'https://fivem.net',
-  /** Date d'ouverture au format ISO (ex. '2027-01-10T20:00:00+01:00'), ou null si elle n'est pas encore annoncée. */
   openingDate: null as string | null,
 };
 
 export const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH ?? '';
 
-/** Ajoute le basePath à un chemin interne du site (images, liens bruts). */
 export const withBase = (path: string) => (path.startsWith('/') ? `${BASE_PATH}${path}` : path);
 
-export const NAV = [
-  { href: '/actualites/', label: 'Actualités' },
-  { href: '/guides/', label: 'Guides' },
+export const NAV: { href?: string; label: string }[] = [
+  { href: '/', label: 'Accueil' },
   { href: '/wiki/', label: 'Wiki' },
+  { href: '/guides/', label: 'Guides' },
+  { href: '/actualites/', label: 'Actualités' },
   { href: '/recrutements/', label: 'Recrutements' },
+  { href: '/faq/', label: 'FAQ' },
+  { label: 'Boutique' },
 ];
 
-export const FAQ = [
-  { q: 'Story V est-il gratuit ?', a: "Oui. FiveM est gratuit et le serveur aussi. Il te faut seulement une copie de GTA V sur PC." },
-  { q: 'Faut-il passer une whitelist ?', a: "Non. Rejoins le Discord, accepte le règlement et relie ton compte Discord à FiveM : c'est tout." },
-  { q: 'Quand ouvre le serveur ?', a: "La date est annoncée sur le Discord. Rejoins-le pour être prévenu en premier." },
-  { q: 'Comment créer un groupe illégal ?', a: "Sur dossier, en ticket sur le Discord : histoire, 4 membres minimum, territoire visé. Tout le monde part de zéro." },
-  { q: "Comment rejoindre l'équipe ?", a: "Le staff recrute : toutes les infos sont sur la page Recrutements." },
-  { q: "J'ai perdu des objets à cause d'un bug, je fais quoi ?", a: "Ouvre un ticket Remboursement sur le Discord avec une preuve vidéo." },
+export const PHOTO_PAR_CATEGORIE: Record<string, string> = {
+  Règlement: 'regle-index',
+  'Services publics': 'ville-services',
+  Légal: 'ville-legal',
+  Illégal: 'ville-illegal',
+};
+
+export const photoDe = (page: { image: string | null; category: string }) =>
+  page.image?.replace(/\.\w+$/, '') ?? (Object.hasOwn(PHOTO_PAR_CATEGORIE, page.category) ? PHOTO_PAR_CATEGORIE[page.category]! : 'defaut');
+
+type Apercu = { titre: string; description: string; photo: string; publieLe?: string | null };
+
+export const metaPage = ({ titre, description, photo, publieLe }: Apercu): Metadata => ({
+  title: titre,
+  description,
+  alternates: { canonical: './' },
+  openGraph: {
+    ...(publieLe ? { type: 'article', publishedTime: publieLe } : { type: 'website' }),
+    siteName: SITE.name,
+    locale: 'fr_FR',
+    url: './',
+    images: [{ url: withBase(`/og/${photo}.jpg`), width: 1200, height: 630, alt: titre }],
+  },
+});
+
+export type Question = { q: string; a: string; lien?: { href: string; texte: string } };
+
+export const FAQ: Question[] = [
+  {
+    q: 'Story V est-il gratuit\u00a0?',
+    a: 'Oui. FiveM est gratuit et le serveur aussi. Il te faut seulement une copie de GTA\u00a0V sur PC.',
+    lien: { href: '/guides/installer-fivem/', texte: 'Installer FiveM' },
+  },
+  {
+    q: 'Faut-il passer une whitelist\u00a0?',
+    a: 'Non. Rejoins le Discord, accepte le règlement et relie ton compte Discord à FiveM\u00a0: c’est tout.',
+    lien: { href: '/guides/relier-discord/', texte: 'Relier Discord et FiveM' },
+  },
+  {
+    q: 'Quand ouvre le serveur\u00a0?',
+    a: 'La date sera annoncée dans le salon Ouverture du Discord.',
+    lien: { href: SITE.discord, texte: 'Rejoindre le Discord' },
+  },
+  {
+    q: 'Comment créer un groupe illégal\u00a0?',
+    a: 'Sur dossier, en ticket Entreprise / Gang\u00a0: histoire, 4 membres minimum, territoire visé. Chaque groupe part de zéro.',
+    lien: { href: '/wiki/illegal/', texte: 'Découvrir l’illégal' },
+  },
+  {
+    q: 'Comment rejoindre l’équipe\u00a0?',
+    a: 'Le staff recrute\u00a0: toutes les infos sont sur la page Recrutements.',
+    lien: { href: '/recrutements/', texte: 'Voir les recrutements' },
+  },
+  {
+    q: 'J’ai perdu des objets à cause d’un bug, je fais quoi\u00a0?',
+    a: 'Envoie un message privé au bot Story V, choisis Remboursement et joins une preuve vidéo.',
+    lien: { href: '/guides/tickets/', texte: 'Ouvrir un ticket' },
+  },
 ];
 
-/**
- * Adresse de l'API de l'Espace staff (serveur Node sur le VPS, voir staff-api/), sans / final.
- * Ex. 'https://wiki.storyvrp.fr/api'. Vide = Espace staff pas encore branché.
- */
 export const STAFF_API = (process.env.NEXT_PUBLIC_STAFF_API ?? '').replace(/\/$/, '');

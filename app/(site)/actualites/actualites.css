@@ -1,0 +1,40 @@
+.journal { padding-block: calc(var(--espace-section) + 24px) var(--espace-section); }
+.une { --place: 14px; position: relative; isolation: isolate; display: block; padding: 24px; background: var(--panneau); box-shadow: var(--ombre-contact); --griffe: clamp(130px, 24vw, 300px); }
+.une .griffe { border-radius: 0 0 var(--rayon); }
+.une__objet { position: relative; display: block; height: 200px; margin: -48px 0 26px; }
+.une__objet .visuel { width: 100%; height: 100%; object-fit: contain; transition: transform var(--ouverture); }
+.une h2 { font-size: clamp(1.875rem, 1.1rem + 3.4vw, 4.5rem); line-height: 1.02; letter-spacing: -0.032em; }
+.une h2 + p { max-width: 30em; margin-top: 16px; font-size: clamp(1.0625rem, 0.98rem + 0.3vw, 1.25rem); line-height: 1.55; }
+.une__meta { margin-top: 14px; color: var(--discret); font-size: 0.9375rem; font-variant-numeric: tabular-nums; }
+.une__meta time::before { content: ', '; }
+.une .lien { margin-top: 12px; }
+.une:hover .lien { color: var(--camp); text-decoration-color: currentColor; }
+.une:hover .une__objet .visuel { transform: translateY(-6px) rotate(-1.5deg); }
+
+.anciennes { margin-top: clamp(3rem, 2rem + 3vw, 6rem); }
+.anciennes__jour { padding-block: 32px; }
+.anciennes__jour + .anciennes__jour, .anciennes__lot li + li { border-top: 1px solid var(--trait); }
+.anciennes__lot { min-width: 0; margin-top: 14px; }
+.anciennes__lot:first-child { margin-top: 0; }
+.anciennes__lot li + li { margin-top: 24px; padding-top: 24px; }
+.ancienne { --place: 14px; display: grid; grid-template-columns: minmax(0, 1fr) 92px; align-items: center; gap: 12px 20px; }
+.ancienne__date { display: block; color: var(--discret); font-size: 2.25rem; font-weight: 800; line-height: 1; letter-spacing: -0.045em; font-variant-numeric: tabular-nums; }
+.ancienne__date small { font-size: 0.44em; letter-spacing: -0.02em; }
+.ancienne h2 { font-size: clamp(1.375rem, 1rem + 1.5vw, 2.5rem); line-height: 1.1; }
+.ancienne p { max-width: 34em; margin-top: 10px; }
+.ancienne__objet { display: block; height: 92px; }
+.ancienne__objet .visuel { width: 100%; height: 100%; object-fit: contain; transition: transform var(--ouverture); }
+.ancienne .ancienne__tag { color: var(--discret); font-size: 0.9375rem; }
+.recentes .recentes__tout { margin-top: 40px; }
+.ancienne:hover .visuel { transform: translateY(-6px) scale(1.04); }
+
+@media (min-width: 768px) {
+  .une { --place: calc(clamp(32px, 3.4vw, 60px) - 17px); display: flex; align-items: flex-end; min-height: clamp(400px, 14rem + 17vw, 600px); padding: clamp(32px, 3.4vw, 60px); }
+  .une__texte { position: relative; width: 54%; }
+  .une__objet { position: absolute; top: clamp(-64px, -4vw, -40px); right: 4%; width: 40%; height: calc(100% + 10px); margin: 0; }
+  .anciennes__jour { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 8fr); column-gap: calc(100% / 24); padding-block: 44px; }
+  .anciennes__lot { grid-column: 2; margin-top: 0; }
+  .ancienne { --place: 24px; grid-template-columns: minmax(0, 6fr) minmax(0, 2fr); column-gap: calc(100% / 18); }
+  .ancienne__date { font-size: clamp(2.75rem, 1.4rem + 2.7vw, 5rem); }
+  .ancienne__objet { height: clamp(130px, 6rem + 5vw, 190px); }
+}

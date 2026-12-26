@@ -1,0 +1,54 @@
+.registre, .versions { padding-block: clamp(2.5rem, 2rem + 2vw, 4.5rem) var(--espace-section); }
+.registre .filtres { margin-bottom: 20px; }
+.jours { border-top: 1px solid var(--trait); }
+.jour { padding-block: 28px; border-bottom: 1px solid var(--trait); }
+.traces { margin-top: 18px; }
+.trace { display: grid; gap: 14px; }
+.trace + .trace { margin-top: 24px; padding-top: 24px; border-top: 1px solid var(--trait); }
+.trace__texte time { display: block; margin-bottom: 4px; color: var(--discret); font-size: 0.875rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+.jour__date { display: block; color: var(--discret); font-size: 2rem; font-weight: 800; line-height: 1; letter-spacing: -0.045em; font-variant-numeric: tabular-nums; }
+.jour__date small { font-size: 0.44em; letter-spacing: -0.02em; }
+.trace__texte :is(h2, h3) { font-size: clamp(1.1875rem, 1.05rem + 0.5vw, 1.5rem); line-height: 1.2; letter-spacing: -0.014em; overflow-wrap: anywhere; }
+.trace__texte p { margin-top: 6px; color: var(--discret); font-size: 0.9375rem; font-variant-numeric: tabular-nums; }
+.trace__pages a { --place: 18px; display: flex; align-items: center; justify-content: space-between; gap: 20px; min-height: 48px; padding-block: 8px; color: var(--gris); font-weight: 600; line-height: 1.35; transition: color var(--survol); }
+.trace__pages a:is(:hover, :focus-visible) { color: var(--blanc); }
+.trace__pages .griffable { --axe: 0.68em; --taille: 13px; --ecart: 5px; }
+.trace__pages li + li { border-top: 1px solid var(--trait); }
+.trace__pages small { flex: none; color: var(--discret); font-size: 0.875rem; font-weight: 500; }
+.trace__reste { padding-block: 12px; color: var(--discret); font-size: 0.9375rem; }
+.traces__suite { margin-top: 32px; }
+.recentes { padding-top: 0; }
+
+.versions .faq summary { justify-content: flex-start; gap: 16px; align-items: flex-start; padding-block: 24px; }
+.versions .faq__signe { margin: 6px 4px 0 auto; }
+.version__numero { flex: none; min-width: 2.25rem; color: var(--discret); font-size: 1.75rem; font-weight: 800; line-height: 1; font-variant-numeric: tabular-nums; transition: color var(--survol); }
+.versions [open] .version__numero { color: var(--camp); }
+.version__texte { min-width: 0; }
+.version__texte .faq__question { font-size: clamp(1.1875rem, 1.05rem + 0.5vw, 1.5rem); font-weight: 800; line-height: 1.2; overflow-wrap: anywhere; }
+.version__meta { display: block; margin-top: 6px; color: var(--discret); font-size: 0.9375rem; font-variant-numeric: tabular-nums; }
+.version__corps { padding-bottom: 36px; }
+
+.differences { display: grid; gap: 28px; }
+.differences h3 { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 12px; margin-bottom: 10px; font-size: 1.0625rem; }
+.differences h3 small { color: var(--discret); font-size: 0.875rem; font-weight: 500; }
+.differences__passages { display: grid; gap: 1px; overflow: hidden; border-radius: var(--rayon); background: var(--trait-fort); }
+.differences__passages > div { padding: 16px 18px 18px; background: var(--panneau); }
+.differences b { color: var(--discret); font-size: 0.875rem; font-weight: 600; }
+.differences p { margin-top: 4px; font-size: 1rem; line-height: 1.65; overflow-wrap: anywhere; }
+.differences :is(del, ins) { padding: 1px 2px; border-radius: 2px; color: var(--blanc); text-decoration-thickness: 1px; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.differences del { background: rgb(242 72 62 / 0.26); text-decoration-color: rgb(255 255 255 / 0.55); }
+.differences ins { background: rgb(131 222 82 / 0.22); text-decoration: none; }
+
+@media (min-width: 768px) {
+  .differences__passages { grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); }
+  .version__numero { min-width: 4.5rem; font-size: 2.25rem; }
+  .version__corps { padding-left: calc(4.5rem + 16px); }
+}
+@media (min-width: 900px) {
+  .jour { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 19fr); column-gap: var(--gouttiere); align-items: start; padding-block: 40px; }
+  .traces { margin-top: 0; }
+  .trace { grid-template-columns: minmax(0, 8fr) minmax(0, 11fr); column-gap: var(--gouttiere); align-items: start; }
+  .trace + .trace { margin-top: 32px; padding-top: 32px; }
+  .jour__date { font-size: clamp(2.25rem, 1.2rem + 1.9vw, 3.5rem); }
+  .trace__pages { margin-top: 8px; }
+}

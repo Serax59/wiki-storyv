@@ -1,0 +1,19 @@
+.reponses { display: grid; gap: 120px; padding-block: clamp(3rem, 1.6rem + 5vw, 7rem) var(--espace-section); }
+.reponses .faq { border-top: 0; }
+.reponses .faq summary { min-height: 88px; padding-block: 24px; }
+.reponses .faq__question { font-size: clamp(1.25rem, 0.95rem + 1.35vw, 2.125rem); font-weight: 800; line-height: 1.15; letter-spacing: -0.022em; transition: color var(--survol); }
+.reponses .faq__signe { transform: scale(1.25); }
+@media (hover: hover) { .reponses .faq summary:hover .faq__question { color: var(--camp); } }
+.reponses .faq__reponse { padding-bottom: 32px; font-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem); }
+.ailleurs { position: relative; padding: 118px 24px 28px; border-radius: var(--rayon); background: var(--panneau); }
+.ailleurs__objet { position: absolute; top: -72px; left: 24px; width: 176px; height: 168px; }
+.ailleurs__objet .visuel { width: 100%; height: 100%; object-fit: contain; object-position: 0% 50%; }
+.ailleurs h2 { font-size: 1.625rem; line-height: 1.12; }
+.ailleurs p { margin: 14px 0 26px; }
+.ailleurs code { padding: 0.15em 0.4em; border-radius: 3px; background: var(--panneau-haut); color: var(--blanc); white-space: nowrap; }
+@media (max-width: 479px) { .ailleurs .bouton { width: 100%; } }
+@media (min-width: 1024px) {
+  .reponses { grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); column-gap: calc(100% / 12); align-items: start; }
+  .ailleurs { position: sticky; top: calc(var(--entete) + 104px); margin-top: 88px; padding: 136px 32px 34px; }
+  .ailleurs__objet { top: -84px; left: 32px; width: 204px; height: 196px; }
+}
