@@ -14,7 +14,7 @@ const contenuPret = async () => {
 
 const lienInterne = (cible: EventTarget | null) => {
   const lien = cible instanceof Element ? cible.closest<HTMLAnchorElement>('a[href]') : null;
-  if (!lien || lien.target || lien.origin !== location.origin || lien.pathname === location.pathname || lien.pathname.startsWith('/staff')) return null;
+  if (!lien || lien.target || lien.ariaHasPopup || lien.origin !== location.origin || lien.pathname === location.pathname || lien.pathname.startsWith('/staff')) return null;
   return lien;
 };
 
@@ -22,6 +22,7 @@ export const Transitions = () => {
   const router = useRouter();
   const chemin = usePathname();
   const arrivee = useRef<(() => void) | null>(null);
+  const enCours = useRef<ViewTransition | null>(null);
 
   useLayoutEffect(() => {
     arrivee.current?.();
@@ -35,6 +36,13 @@ export const Transitions = () => {
     };
     const partir = (event: MouseEvent) => {
       if (event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.defaultPrevented) return;
+      if (enCours.current && event.target === document.documentElement) {
+        const { clientX, clientY } = event;
+        enCours.current.finished.finally(() => {
+          document.elementFromPoint(clientX, clientY)?.closest<HTMLElement>('.entete :is(a, button)')?.click();
+        });
+        return;
+      }
       const lien = lienInterne(event.target);
       if (!lien || !document.startViewTransition || !animationsLancees()) return;
       event.preventDefault();
@@ -46,7 +54,11 @@ export const Transitions = () => {
         const images = [...document.querySelectorAll<HTMLImageElement>(HAUT)].map((image) => image.decode().catch(() => {}));
         await Promise.race([Promise.all(images), attendre(350)]);
       });
+      enCours.current = passage;
       passage.ready.catch(() => {});
+      passage.finished.finally(() => {
+        if (enCours.current === passage) enCours.current = null;
+      });
     };
     document.addEventListener('pointerover', preparer, { passive: true });
     document.addEventListener('touchstart', preparer, { passive: true });

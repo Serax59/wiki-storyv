@@ -1,5 +1,6 @@
 'use client';
 
+import { usePathname } from 'next/navigation';
 import { useEffect, useRef, type MouseEvent, type ReactNode, type ToggleEvent } from 'react';
 
 const isolerLaPage = (ouvert: boolean) => {
@@ -8,6 +9,11 @@ const isolerLaPage = (ouvert: boolean) => {
 
 export const MenuMobile = ({ children }: { children: ReactNode }) => {
   const panneau = useRef<HTMLDivElement>(null);
+  const chemin = usePathname();
+
+  useEffect(() => {
+    panneau.current?.hidePopover();
+  }, [chemin]);
 
   useEffect(() => {
     const bureau = window.matchMedia('(min-width: 1024px)');
