@@ -258,7 +258,7 @@
   }
   @media (max-height: 520px) and (min-width: 560px) { .menu-mobile ul { display: grid; grid-template-columns: 1fr 1fr; column-gap: 32px; } }
   @media (min-width: 64em) {
-    .entete__cadre { gap: 12px; }
+    .entete__cadre { gap: 12px; width: auto; margin-left: max(var(--marge), (100% - var(--largeur)) / 2); margin-right: 24px; }
     .menu { display: flex; gap: clamp(22px, 2.7vw, 36px); }
     .entete__recherche { margin-right: 0; }
     :is(.entete__discord, .entete__admin) { display: inline-flex; }
@@ -446,8 +446,6 @@
   .pied__bas { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 24px; margin-top: 14px; padding-top: 10px; border-top: 1px solid var(--trait); color: var(--discret); font-size: 0.875rem; }
   .pied__bas a { display: inline-flex; align-items: center; gap: 7px; min-height: 32px; transition: color var(--survol); }
   .pied__bas a:hover { color: var(--camp); }
-  .animations { display: inline-flex; align-items: center; gap: 8px; min-height: 32px; padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
-  .animations:hover { color: var(--camp); }
   @media (min-width: 768px) { .pied__plan { gap: 2px; } .pied nav { display: grid; grid-template-columns: 8.5rem 1fr; align-items: baseline; } }
   @media (min-width: 1024px) {
     .pied__bas p:last-child { margin-left: auto; }

@@ -12,8 +12,8 @@
 .heros h1 span { display: inline-block; }
 .heros .accroche { max-width: 41em; margin-top: clamp(10px, 1.7svh, 18px); text-shadow: 0 1px 2px rgb(0 0 0 / 0.7); }
 .heros .boutons { justify-content: center; margin-top: clamp(18px, 3svh, 32px); }
-.animations.heros__animations { z-index: 1; min-height: 44px; margin-top: 10px; color: var(--gris); font-size: 0.9375rem; font-weight: 600; text-shadow: 0 1px 3px rgb(0 0 0 / 0.8); }
-.heros__animations[data-lancees='false'] { padding-inline: 16px; border-radius: var(--rayon); background: rgb(11 13 12 / 0.78); color: var(--blanc); }
+.animations { display: grid; place-items: center; width: 44px; height: 44px; margin-top: 8px; border: 0; background: none; color: var(--discret); cursor: pointer; transition: color var(--survol); }
+.animations:hover { color: var(--blanc); }
 .faits { position: relative; background: var(--noir); }
 .faits > .vague { position: absolute; bottom: calc(100% - 1px); left: 0; height: calc(var(--vague) * 0.85); }
 .faits dl { display: grid; grid-template-columns: 1fr 1fr; gap: 22px var(--gouttiere); padding-block: 10px 12px; }
@@ -224,4 +224,4 @@
 .final__fond .cadre { padding-block: calc(var(--vague) + 28px) calc(var(--vague) + 44px); }
 .final h2 { margin-left: -0.04em; font-size: var(--titre-role); line-height: 0.92; letter-spacing: -0.02em; text-shadow: 0 2px 3px rgb(0 0 0 / 0.5), 0 14px 28px rgb(0 0 0 / 0.5); }
 .final .accroche { margin: 24px 0 32px; }
-@media (min-width: 1024px) { .heros__centre { position: relative; } .heros__animations { position: absolute; left: 0; bottom: calc(var(--vague) * 0.62 + 26px); margin: 0; } }
+@media (min-width: 1024px) { .heros__centre { position: relative; } .animations { position: absolute; left: -13px; bottom: calc(var(--vague) * 0.62 + 26px); margin: 0; } }

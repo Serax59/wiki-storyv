@@ -36,7 +36,7 @@ export const LogoAnime = ({
       else setVersion(versionLisible());
     });
     const preparer = () => {
-      minuterie = window.setTimeout(() => guetter.observe(bloc.current!), 1200);
+      minuterie = window.setTimeout(() => guetter.observe(bloc.current!), 200);
     };
     if (document.readyState === 'complete') preparer();
     else window.addEventListener('load', preparer, { once: true });
@@ -60,7 +60,7 @@ export const LogoAnime = ({
       </picture>
       {version === 'webm' && (
         <video
-          src={withBase('/logos/neon-anime.webm')}
+          src={withBase(window.innerWidth < 768 ? '/logos/neon-anime.webm' : '/logos/neon-anime-864.webm')}
           width={720}
           height={600}
           muted

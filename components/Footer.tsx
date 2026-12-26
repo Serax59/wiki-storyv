@@ -1,5 +1,4 @@
 import { SITE } from '@/lib/site';
-import { BoutonAnimations } from './BoutonAnimations';
 import { Icone } from './Icone';
 import { Lien } from './Lien';
 import { Vague } from './Vague';
@@ -35,7 +34,6 @@ export const Footer = () => (
         </Lien>
         <Lien href="/confidentialite/">Confidentialité</Lien>
         <Lien href="/staff/">Espace staff</Lien>
-        <BoutonAnimations />
         <p>Non affilié à Rockstar Games ni à <span className="insecable">Take-Two Interactive.</span></p>
       </div>
     </div>

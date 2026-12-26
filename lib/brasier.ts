@@ -48,24 +48,23 @@ const peindreBraise = (rvb: number[], modele: Plan['modele']) => {
   return toile;
 };
 
-const peindreLame = (p: CanvasRenderingContext2D, x: number, y: number, longueur: number, epaisseur: number) => {
-  const pas = 11;
+const tracerLame = (p: CanvasRenderingContext2D, x: number, y: number, longueur: number, epaisseur: number) => {
+  const pas = 46;
   const profil = (t: number) => epaisseur * 0.5 * Math.min(1, t * 3.4) ** 0.8 * (1 - t) ** 0.62;
-  const bord = (sens: number, t: number) => y + sens * profil(t) * entre(0.72, 1.12) + Math.sin(t * 5) * epaisseur * 0.12;
-  const haut = Array.from({ length: pas }, (_, i) => (i + 1) / (pas + 1));
+  const milieu = (t: number) => y + Math.sin(t * 5) * epaisseur * 0.12;
+  const rang = Array.from({ length: pas }, (_, i) => (i + 1) / (pas + 1));
+  const longer = (sens: number) => {
+    for (const t of sens < 0 ? rang : [...rang].reverse()) {
+      p.lineTo(x + t * longueur, milieu(t) + sens * profil(t) * entre(0.88, 1.06));
+      if (Math.random() < 0.13) p.lineTo(x + (t + entre(0.02, 0.06)) * longueur, milieu(t) + sens * (profil(t) + epaisseur * entre(0.08, 0.3)));
+    }
+  };
   p.beginPath();
   p.moveTo(x, y);
-  for (const t of haut) {
-    p.lineTo(x + t * longueur, bord(-1, t));
-    if (Math.random() < 0.28) p.lineTo(x + (t + 0.045) * longueur, bord(-1, t) - epaisseur * entre(0.16, 0.34));
-  }
-  p.lineTo(x + longueur, y + Math.sin(5) * epaisseur * 0.12);
-  for (const t of haut.reverse()) {
-    p.lineTo(x + t * longueur, bord(1, t));
-    if (Math.random() < 0.28) p.lineTo(x + (t - 0.045) * longueur, bord(1, t) + epaisseur * entre(0.16, 0.34));
-  }
+  longer(-1);
+  p.lineTo(x + longueur, milieu(1));
+  longer(1);
   p.closePath();
-  p.fill();
 };
 
 const peindreGriffure = (rvb: number[], longueur: number, zoom: number) => {
@@ -73,15 +72,21 @@ const peindreGriffure = (rvb: number[], longueur: number, zoom: number) => {
   const h = l * HAUTEUR;
   const rang = h / LAMES.length;
   const [toile, p] = toileDe(l, h);
-  const encre = p.createLinearGradient(0, 0, l, 0);
   const [r, v, b] = rvb;
-  encre.addColorStop(0, `rgb(${r} ${v} ${b} / 0.25)`);
-  encre.addColorStop(0.3, `rgb(${r} ${v} ${b})`);
-  encre.addColorStop(1, `rgb(${r} ${v} ${b})`);
-  p.fillStyle = encre;
-  p.shadowColor = `rgb(${r} ${v} ${b} / 0.75)`;
-  p.shadowBlur = rang * 0.2;
-  LAMES.forEach((lame, i) => peindreLame(p, lame.debut * l + rang * 0.2, rang * (i + 0.5), lame.longueur * (l - rang * 0.4), lame.epaisseur * h * 0.8));
+  LAMES.forEach((lame, i) => {
+    const y = rang * (i + 0.5);
+    const epaisseur = lame.epaisseur * h * 0.8;
+    const relief = p.createLinearGradient(0, y - epaisseur * 0.5, 0, y + epaisseur * 0.6);
+    relief.addColorStop(0, `rgb(${rvb.map((c) => Math.round(c + (255 - c) * 0.6)).join(' ')})`);
+    relief.addColorStop(0.24, `rgb(${r} ${v} ${b})`);
+    relief.addColorStop(0.58, `rgb(${r} ${v} ${b} / 0.8)`);
+    relief.addColorStop(1, `rgb(${r} ${v} ${b} / 0.3)`);
+    tracerLame(p, lame.debut * l + rang * 0.2, y, lame.longueur * (l - rang * 0.4), epaisseur);
+    p.fillStyle = relief;
+    p.shadowColor = `rgb(${r} ${v} ${b} / 0.7)`;
+    p.shadowBlur = rang * 0.22;
+    p.fill();
+  });
   return toile;
 };
 
@@ -102,6 +107,7 @@ export const allumer = (toile: HTMLCanvasElement, { griffures = false, fixe = fa
   let griffure: Griffure | null = null;
   let prochaine = 1.6;
   let cote = 1;
+  let lourdeur = 0;
 
   const naitre = (partout: boolean): Braise => {
     let tirage = Math.random();
@@ -214,7 +220,13 @@ export const allumer = (toile: HTMLCanvasElement, { griffures = false, fixe = fa
 
   const boucler = (instant: number) => {
     image = 0;
-    dessiner(Math.min(0.05, (instant - avant) / 1000));
+    const pas = (instant - avant) / 1000;
+    lourdeur = pas > 0.024 && pas < 0.2 ? lourdeur + 1 : Math.max(0, lourdeur - 0.5);
+    if (lourdeur > 40 && braises.length > 24) {
+      braises.length = Math.ceil(braises.length * 0.6);
+      lourdeur = 0;
+    }
+    dessiner(Math.min(0.05, pas));
     avant = instant;
     relancer();
   };
@@ -227,7 +239,7 @@ export const allumer = (toile: HTMLCanvasElement, { griffures = false, fixe = fa
     if (toile.clientWidth === largeur && Math.abs(toile.clientHeight - hauteur) < 120) return;
     largeur = toile.clientWidth;
     hauteur = toile.clientHeight;
-    zoom = Math.min(devicePixelRatio || 1, 1.5, Math.sqrt(2.6e6 / (largeur * hauteur)));
+    zoom = Math.min(devicePixelRatio || 1, 2, Math.sqrt(5e6 / (largeur * hauteur)));
     toile.width = largeur * zoom;
     toile.height = hauteur * zoom;
     griffure = null;

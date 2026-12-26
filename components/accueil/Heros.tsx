@@ -38,7 +38,7 @@ export const Heros = () => (
             Préparer ma connexion
           </Bouton>
         </div>
-        <BoutonAnimations className="heros__animations" />
+        <BoutonAnimations />
       </div>
     </Fond>
     <div className="faits">

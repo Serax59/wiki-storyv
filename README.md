@@ -1,6 +1,6 @@
 # Wiki Story V
 
-Le site et wiki du serveur RP Story V : https://wiki.storyvrp.fr/
+Le site et wiki du serveur RP Story V : https://storyvrp.fr/
 
 Fait avec Next.js et React, exporté en pages statiques. Le serveur republie le site à chaque modification sur `main` (quelques minutes).
 
@@ -22,8 +22,8 @@ Sans image, la page prend la photo de sa catégorie.
 - `lib/seo.ts` : titres et descriptions pour Google, données structurées
 
 ## Pour le bot Discord
-- Liste des pages : `https://wiki.storyvrp.fr/sitemap.xml`
-- Index de recherche : `https://wiki.storyvrp.fr/search/search_index.json`
+- Liste des pages : `https://storyvrp.fr/sitemap.xml`
+- Index de recherche : `https://storyvrp.fr/search/search_index.json`
 
 Le bot lit `sitemap.xml`, puis le HTML de chaque page. Garde sur les pages le `h1`, `<article>` et `div.essentiel`.
 

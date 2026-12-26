@@ -1,7 +1,7 @@
 import type { NextConfig } from 'next';
 
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? '';
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://wiki.storyvrp.fr';
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://storyvrp.fr';
 
 const config: NextConfig = {
   output: 'export',

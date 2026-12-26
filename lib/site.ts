@@ -7,7 +7,7 @@ export const SITE = {
   title: 'Story V | Serveur GTA RP français sur FiveM',
   description:
     'Story V est un serveur GTA RP français sur FiveM. Wiki officiel\u00a0: règlement, guides pour débuter, légal, illégal et services publics.',
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? 'https://wiki.storyvrp.fr',
+  url: process.env.NEXT_PUBLIC_SITE_URL ?? 'https://storyvrp.fr',
   discord: 'https://discord.gg/storyv',
   offres: 'https://discord.gg/TZwAuqecZ5',
   fivem: 'https://fivem.net',
