@@ -27,7 +27,7 @@ Chaque sanction s'appuie sur des faits : logs du serveur, vidéos, témoignages.
 
 ## Contester une sanction
 
-1. Ouvre un ticket **Contester une sanction** dans 🎫│ticket.
+1. Envoie un message privé au bot Story V. Pour un ban, choisis **Demande de déban** ; pour un avertissement, **Aide générale**.
 2. Donne ton ID, la date et ta version des faits.
 3. Joins une **preuve vidéo** (Medal, OBS, ShadowPlay…). Une capture d'écran seule ne suffit pas.
 

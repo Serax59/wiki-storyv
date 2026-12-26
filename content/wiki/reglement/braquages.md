@@ -1,6 +1,6 @@
 ---
 title: Braquages et prises d'otage
-description: "Conditions, nombre de policiers, négociation et otages : les règles pour des braquages réussis."
+description: "Policiers requis par cible, négociation, otages et fuite : ce qu'il faut respecter."
 category: Règlement
 order: 6
 image: regle-braquages.jpg

@@ -17,7 +17,7 @@ L'illégal sur Story V sert à créer de la tension et de belles scènes pour to
 
 ## Groupes et effectifs
 
-- Tout gang, organisation ou mafia doit être **validé par le staff** (dossier en ticket) avant de revendiquer un statut ou un territoire.
+- Tout gang, organisation ou mafia doit être **validé par le staff** (dossier en ticket **Entreprise / Gang**) avant de revendiquer un statut ou un territoire.
 - **8 personnes maximum** par groupe sur une même scène armée.
 - Pas d'alliance de circonstance pour dépasser cette limite pendant une fusillade.
 - Un groupe officiel porte ses couleurs ou signes distinctifs lors de ses actions.

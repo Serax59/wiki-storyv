@@ -15,7 +15,9 @@ essentiel:
 
 - Respect et courtoisie : pas d'insultes, de provocations ni de règlements de compte publics.
 - Contenu haineux, NSFW ou diffamatoire : ban définitif du Discord et du serveur.
-- Chaque chose à sa place : les questions dans ❓│questions, les suggestions dans le salon prévu.
+- Chaque chose à sa place : les questions dans le salon Questions, les idées dans le forum Suggestions, les bugs dans le forum Bugs.
+- Dans les forums Suggestions et Bugs : un tag obligatoire, un post par idée ou par bug.
+- Un bug qui donne de l'argent, des objets ou un avantage se signale en ticket, jamais dans le forum.
 - Pas de spam, de flood ni de mentions abusives (@everyone, pings répétés du staff).
 - Pas de pub pour d'autres serveurs, ni en salon ni en message privé aux membres.
 

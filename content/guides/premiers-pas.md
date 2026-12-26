@@ -22,4 +22,4 @@ order: 4
 
 ## Le conseil
 
-Parle aux autres joueurs : c'est comme ça qu'on trouve les meilleurs jobs et les meilleures histoires.
+Parle aux autres joueurs : c'est comme ça qu'on trouve les meilleurs métiers et les meilleures histoires.

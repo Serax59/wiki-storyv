@@ -1,7 +1,7 @@
 ---
 title: Tickets et staff
 card: Tickets
-description: Comment ouvrir un ticket, quelle catégorie choisir et comment être aidé vite.
+description: Comment ouvrir un ticket, quelle raison choisir et comment être aidé vite.
 category: Support
 image: guide-tickets.jpg
 order: 6
@@ -9,18 +9,26 @@ order: 6
 
 ## Ouvrir un ticket
 
-Sur le Discord, va dans **🎫│ticket** et clique sur le bouton. Choisis la bonne catégorie :
+Envoie un message privé au bot **Story V**, puis choisis la raison dans le menu :
 
-- **Support** : question, bug, problème de connexion.
-- **Plainte** : souci avec un joueur (comportement, triche, non-respect du règlement).
+- **Aide générale** : question, problème de connexion, avertissement reçu.
+- **Signaler un joueur** : comportement, triche, non-respect du règlement.
 - **Remboursement** : perte due à un bug, avec preuve vidéo.
-- **Contester une sanction**.
+- **Demande de déban** : contester un ban.
+- **Plainte contre un staff** : un souci avec un membre du staff.
+- **Entreprise / Gang** : déposer ou suivre ton dossier.
+
+Continue ensuite dans la même conversation. Un seul ticket ouvert à la fois.
+
+Le bot ne répond pas ? Clic droit sur le serveur Story V, **Paramètres de confidentialité**, puis active les messages privés.
+
+Un bug qui donne de l'argent, des objets ou un avantage se signale en ticket, jamais dans le forum Bugs.
 
 ## Pour être aidé vite
 
-- Donne ton **ID en jeu**, la **date et l'heure**, et une **preuve** (clip, capture).
-- Un ticket à la fois, et reste poli : le staff est bénévole.
+- Donne ton **ID en jeu**, la **date et l'heure**, et une **preuve** (clip, capture). Pour une sanction, il faut une vidéo.
+- Reste poli : le staff est bénévole.
 
 ## Questions rapides
 
-Dans **❓│questions**, ou avec la commande `/wiki` : le bot te propose l'article qui répond.
+Dans le salon **Questions**, ou avec la commande `/wiki` : le bot te propose l'article qui répond.

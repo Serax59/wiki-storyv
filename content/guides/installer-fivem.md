@@ -21,6 +21,8 @@ order: 1
 
 ## Rejoindre Story V
 
+Le serveur n'est pas encore ouvert : la date sera annoncée dans le salon Ouverture du Discord.
+
 1. Rejoins le [Discord Story V](https://discord.gg/storyv) et lis le [règlement](/wiki/reglement/).
 2. [Relie ton Discord à FiveM](/guides/relier-discord/).
 3. Dans FiveM, cherche **Story V** dans la liste des serveurs, ou utilise le lien de connexion donné sur le Discord.

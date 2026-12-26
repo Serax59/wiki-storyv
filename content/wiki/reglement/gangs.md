@@ -28,6 +28,6 @@ La force d'un groupe se mesure à la qualité de son RP, pas au nombre d'armes d
 
 ## Guerres
 
-- Aucune guerre longue ne se lance seul : un dossier est déposé au staff avec les raisons RP (dette, trahison, agression…).
+- Aucune guerre longue ne se déclenche sans dossier : les raisons RP (dette, trahison, agression…) sont déposées au staff.
 - Le staff fixe avec les deux camps la durée, les conditions de victoire et les conséquences (perte d'un quartier, dissolution, faillite).
 - Pendant une guerre, les règles RP restent valables : Fear RP, NLR, pas de freekill.

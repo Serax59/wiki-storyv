@@ -4,20 +4,24 @@ description: Police, EMS, gouvernement et Weazel News font tourner la ville.
 category: Services publics
 order: 1
 essentiel:
-  - Police et EMS recrutent sur candidature, puis formation.
+  - "Police et EMS recrutent : tu postules, puis tu suis une formation."
   - Le gouvernement fonctionne par postes nommés ou élus en RP.
-  - Les candidatures ouvertes sont annoncées sur le Discord.
+  - Les recrutements ouverts sont annoncés dans le salon Offres-Emploi du Discord.
 ---
 
 ## Les services
 
 | Service | Rôle | Comment entrer |
 |---|---|---|
-| **Police (LSPD)** | Faire respecter la loi, enquêter, patrouiller. | Candidature sur le Discord, puis formation. |
-| **EMS** | Soigner, réanimer, transporter les blessés. | Candidature sur le Discord, puis formation. |
+| **Police (LSPD)** | Faire respecter la loi, enquêter, patrouiller. | [Postule sur le Discord](https://discord.gg/TZwAuqecZ5), puis formation. |
+| **EMS** | Soigner, réanimer, transporter les blessés. | [Postule sur le Discord](https://discord.gg/TZwAuqecZ5), puis formation. |
 | **Gouvernement** | Lois, taxes, justice, mairie. | Postes nommés ou élus en RP. |
-| **Weazel News** | Informer la ville : reportages, interviews, annonces. | Candidature auprès de la direction. |
+| **Weazel News** | Informer la ville : reportages, interviews, annonces. | [Postule](https://discord.gg/TZwAuqecZ5) auprès de la direction. |
 
-## Recrutements
+## Rejoindre un service
 
-Les candidatures pour ces services sont annoncées sur le Discord. La page [Recrutements](/recrutements/) concerne le staff du serveur.
+Les services qui recrutent publient leurs annonces dans le salon Offres-Emploi du Discord : c'est là que tu postules.
+
+[Voir les offres d'emploi](https://discord.gg/TZwAuqecZ5)
+
+La page [Recrutements](/recrutements/) concerne le staff du serveur.

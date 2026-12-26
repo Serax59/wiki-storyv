@@ -9,7 +9,7 @@ essentiel:
   - Se connecter à Story V, c'est accepter tout le règlement, sans exception.
   - Le fair-play et une belle histoire passent avant la victoire.
   - Le staff peut sanctionner un comportement qui nuit au jeu, même s'il n'est pas écrit.
-  - Chaque changement du règlement est annoncé sur le Discord.
+  - "Le règlement évolue : relis-le de temps en temps."
 ---
 
 ## La règle d'or
@@ -30,4 +30,4 @@ Joue pour que la scène soit belle pour tout le monde, pas seulement pour toi. U
 
 ## Mises à jour
 
-Le règlement évolue avec le serveur. Chaque changement est annoncé dans le salon 📖│wiki du Discord.
+Le règlement évolue avec le serveur. Les changements sont annoncés sur le Discord.

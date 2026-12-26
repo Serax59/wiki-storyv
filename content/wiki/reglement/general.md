@@ -22,12 +22,13 @@ essentiel:
 
 - Un seul compte FiveM et un seul compte Discord par joueur.
 - Un double compte pour contourner une sanction ou doubler ses biens = ban définitif des deux comptes.
-- Tu es responsable de ton compte : un proche qui joue dessus, c'est toi qui es sanctionné.
+- Tu es responsable de ton compte : si un proche joue dessus, c'est toi qui es sanctionné.
 
 ## Triche et bugs
 
 - Mod menu, injecteur, macro, viseur externe ou tout logiciel qui donne un avantage : **ban définitif**.
-- Un bug trouvé se signale en ticket. L'exploiter (duplication d'argent ou d'objets, passer à travers les murs…) est puni comme de la triche.
+- Un bug qui donne de l'argent, des objets ou un avantage se signale en ticket, jamais dans le forum. Les autres bugs vont dans le forum Bugs : un tag obligatoire, un post par bug.
+- Exploiter un bug (duplication d'argent ou d'objets, passer à travers les murs…) est puni comme de la triche.
 
 ## Micro et matériel
 

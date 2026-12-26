@@ -34,7 +34,7 @@ Dès que tu es menotté et retenu, la police doit t'annoncer tes droits :
 | Conduite dangereuse | 3 500 $ + saisie du véhicule |
 | Refus d'obtempérer | 5 000 $ + 10 à 15 min de cellule |
 | Outrage à agent | 3 000 $ à 5 000 $ |
-| Port d'arme illégale | 7 500 $ + saisie + cellule |
+| Port d'arme illégal | 7 500 $ + saisie + cellule |
 | Trafic de stupéfiants | 10 000 $ et plus + cellule |
 | Braquage | 15 000 $ et plus + cellule |
 
