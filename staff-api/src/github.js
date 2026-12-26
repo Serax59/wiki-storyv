@@ -15,9 +15,12 @@ const LIGNE = /^(Auteur|Action|Résumé|Historique) : (.*)$/;
 const ACTIONS = ['creation', 'modification', 'restauration', 'retrait'];
 const VERBES = { creation: 'création', modification: 'modification', restauration: 'restauration', retrait: 'retrait' };
 
+const SANS_CLE = 'La publication n’est pas encore ouverte : la clé GitHub du site manque. Ton texte n’a pas été enregistré, copie-le.';
+
 const branche = (env) => env.BRANCH || 'main';
 
 const appeler = async (env, chemin, { methode = 'GET', corps, messages = {} } = {}) => {
+  if (methode !== 'GET' && !env.GITHUB_TOKEN) throw new HttpError(503, SANS_CLE);
   let reponse;
   try {
     reponse = await fetch(`${env.GITHUB_API || GITHUB}/repos/${env.REPO}${chemin}`, {
@@ -25,7 +28,7 @@ const appeler = async (env, chemin, { methode = 'GET', corps, messages = {} } = 
       body: corps && JSON.stringify(corps),
       signal: AbortSignal.timeout(20_000),
       headers: {
-        authorization: `Bearer ${env.GITHUB_TOKEN}`,
+        ...(env.GITHUB_TOKEN ? { authorization: `Bearer ${env.GITHUB_TOKEN}` } : {}),
         accept: 'application/vnd.github+json',
         'user-agent': 'storyv-wiki-staff',
         ...(corps ? { 'content-type': 'application/json' } : {}),

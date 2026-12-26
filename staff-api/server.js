@@ -14,7 +14,7 @@ const CONNEXIONS_PAR_MINUTE = 10;
 const sansBarre = (adresse) => adresse?.replace(/\/+$/, '');
 const env = { ...process.env, SITE_URL: sansBarre(process.env.SITE_URL), API_URL: sansBarre(process.env.API_URL) };
 const manquants = [
-  ...['DISCORD_CLIENT_ID', 'DISCORD_CLIENT_SECRET', 'GITHUB_TOKEN', 'STAFF_GUILD_ID', 'REPO'].filter((cle) => !env[cle]),
+  ...['DISCORD_CLIENT_ID', 'DISCORD_CLIENT_SECRET', 'STAFF_GUILD_ID', 'REPO'].filter((cle) => !env[cle]),
   ...['SITE_URL', 'API_URL'].filter((cle) => !URL.canParse(env[cle])),
 ];
 const ouvert = manquants.length === 0;
