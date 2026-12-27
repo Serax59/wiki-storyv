@@ -51,7 +51,7 @@
     "l": 891,
     "h": 739,
     "largeurs": [320, 640, 891],
-    "camps": ["vert", "rose"]
+    "camps": ["vert", "orange", "rose"]
   },
   "contrat": {
     "l": 713,
@@ -99,7 +99,7 @@
     "l": 960,
     "h": 863,
     "largeurs": [320, 640, 960],
-    "camps": ["vert"]
+    "camps": ["vert", "turquoise"]
   },
   "megaphone": {
     "l": 772,

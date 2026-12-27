@@ -58,7 +58,7 @@ const proteger = (page, html) => {
     `script-src ${["'self'", ...empreintes].join(' ')}`,
     "style-src 'self' 'unsafe-inline'",
     `img-src ${images}`,
-    "connect-src 'self'",
+    "connect-src 'self' https://headless.tebex.io",
     "object-src 'none'",
     "base-uri 'none'",
     "form-action 'self'",

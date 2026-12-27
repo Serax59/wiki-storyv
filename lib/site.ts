@@ -25,7 +25,7 @@ export const NAV: { href?: string; label: string }[] = [
   { href: '/actualites/', label: 'Actualités' },
   { href: '/recrutements/', label: 'Recrutements' },
   { href: '/faq/', label: 'FAQ' },
-  { label: 'Boutique' },
+  { href: '/boutique/', label: 'Boutique' },
 ];
 
 export const PHOTO_PAR_CATEGORIE: Record<string, string> = {

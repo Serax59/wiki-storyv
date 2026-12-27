@@ -20,6 +20,11 @@ const ZONES: [RegExp, Camp][] = [
   [/^\/(?:recrutements|staff)\//, 'staff'],
   [/^\/faq\//, 'faq'],
   [/^\/quiz\//, 'quiz'],
+  [/^\/boutique\/vip\//, 'guides'],
+  [/^\/boutique\/packs\//, 'staff'],
+  [/^\/boutique\/vehicules\//, 'actualites'],
+  [/^\/boutique\/armes\//, 'illegal'],
+  [/^\/boutique\/objets\//, 'faq'],
 ];
 
 export const campDe = (href: string): Camp => ZONES.find(([zone]) => zone.test(href))?.[1] ?? 'vert';
