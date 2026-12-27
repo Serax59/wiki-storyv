@@ -9,6 +9,7 @@ const photos = (liste: string) => liste.split(' ').map((photo) => `/images/bouti
 const locale = (nom: string) => [`/images/boutique/${nom}.png`];
 export const rendu = (nom: string) => `/images/boutique/rendus/${nom}.avif`;
 
+export const enCoins = (euros: number) => `${new Intl.NumberFormat('fr-FR').format(Math.round(euros * 100))}\u00a0coins`;
 export const enEuros = (montant: number, devise = 'EUR') =>
   new Intl.NumberFormat('fr-FR', { style: 'currency', currency: devise, minimumFractionDigits: Number.isInteger(montant) ? 0 : 2 }).format(montant);
 

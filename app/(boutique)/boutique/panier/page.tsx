@@ -10,7 +10,7 @@ export const metadata = {
 export default function PagePanier() {
   return (
     <div data-camp="vert" className="rayon">
-      <TeteRayon titre="Panier" texte="Vérifie ta commande, entre ton ID, paie." camp="vert" />
+      <TeteRayon titre="Panier" texte="Pour toi, ou pour faire un cadeau." camp="vert" />
       <section className="cadre rayon__corps">
         <Caisse />
       </section>

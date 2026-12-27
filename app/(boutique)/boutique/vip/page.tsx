@@ -20,7 +20,7 @@ export default function PageVip() {
               <img className="vips__couronne" src={withBase(vip.photos[0]!)} alt="" width={640} height={480} decoding="async" />
               <h3>{vip.nom.replace('VIP ', '')}</h3>
               <p className="vips__prix">
-                <Prix nom={vip.nom} euros={vip.euros} /> les 30 jours
+                <Prix euros={vip.euros} /> les 30 jours
               </p>
               <dl>
                 {AVANTAGES.filter(({ fort }) => fort).map(({ nom, valeurs }) => (

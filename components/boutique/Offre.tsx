@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { enEuros, JETON_TEBEX, type Article } from '@/lib/boutique';
+import { enCoins, JETON_TEBEX, type Article } from '@/lib/boutique';
 import { changerQuantite, usePanier } from '@/lib/panier';
 import { chercherPaquet, type Paquet } from '@/lib/tebex';
 import { Bouton } from '../Bouton';
@@ -14,10 +14,7 @@ export const usePaquet = (nom: string) => {
   return paquet;
 };
 
-export const Prix = ({ nom, euros }: { nom: string; euros: number }) => {
-  const paquet = usePaquet(nom);
-  return <span className="prix">{paquet ? enEuros(paquet.total_price, paquet.currency) : enEuros(euros)}</span>;
-};
+export const Prix = ({ euros }: { euros: number }) => <span className="prix">{enCoins(euros)}</span>;
 
 type Props = { article: Pick<Article, 'nom' | 'bientot'>; fort?: boolean };
 

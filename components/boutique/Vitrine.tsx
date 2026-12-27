@@ -15,7 +15,7 @@ export const Vitrine = ({ articles }: { articles: Article[] }) => {
       </div>
       <div className="une__achat" aria-live="polite">
         <p className="une__nom">{article.nom}</p>
-        <Prix nom={article.nom} euros={article.euros} />
+        <Prix euros={article.euros} />
         <Ajouter article={article} fort />
       </div>
       <div className="une__choix">

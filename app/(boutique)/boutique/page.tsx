@@ -24,7 +24,7 @@ const PORTES: { id: string; titre: string; texte: string; camp: Camp; image: str
 ];
 const ETAPES = [
   ['Remplis ton panier', 'Choisis tes articles, ils restent dans ton panier même si tu quittes la page.'],
-  ['Paie chez Tebex', 'Entre ton ID boutique, connecte ton compte Cfx.re, puis choisis ton moyen de paiement.'],
+  ['Paie chez Tebex', 'Entre ton ID boutique, ou celui de la personne à qui tu fais un cadeau. Connecte ton compte Cfx.re, puis choisis ton moyen de paiement.'],
   ['Retourne en ville', 'Reste connecté\u00a0: ton achat arrive en quelques minutes.'],
 ];
 

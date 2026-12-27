@@ -150,9 +150,18 @@
 .caisse__recu { align-self: start; padding: 26px 24px; border-radius: var(--rayon); background: var(--panneau); box-shadow: var(--ombre-contact); }
 .caisse__recu .champ { background: var(--noir); }
 .caisse__total { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 22px; font-weight: 700; }
-.caisse__total b { color: var(--blanc); font-size: 2.25rem; font-weight: 800; line-height: 1; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+.caisse__total b { color: var(--blanc); font-size: 1.75rem; font-weight: 800; line-height: 1; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
 .caisse__recu .bouton { width: 100%; margin-top: 20px; }
+.caisse__pour { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 20px; padding: 0; border: 0; }
+.caisse__pour label { position: relative; display: block; cursor: pointer; }
+.caisse__pour input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+.caisse__pour span { display: grid; place-items: center; min-height: 48px; border: 1px solid var(--trait-fort); border-radius: var(--rayon); color: var(--gris); font-weight: 700; transition: color var(--survol), background-color var(--survol), border-color var(--survol); }
+.caisse__pour input:checked + span { border-color: var(--camp); background: rgb(var(--camp-rvb) / 0.14); color: var(--blanc); }
+.caisse__pour input:focus-visible + span { outline: 2px solid var(--camp); outline-offset: 3px; }
+@media (hover: hover) { .caisse__pour label:hover span { color: var(--blanc); } }
 .caisse__note { margin-top: 14px; color: var(--discret); font-size: 0.875rem; line-height: 1.5; }
+.caisse__total + .caisse__note { margin: -10px 0 20px; }
+.caisse__pour legend { padding: 0; }
 .pied__tebex { max-width: 60em; color: var(--discret); }
 
 @media (min-width: 600px) { .etal { grid-template-columns: 1fr 1fr; } .portes { grid-template-columns: 1fr 1fr; } .portes li:first-child { grid-column: 1 / -1; } }

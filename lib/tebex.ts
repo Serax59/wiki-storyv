@@ -38,10 +38,10 @@ const partir = (adresse: string | undefined) => {
 
 const ici = (parametres = '') => `${location.origin}${location.pathname}${parametres}`;
 
-export const commander = async (lignes: Ligne[], identifiant: string) => {
+export const commander = async (lignes: Ligne[], identifiant: string, cadeau: boolean) => {
   const articles = await Promise.all(lignes.map(async ({ nom, quantite }) => [(await chercherPaquet(nom))?.id, quantite] as const));
   if (articles.some(([id]) => !id)) throw new Error('Article absent de Tebex');
-  const { data } = await appeler<{ data: Panier }>(`/accounts/${JETON_TEBEX}/baskets`, { complete_url: ici('?merci=1'), cancel_url: ici(), complete_auto_redirect: true });
+  const { data } = await appeler<{ data: Panier }>(`/accounts/${JETON_TEBEX}/baskets`, { complete_url: ici(cadeau ? '?merci=cadeau' : '?merci=1'), cancel_url: ici(), complete_auto_redirect: true });
   sessionStorage.setItem(ACHAT, JSON.stringify({ panier: data.ident, articles, identifiant }));
   const connexions = await appeler<{ url: string }[]>(`/accounts/${JETON_TEBEX}/baskets/${data.ident}/auth?returnUrl=${encodeURIComponent(ici('?retour=1'))}`);
   partir(connexions[0]?.url);
