@@ -26,13 +26,13 @@ export const Ajouter = ({ article: { nom, bientot }, fort = false }: Props) => {
   if (bientot || absent) return <span className="bientot">Bientôt</span>;
   if (present) {
     return (
-      <Bouton href="/boutique/panier/" variante="secondaire" taille={taille} icone="check" className="ajoute" aria-label={`${nom} est dans le panier, voir le panier`}>
+      <Bouton href="/boutique/panier/" variante="secondaire" taille={taille} className="ajouter" aria-label={`${nom} est dans le panier, voir le panier`}>
         Au panier
       </Bouton>
     );
   }
   return (
-    <Bouton variante={fort ? 'principal' : 'secondaire'} taille={taille} aria-label={`Ajouter ${nom} au panier`} onClick={() => changerQuantite(nom, 1)}>
+    <Bouton variante={fort ? 'principal' : 'secondaire'} taille={taille} className="ajouter" aria-label={`Ajouter ${nom} au panier`} onClick={() => changerQuantite(nom, 1)}>
       Ajouter
     </Bouton>
   );

@@ -50,7 +50,7 @@ export default function Boutique() {
         </div>
       </header>
 
-      <Section titre="Les rayons">
+      <Section titre="Les Catégories">
         <ul className="portes">
           {PORTES.map(({ id, titre, texte, camp, image }) => (
             <li key={id} data-camp={camp}>
@@ -72,7 +72,7 @@ export default function Boutique() {
       </Section>
 
       <Section vague="b" titre="Comment ça se passe">
-        <ol className="etapes">
+        <ol className="demarche">
           {ETAPES.map(([nom, texte]) => (
             <li key={nom}>
               <h3>{nom}</h3>

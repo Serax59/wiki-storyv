@@ -9,11 +9,9 @@ import { minus, plus, x } from '../icones/traces';
 import { Trace } from '../Trace';
 import { Photo } from './Photo';
 
-const CLE_ID = 'storyv-id-boutique';
 const MESSAGES = {
   attente: 'Ton panier est prêt, on t’envoie vers le paiement.',
-  merci: 'Merci. Ton achat arrive en jeu dans quelques minutes, reste connecté. Rien reçu\u00a0? Ouvre un ticket avec ton numéro de commande.',
-  cadeau: 'Merci. Ton cadeau arrive en jeu dans quelques minutes, dis à la personne de rester connectée. Rien reçu\u00a0? Ouvre un ticket avec ton numéro de commande.',
+  merci: 'Merci. L’achat arrive en jeu dans quelques minutes\u00a0: la personne qui le reçoit doit rester connectée. Rien reçu\u00a0? Ouvre un ticket avec ton numéro de commande.',
   erreur: 'Le paiement n’a pas pu s’ouvrir. Rien n’a été débité\u00a0: réessaie dans un instant.',
 };
 
@@ -21,13 +19,11 @@ export const Caisse = () => {
   const lignes = usePanier();
   const [message, setMessage] = useState<keyof typeof MESSAGES | null>(null);
   const [identifiant, setIdentifiant] = useState('');
-  const [cadeau, setCadeau] = useState(false);
   const [fautif, setFautif] = useState(false);
   const [paquets, setPaquets] = useState<Record<string, Paquet | undefined>>({});
   const occupe = message === 'attente';
 
   useEffect(() => {
-    setIdentifiant(localStorage.getItem(CLE_ID) ?? '');
     const revenir = (event: PageTransitionEvent) => {
       if (event.persisted) location.reload();
     };
@@ -40,7 +36,7 @@ export const Caisse = () => {
     const retour = parametres.has('retour');
     if (!retour && !parametres.has('merci')) return;
     history.replaceState(history.state, '', location.pathname);
-    setMessage(retour ? 'attente' : parametres.get('merci') === 'cadeau' ? 'cadeau' : 'merci');
+    setMessage(retour ? 'attente' : 'merci');
     if (retour) payer().catch(() => setMessage('erreur'));
     else viderPanier();
   }, []);
@@ -53,18 +49,11 @@ export const Caisse = () => {
   const prixDe = (nom: string) => paquets[nom]?.total_price ?? articleDe(nom)!.euros;
   const total = lignes.reduce((somme, { nom, quantite }) => somme + Math.round(prixDe(nom) * 100) * quantite, 0) / 100;
 
-  const choisir = (offrir: boolean) => {
-    setCadeau(offrir);
-    setFautif(false);
-    setIdentifiant(offrir ? '' : (localStorage.getItem(CLE_ID) ?? ''));
-  };
-
   const envoyer = (event: FormEvent) => {
     event.preventDefault();
     if (!/^\d{1,8}$/.test(identifiant)) return setFautif(true);
-    if (!cadeau) localStorage.setItem(CLE_ID, identifiant);
     setMessage('attente');
-    commander(lignes, identifiant, cadeau).catch(() => setMessage('erreur'));
+    commander(lignes, identifiant).catch(() => setMessage('erreur'));
   };
 
   return (
@@ -76,7 +65,7 @@ export const Caisse = () => {
         !message && (
           <div className="caisse__vide">
             <p>Ton panier est vide.</p>
-            <Bouton href="/boutique/">Voir les rayons</Bouton>
+            <Bouton href="/boutique/">Voir les catégories</Bouton>
           </div>
         )
       ) : (
@@ -116,17 +105,8 @@ export const Caisse = () => {
               <b>{enCoins(lignes.reduce((somme, { nom, quantite }) => somme + articleDe(nom)!.euros * quantite, 0))}</b>
             </p>
             {JETON_TEBEX && <p className="caisse__note">À payer chez Tebex&nbsp;: {enEuros(total)}</p>}
-            <fieldset className="caisse__pour">
-              <legend className="etiquette">C’est pour qui&nbsp;?</legend>
-              {[false, true].map((offrir) => (
-                <label key={String(offrir)}>
-                  <input type="radio" name="pour" checked={cadeau === offrir} onChange={() => choisir(offrir)} />
-                  <span>{offrir ? 'Un cadeau' : 'Pour moi'}</span>
-                </label>
-              ))}
-            </fieldset>
             <label className="etiquette" htmlFor="id-boutique">
-              {cadeau ? 'ID boutique de la personne' : 'Ton ID boutique'}
+              ID boutique
             </label>
             <input
               id="id-boutique"
@@ -143,10 +123,10 @@ export const Caisse = () => {
               }}
             />
             <p id="aide-id" className={fautif ? 'champ__erreur' : 'champ__aide'} role={fautif ? 'alert' : undefined}>
-              {fautif ? 'Il faut un numéro, 8 chiffres au plus.' : cadeau ? 'Demande-lui son numéro\u00a0: il s’affiche en jeu dans la boutique, touche F1. Vérifie-le bien, tout le panier part à ce numéro.' : 'Le numéro affiché en jeu dans la boutique, touche F1. C’est lui qui reçoit l’achat.'}
+              {fautif ? 'Il faut un numéro, 8 chiffres au plus.' : 'Le tien, ou celui de la personne à qui tu offres. Il s’affiche en jeu dans la boutique, touche F1. Vérifie-le bien, tout le panier part à ce numéro.'}
             </p>
             <Bouton type="submit" taille="grand" disabled={!JETON_TEBEX || occupe}>
-              {JETON_TEBEX ? (cadeau ? 'Offrir avec Tebex' : 'Payer avec Tebex') : 'Paiement bientôt ouvert'}
+              {JETON_TEBEX ? 'Payer avec Tebex' : 'Paiement bientôt ouvert'}
             </Bouton>
             <p className="caisse__note">Tu te connectes avec ton compte Cfx.re, puis tu paies chez Tebex, qui encaisse et envoie le reçu.</p>
           </form>

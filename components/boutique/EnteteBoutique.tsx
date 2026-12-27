@@ -15,10 +15,10 @@ export const EnteteBoutique = () => (
           <i />
           <i />
         </span>
-        Rayons
+        Catégories
       </button>
       <MenuMobile>
-        <nav aria-label="Rayons">
+        <nav aria-label="Catégories">
           <ul>
             {ONGLETS.map((onglet) => (
               <li key={onglet.href}>
@@ -32,7 +32,7 @@ export const EnteteBoutique = () => (
         </Bouton>
         <GriffesPage className="menu-mobile__griffe" sizes="190px" />
       </MenuMobile>
-      <nav className="onglets" aria-label="Rayons de la boutique">
+      <nav className="onglets" aria-label="Catégories de la boutique">
         {ONGLETS.map((onglet) => (
           <Onglet key={onglet.href} {...onglet} className="onglet" />
         ))}

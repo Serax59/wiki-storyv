@@ -5,7 +5,7 @@ import { AVANTAGES, VIP } from '@/lib/boutique';
 import { metaPage } from '@/lib/site';
 
 export const metadata = {
-  ...metaPage({ titre: 'VIP, boutique', description: 'Les trois VIP de Story\u00a0V, comparés.', photo: 'accueil' }),
+  ...metaPage({ titre: 'VIP, boutique', description: 'VIP, VIP+ et MVP\u00a0: les trois grades de Story\u00a0V, comparés.', photo: 'accueil' }),
   robots: { index: false },
 };
 
@@ -19,7 +19,7 @@ export default function PageVip() {
           {VIP.map((vip, i) => (
             <li key={vip.nom}>
               <Photo src={vip.photos[0]} priorite />
-              <h3>{vip.nom.replace('VIP ', '')}</h3>
+              <h3>{vip.nom}</h3>
               <p className="vips__prix">
                 <Prix euros={vip.euros} /> les 30 jours
               </p>
@@ -44,7 +44,7 @@ export default function PageVip() {
                 <td />
                 {VIP.map(({ nom }) => (
                   <th key={nom} scope="col">
-                    {nom.replace('VIP ', '')}
+                    {nom}
                   </th>
                 ))}
               </tr>

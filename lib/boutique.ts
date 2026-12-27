@@ -13,9 +13,9 @@ export const enEuros = (montant: number, devise = 'EUR') =>
   new Intl.NumberFormat('fr-FR', { style: 'currency', currency: devise, minimumFractionDigits: Number.isInteger(montant) ? 0 : 2 }).format(montant);
 
 export const VIP: Article[] = [
-  { nom: 'VIP Mini', euros: 10, photos: [rendu('couronne1')] },
-  { nom: 'VIP Classique', euros: 20, photos: [rendu('couronne2')] },
-  { nom: 'VIP Prestige', euros: 35, photos: [rendu('couronne3')] },
+  { nom: 'VIP', euros: 10, photos: [rendu('couronne1')] },
+  { nom: 'VIP+', euros: 20, photos: [rendu('couronne2')] },
+  { nom: 'MVP', euros: 35, photos: [rendu('couronne3')] },
 ];
 
 export const AVANTAGES: { nom: string; valeurs: [string, string, string]; fort?: boolean }[] = [
