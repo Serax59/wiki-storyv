@@ -6,7 +6,6 @@ export type Article = { nom: string; euros: number; photos: string[]; marque?: s
 export type Rayon = { id: string; titre: string; menu: string; texte: string; livraison: string; camp: Camp; articles: Article[] };
 
 const photos = (liste: string) => liste.split(' ').map((photo) => `/images/boutique/photos/${photo}-1280.avif`);
-const locale = (nom: string) => [`/images/boutique/${nom}.png`];
 export const rendu = (nom: string) => `/images/boutique/rendus/${nom}.avif`;
 
 export const enCoins = (euros: number) => `${new Intl.NumberFormat('fr-FR').format(Math.round(euros * 100))}\u00a0coins`;
@@ -112,10 +111,10 @@ export const RAYONS: Rayon[] = [
     livraison: 'Livré en jeu, sur ton compte.',
     camp: 'faq',
     articles: [
-      { nom: 'Kits de réparation', euros: 4, detail: 'Par 10', multiple: true, photos: locale('repair-kit') },
-      { nom: 'Nitros', euros: 5, detail: 'Par 5', multiple: true, photos: locale('nitro') },
-      { nom: 'Plaques de kevlar', euros: 5, detail: 'Par 5', multiple: true, photos: locale('kevlar-plate') },
-      { nom: 'Ticket de custom', euros: 8, detail: 'Personnalisation complète', multiple: true, photos: locale('custom-ticket') },
+      { nom: 'Kits de réparation', euros: 4, detail: 'Par 10', multiple: true, photos: [rendu('kit')] },
+      { nom: 'Nitros', euros: 5, detail: 'Par 5', multiple: true, photos: [rendu('bouteille')] },
+      { nom: 'Plaques de kevlar', euros: 5, detail: 'Par 5', multiple: true, photos: [rendu('kevlar')] },
+      { nom: 'Ticket de custom', euros: 8, detail: 'Personnalisation complète', multiple: true, photos: [rendu('ticket')] },
       { nom: 'Boost ×2', euros: 5, detail: 'Récoltes doublées, 7 jours', photos: [rendu('boost2')] },
       { nom: 'Boost ×3', euros: 8, detail: 'Récoltes triplées, 7 jours', photos: [rendu('boost3')] },
       { nom: 'Boost ×5', euros: 15, detail: 'Récoltes par cinq, 7 jours', photos: [rendu('boost5')] },

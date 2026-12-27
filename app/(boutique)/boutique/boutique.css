@@ -21,10 +21,9 @@
 .photo { position: relative; isolation: isolate; display: block; overflow: hidden; aspect-ratio: 16 / 9; background: var(--couche); }
 .photo img { width: 100%; height: 100%; object-fit: cover; }
 .photo:not(.photo--arme) img[srcset] { object-view-box: inset(3.5%); }
-.photo--icone { display: grid; place-items: center; background: radial-gradient(closest-side, rgb(var(--camp-rvb) / 0.2), transparent) center / 90% 130% no-repeat, var(--couche); }
-.photo--icone img { width: 128px; height: 128px; object-fit: contain; filter: drop-shadow(0 12px 14px rgb(0 0 0 / 0.55)); }
-.photo--rendu { background: radial-gradient(closest-side, rgb(var(--camp-rvb) / 0.17), transparent) center / 95% 135% no-repeat, var(--couche); }
-.photo--rendu img { padding: 14px 14px 22px; object-fit: contain; }
+.photo--rendu { background: radial-gradient(closest-side, rgb(169 139 255 / 0.32), transparent) center / 95% 130% no-repeat, url('/fonds/vagues-violet-960.avif') center / cover, var(--couche); }
+.photo--couronne { background: radial-gradient(closest-side, rgb(255 200 56 / 0.22), transparent) center / 95% 130% no-repeat, url('/fonds/vagues-jaune-960.avif') center / cover, var(--couche); }
+.photo--rendu img { padding: 18px 14px 34px; object-fit: contain; }
 .photo--vide { display: grid; place-items: center; background: radial-gradient(closest-side, rgb(var(--camp-rvb) / 0.16), transparent) center / 90% 130% no-repeat, var(--couche); }
 .photo--vide b { color: rgb(var(--camp-rvb) / 0.75); font-size: clamp(2.25rem, 1.6rem + 2vw, 3.5rem); font-weight: 800; letter-spacing: -0.03em; }
 .photo--arme { background: radial-gradient(closest-side, rgb(242 72 62 / 0.22), transparent) center / 95% 130% no-repeat, url('/fonds/vagues-rouge-960.avif') center / cover, var(--couche); }
@@ -90,7 +89,7 @@
 .carte__bas { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 20px 20px; }
 .carte__bas .prix { font-size: 1.375rem; }
 .carte__bas :is(.bouton, .bientot) { position: relative; z-index: 1; }
-@media (hover: hover) { .carte:has(.carte__lien):hover { background: #222725; } .carte:has(.carte__lien):hover .photo:not(.photo--icone) img { scale: 1.045; } }
+@media (hover: hover) { .carte:has(.carte__lien):hover { background: #222725; } .carte:has(.carte__lien):hover .photo img { scale: 1.045; } }
 
 .fiche .fenetre__griffe { display: none; }
 .fiche .fenetre__contenu { padding-top: 16px; }
@@ -114,9 +113,10 @@
 .rayon__corps { position: relative; z-index: 1; padding-bottom: calc(var(--espace-section) + var(--vague) * 0.5); }
 
 .vips { display: grid; gap: 16px; }
-.vips > li { display: flex; flex-direction: column; align-items: flex-start; padding: 28px 26px; border-radius: var(--rayon); background: var(--panneau); box-shadow: var(--ombre-contact); }
-.vips__couronne { align-self: center; width: min(100%, 230px); height: 170px; object-fit: contain; }
-.vips h3 { margin-top: 18px; font-size: 2rem; letter-spacing: -0.028em; }
+.vips > li { display: flex; flex-direction: column; align-items: flex-start; padding: 0 26px 28px; overflow: hidden; border-radius: var(--rayon); background: var(--panneau); box-shadow: var(--ombre-contact); }
+.vips .photo { align-self: stretch; margin-inline: -26px; mask: linear-gradient(#000 72%, transparent); }
+.vips .photo img { padding: 26px 26px 34px; filter: drop-shadow(0 14px 14px rgb(0 0 0 / 0.5)); }
+.vips h3 { margin-top: 0; font-size: 2rem; letter-spacing: -0.028em; }
 .vips__prix { display: grid; gap: 4px; margin-top: 4px; color: var(--discret); }
 .vips__prix .prix { font-size: 1.5rem; }
 .vips dl, .packs dl { width: 100%; margin-block: 20px 26px; }
@@ -151,7 +151,6 @@
 .caisse__lignes li { display: grid; grid-template-columns: 96px minmax(0, 1fr) auto; align-items: center; gap: 8px 14px; padding-block: 16px; border-bottom: 1px solid var(--trait); }
 .caisse__lignes .photo { grid-row: span 2; border-radius: var(--rayon); }
 .caisse__lignes .photo--vide b { font-size: 1.125rem; }
-.caisse__lignes .photo--icone img { width: 60%; height: 80%; }
 .caisse__lignes .photo--rendu img { padding: 5px; }
 .caisse__nom { grid-column: 2; }
 .caisse__lignes h2 { font-size: 1.125rem; line-height: 1.3; letter-spacing: -0.01em; }

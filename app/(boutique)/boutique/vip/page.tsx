@@ -1,7 +1,8 @@
 import { Ajouter, Prix } from '@/components/boutique/Offre';
+import { Photo } from '@/components/boutique/Photo';
 import { TeteRayon } from '@/components/boutique/TeteRayon';
 import { AVANTAGES, VIP } from '@/lib/boutique';
-import { metaPage, withBase } from '@/lib/site';
+import { metaPage } from '@/lib/site';
 
 export const metadata = {
   ...metaPage({ titre: 'VIP, boutique', description: 'Les trois VIP de Story\u00a0V, comparés.', photo: 'accueil' }),
@@ -17,7 +18,7 @@ export default function PageVip() {
         <ul className="vips">
           {VIP.map((vip, i) => (
             <li key={vip.nom}>
-              <img className="vips__couronne" src={withBase(vip.photos[0]!)} alt="" width={640} height={480} decoding="async" />
+              <Photo src={vip.photos[0]} priorite />
               <h3>{vip.nom.replace('VIP ', '')}</h3>
               <p className="vips__prix">
                 <Prix euros={vip.euros} /> les 30 jours
