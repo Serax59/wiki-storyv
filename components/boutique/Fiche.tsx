@@ -6,7 +6,7 @@ import { Fenetre } from '../Fenetre';
 import { Ajouter, Prix } from './Offre';
 import { Photo } from './Photo';
 
-type Props = { article: Article | null; livraison: string; onFermer: () => void };
+type Props = { article: Article | null; livraison?: string; onFermer: () => void };
 
 const Galerie = ({ nom, photos }: Article) => {
   const [vue, setVue] = useState(0);
@@ -44,7 +44,7 @@ export const Fiche = ({ article, livraison, onFermer }: Props) => {
           <div className="fiche__bas">
             <div>
               <Prix euros={montre.euros} />
-              <p>{[montre.detail && `${montre.detail}.`, livraison, montre.limite && '10 exemplaires, pas un de plus.'].filter(Boolean).join(' ')}</p>
+              <p>{[montre.detail && `${montre.detail}.`, montre.livraison ?? livraison, montre.limite && '10 exemplaires, pas un de plus.'].filter(Boolean).join(' ')}</p>
             </div>
             <Ajouter article={montre} fort />
           </div>

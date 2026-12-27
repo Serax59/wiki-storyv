@@ -2,7 +2,7 @@ import type { Camp } from './camp';
 
 export const JETON_TEBEX = process.env.NEXT_PUBLIC_TEBEX ?? '';
 
-export type Article = { nom: string; euros: number; photos: string[]; marque?: string; detail?: string; limite?: boolean; nouveau?: boolean; multiple?: boolean; bientot?: boolean };
+export type Article = { nom: string; livraison?: string; euros: number; photos: string[]; marque?: string; detail?: string; limite?: boolean; nouveau?: boolean; multiple?: boolean; bientot?: boolean };
 export type Rayon = { id: string; titre: string; menu: string; texte: string; livraison: string; camp: Camp; articles: Article[] };
 
 const photos = (liste: string) => liste.split(' ').map((photo) => `/images/boutique/photos/${photo}-1280.avif`);

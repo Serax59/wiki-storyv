@@ -7,7 +7,7 @@ import type { Article } from '@/lib/boutique';
 import { Carte } from './Carte';
 import { Fiche } from './Fiche';
 
-type Props = { articles: Article[]; livraison: string; complet?: boolean };
+type Props = { articles: Article[]; livraison?: string; complet?: boolean };
 
 const TRIS = {
   choix: { nom: 'Sélection', ordre: () => 0 },
