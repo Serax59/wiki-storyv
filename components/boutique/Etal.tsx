@@ -1,6 +1,8 @@
 'use client';
 
 import { useState } from 'react';
+import { flushSync } from 'react-dom';
+import { animationsLancees } from '@/lib/animations';
 import type { Article } from '@/lib/boutique';
 import { Carte } from './Carte';
 import { Fiche } from './Fiche';
@@ -8,9 +10,14 @@ import { Fiche } from './Fiche';
 type Props = { articles: Article[]; livraison: string; complet?: boolean };
 
 const TRIS = {
-  choix: { nom: 'Notre sélection', ordre: () => 0 },
-  bas: { nom: 'Moins cher d’abord', ordre: (a: Article, b: Article) => a.euros - b.euros },
-  haut: { nom: 'Plus cher d’abord', ordre: (a: Article, b: Article) => b.euros - a.euros },
+  choix: { nom: 'Sélection', ordre: () => 0 },
+  bas: { nom: 'Moins cher', ordre: (a: Article, b: Article) => a.euros - b.euros },
+  haut: { nom: 'Plus cher', ordre: (a: Article, b: Article) => b.euros - a.euros },
+};
+
+const adoucir = (changer: () => void) => {
+  if (!document.startViewTransition || !animationsLancees()) return changer();
+  document.startViewTransition(() => flushSync(changer)).ready.catch(() => {});
 };
 
 export const Etal = ({ articles, livraison, complet = false }: Props) => {
@@ -27,23 +34,20 @@ export const Etal = ({ articles, livraison, complet = false }: Props) => {
           {marques.length > 1 && (
             <div className="filtres" role="group" aria-label="Filtrer par marque">
               {['', ...marques].map((nom) => (
-                <button key={nom} type="button" aria-pressed={marque === nom} onClick={() => setMarque(nom)}>
+                <button key={nom} type="button" aria-pressed={marque === nom} onClick={() => adoucir(() => setMarque(nom))}>
                   <span className="entailles" aria-hidden="true" />
                   {nom || 'Tout'}
                 </button>
               ))}
             </div>
           )}
-          <label className="etal__tri">
-            <span className="sr-only">Trier</span>
-            <select className="champ" value={tri} onChange={(event) => setTri(event.target.value as keyof typeof TRIS)}>
-              {Object.entries(TRIS).map(([valeur, { nom }]) => (
-                <option key={valeur} value={valeur}>
-                  {nom}
-                </option>
-              ))}
-            </select>
-          </label>
+          <div className="etal__tri" role="group" aria-label="Trier">
+            {(Object.keys(TRIS) as (keyof typeof TRIS)[]).map((cle) => (
+              <button key={cle} type="button" aria-pressed={tri === cle} onClick={() => adoucir(() => setTri(cle))}>
+                {TRIS[cle].nom}
+              </button>
+            ))}
+          </div>
         </div>
       )}
       <ul className="etal">

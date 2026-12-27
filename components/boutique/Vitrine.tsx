@@ -10,8 +10,12 @@ export const Vitrine = ({ articles }: { articles: Article[] }) => {
   const article = articles[choix]!;
   return (
     <div className="une" role="group" aria-label="Nouveautés">
-      <div className="une__photo" key={article.nom}>
-        <Photo src={article.photos[0]} alt={article.nom} sizes="(min-width: 1024px) 72vw, 100vw" priorite />
+      <div className="une__photo">
+        {articles.map(({ nom, photos }, i) => (
+          <div key={nom} data-montre={i === choix || undefined}>
+            <Photo src={photos[0]} alt={i === choix ? nom : ''} sizes="(min-width: 1024px) 72vw, 100vw" priorite={!i} />
+          </div>
+        ))}
       </div>
       <div className="une__achat" aria-live="polite">
         <p className="une__nom">{article.nom}</p>
@@ -21,7 +25,7 @@ export const Vitrine = ({ articles }: { articles: Article[] }) => {
       <div className="une__choix">
         {articles.map(({ nom, photos }, i) => (
           <button key={nom} type="button" aria-label={nom} aria-pressed={i === choix} onClick={() => setChoix(i)}>
-            <Photo src={photos[0]} sizes="116px" priorite />
+            <Photo src={photos[0]} sizes="116px" />
           </button>
         ))}
       </div>

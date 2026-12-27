@@ -12,7 +12,13 @@ const Galerie = ({ nom, photos }: Article) => {
   const [vue, setVue] = useState(0);
   return (
     <div className="galerie">
-      <Photo src={photos[vue]} alt={`${nom}, photo ${vue + 1}`} sizes="(min-width: 800px) 720px, 100vw" priorite />
+      <div className="galerie__photo">
+        {photos.map((photo, i) => (
+          <div key={photo} data-montre={i === vue || undefined}>
+            <Photo src={photo} alt={i === vue ? `${nom}, photo ${vue + 1}` : ''} sizes="(min-width: 800px) 720px, 100vw" priorite={!i} />
+          </div>
+        ))}
+      </div>
       {photos.length > 1 && (
         <div className="galerie__vues">
           {photos.map((photo, i) => (

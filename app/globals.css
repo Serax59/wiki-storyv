@@ -204,9 +204,9 @@
   .etiquette { display: block; margin-bottom: 8px; color: var(--blanc); font-size: 0.9375rem; font-weight: 700; line-height: 1.4; }
   .champ { width: 100%; min-width: 0; min-height: 48px; padding: 12px 16px; border: 1px solid var(--trait-fort); border-radius: var(--rayon); outline: 1px solid transparent; outline-offset: 0; background: var(--panneau); color: var(--blanc); font-size: 1rem; font-weight: 500; transition: border-color var(--allumage), outline-color var(--allumage), outline-offset var(--allumage); }
   .champ:hover { border-color: #66706b; }
-  .champ:is(:focus, :focus-visible) { border-color: var(--camp); outline: 1px solid rgb(var(--camp-rvb) / 0.6); outline-offset: 3px; }
+  .champ:is(:focus, :focus-visible) { border-color: var(--camp); outline-color: var(--camp); }
   .champ[aria-invalid='true'] { border-color: var(--illegal); }
-  .champ[aria-invalid='true']:focus { outline-color: rgb(242 72 62 / 0.6); }
+  .champ[aria-invalid='true']:focus { outline-color: var(--illegal); }
   .champ:read-only:not(select, [type='file'], [type='checkbox'], [type='radio']) { border-color: var(--trait); background: transparent; color: var(--gris); }
   .champ:disabled { border-color: var(--trait); opacity: 0.55; cursor: not-allowed; }
   .champ[type='search']::-webkit-search-cancel-button { appearance: none; }

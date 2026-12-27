@@ -4,7 +4,7 @@ import { usePathname, useRouter } from 'next/navigation';
 import { useEffect, useLayoutEffect, useRef } from 'react';
 import { animationsLancees } from '@/lib/animations';
 
-const HAUT = '.banniere img, .heros img, .impasse img';
+const HAUT = '.banniere img, .heros img, .impasse img, .comptoir__fond img, .tete-rayon img, [data-montre] img, .carte:nth-child(-n + 3) img, .vips img, .packs li:first-child img';
 
 const attendre = (ms: number) => new Promise<void>((suite) => { setTimeout(suite, ms); });
 
