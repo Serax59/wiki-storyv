@@ -34,7 +34,7 @@ export const Footer = () => (
         </Lien>
         <Lien href="/confidentialite/">Confidentialité</Lien>
         <Lien href="/staff/">Espace staff</Lien>
-        <p>Non affilié à Rockstar Games ni à <span className="insecable">Take-Two Interactive.</span></p>
+        <p>{SITE.name} n’est ni approuvé, ni sponsorisé, ni soutenu par <span className="insecable">Rockstar Games.</span></p>
       </div>
     </div>
   </footer>
