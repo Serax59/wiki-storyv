@@ -1,0 +1,50 @@
+.postuler { display: grid; gap: 56px; }
+.postuler__titre { scroll-margin-top: calc(var(--entete) + 32px); font-size: clamp(1.75rem, 1.3rem + 1.8vw, 2.75rem); }
+.postuler__titre:focus { outline: none; }
+.postuler__titre + p { max-width: 38em; margin-top: 14px; }
+.postuler__bilan .bouton { margin-top: 28px; }
+
+.postuler__acces { max-width: 34rem; }
+.postuler__acces label { display: block; margin: 28px 0 10px; color: var(--blanc); font-weight: 700; }
+.postuler__acces .champ { min-height: 56px; font-size: 1.125rem; }
+.postuler__acces .postuler__code { max-width: 13rem; font-size: 1.75rem; font-weight: 700; letter-spacing: 0.16em; font-variant-numeric: tabular-nums; }
+.postuler__acces > .bouton, .postuler__acces .boutons { margin-top: 24px; }
+.postuler__acces .boutons { align-items: center; gap: 12px 24px; }
+.postuler__acces .lien { padding: 0; border: 0; background: none; cursor: pointer; }
+
+.postuler__compte button { padding: 0; border: 0; background: none; cursor: pointer; }
+.postuler__question { margin-top: 32px; }
+.postuler__question label, .postuler__situation legend { color: var(--blanc); font-size: 1.1875rem; font-weight: 800; line-height: 1.3; letter-spacing: -0.012em; }
+.postuler__question p { margin-top: 4px; }
+.postuler__question .champ { display: block; margin-top: 12px; }
+.postuler__question textarea { min-height: 9rem; line-height: 1.6; field-sizing: content; resize: vertical; }
+.postuler__question + .postuler__titre { margin-top: 72px; }
+
+.postuler__situation { min-width: 0; margin-top: 40px; }
+.postuler__situation legend { padding: 0; }
+.postuler__situation p { max-width: 38em; margin: 6px 0 14px; }
+.postuler__situation label { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 14px; align-items: start; padding: 13px 16px; border: 1px solid var(--trait-fort); background: var(--noir); color: var(--gris); line-height: 1.45; cursor: pointer; transition: border-color var(--survol), background-color var(--survol), color var(--survol); }
+.postuler__situation label + label { margin-top: -1px; }
+.postuler__situation label:first-of-type { border-radius: var(--rayon) var(--rayon) 0 0; }
+.postuler__situation label:last-of-type { border-radius: 0 0 var(--rayon) var(--rayon); }
+.postuler__situation label:hover { background: var(--panneau); color: var(--blanc); }
+.postuler__situation label:has(:checked) { position: relative; border-color: var(--camp); background: var(--panneau); color: var(--blanc); }
+.postuler__situation label:has(:focus-visible) { position: relative; outline: 2px solid var(--blanc); outline-offset: 2px; }
+.postuler__situation input { width: 20px; height: 20px; margin: 1px 0 0; accent-color: var(--camp); outline: none; }
+
+.postuler__envoi { display: grid; justify-items: start; gap: 16px; margin-top: 40px; }
+.postuler__envoi p { font-size: 0.9375rem; }
+.postuler [aria-disabled='true'] { opacity: 0.6; cursor: progress; }
+
+.postuler__bref { align-self: start; }
+.postuler__bref h2 { font-size: 1.1875rem; line-height: 1.3; letter-spacing: -0.012em; }
+.postuler__bref dl { margin-top: 12px; border-bottom: 1px solid var(--trait); }
+.postuler__bref dl > div { display: flex; justify-content: space-between; gap: 20px; padding-block: 13px; border-top: 1px solid var(--trait); }
+.postuler__bref dt { color: var(--discret); }
+.postuler__bref dd { color: var(--blanc); font-weight: 700; text-align: right; }
+.postuler__bref p { margin-block: 16px 8px; font-size: 0.9375rem; }
+
+@media (min-width: 1024px) {
+  .postuler { grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); column-gap: calc(100% / 12); }
+  .postuler__bref { position: sticky; top: calc(var(--entete) + 32px); }
+}

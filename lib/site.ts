@@ -78,7 +78,7 @@ export const FAQ: Question[] = [
   },
   {
     q: 'Comment rejoindre l’équipe\u00a0?',
-    a: 'Le staff recrute\u00a0: toutes les infos sont sur la page Recrutements.',
+    a: 'Le staff recrute\u00a0: choisis ton poste sur la page Recrutements et remplis le formulaire.',
     lien: { href: '/recrutements/', texte: 'Voir les recrutements' },
   },
   {

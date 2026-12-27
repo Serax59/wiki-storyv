@@ -8,7 +8,7 @@ import './confidentialite.css';
 
 export const metadata = metaPage({
   titre: 'Confidentialité',
-  description: 'Le wiki Story\u00a0V ne dépose aucun cookie et ne mesure pas ton passage. Ce que l’espace staff enregistre, et comment nous joindre.',
+  description: 'Le wiki Story\u00a0V ne dépose aucun cookie et ne mesure pas ton passage. Ce qu’on garde quand tu postules, et comment nous joindre.',
   photo: 'defaut',
 });
 
@@ -28,6 +28,13 @@ export default function Confidentialite() {
         <section>
           <h2>Quand tu visites le site</h2>
           <p className="discretion__fort">Aucun cookie, aucune mesure d’audience, aucun compte à créer.</p>
+        </section>
+        <section>
+          <h2>Quand tu postules au staff</h2>
+          <p>
+            Le bot vérifie ton compte avec un code envoyé sur Discord. On garde ton identifiant et ton pseudo Discord, tes réponses, ton résultat au questionnaire et la décision du staff. Seule l’équipe de
+            recrutement y a accès. Ces dossiers servent à suivre tes prochaines demandes&nbsp;; tu peux demander leur suppression.
+          </p>
         </section>
         <section>
           <h2>L’espace staff</h2>

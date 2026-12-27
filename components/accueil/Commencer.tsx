@@ -11,7 +11,7 @@ const PARCOURS: { cle: string; nom: string; camp: Camp; etapes: Etape[] }[] = [
     nom: 'Joueur',
     camp: 'vert',
     etapes: [
-      { titre: 'Rejoins le Discord', texte: 'Annonces, tickets, recrutements\u00a0: tout se passe là-bas, et la date d’ouverture y sera donnée.', href: SITE.discord, lien: 'discord.gg/storyv', objet: 'radio' },
+      { titre: 'Rejoins le Discord', texte: 'Annonces, tickets, événements\u00a0: tout se passe là-bas, et la date d’ouverture y sera donnée.', href: SITE.discord, lien: 'discord.gg/storyv', objet: 'radio' },
       { titre: 'Lis le règlement', texte: 'Quelques minutes pour connaître les règles de la ville. Te connecter, c’est les accepter.', href: '/wiki/reglement/', lien: 'Lire le règlement', objet: 'contrat' },
       { titre: 'Prépare FiveM', texte: 'Installe FiveM, relie ton compte Discord, et tu es prêt pour le jour de l’ouverture.', href: '/guides/installer-fivem/', lien: 'Installer FiveM', objet: 'fivem' },
     ],

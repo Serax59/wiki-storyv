@@ -18,7 +18,7 @@ const HORS_INDEX: (PageConnue & { titre: string; texte: string })[] = [
     objet: 'contrat',
     rubrique: 'Staff',
     titre: 'Recrutements du staff',
-    texte: 'Rejoins le Discord, ouvre le salon Recrutement et remplis le dossier staff. Dossier refusé : tu peux repostuler après 7 jours.',
+    texte: 'Modération IG et Modération Discord : choisis ton poste et remplis le formulaire sur le site. Dossier refusé : tu peux repostuler après 7 jours.',
   },
   { href: '/quiz/', objet: 'des', rubrique: 'Quiz', titre: 'Es-tu prêt à entrer en ville ?', texte: 'Quiz : des mises en situation tirées du règlement.' },
   {

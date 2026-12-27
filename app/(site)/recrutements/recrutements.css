@@ -3,6 +3,14 @@
 .attentes dt { color: var(--blanc); font-size: clamp(2rem, 1rem + 4.4vw, 5.25rem); font-weight: 800; line-height: 1; letter-spacing: -0.036em; }
 .attentes dd { max-width: 30em; margin-top: 12px; font-size: clamp(1rem, 0.95rem + 0.25vw, 1.1875rem); }
 
+.postes { display: grid; gap: var(--gouttiere); }
+.postes__carte { --place: 14px; display: flex; flex-direction: column; height: 100%; padding: 28px 24px; background: var(--panneau); }
+.postes__carte h3 { font-size: clamp(1.625rem, 1.2rem + 1.5vw, 2.5rem); line-height: 1.08; letter-spacing: -0.026em; }
+.postes__carte p { max-width: 26em; margin: 12px 0 28px; }
+.postes__carte .etat-poste { margin-top: auto; }
+.etat-poste { color: var(--gris); font-weight: 700; }
+.etat-poste[data-ouvert='true'] { color: var(--camp); }
+
 .feuilles { display: grid; }
 .feuilles li { position: relative; padding: 26px 24px 58px; border-radius: var(--rayon); background: var(--panneau); box-shadow: var(--ombre-couche); }
 .feuilles li + li { margin-top: -28px; }
@@ -26,7 +34,9 @@
   .apres__ville { grid-template-columns: minmax(0, 1fr); gap: 16px; }
   .apres__objet { width: 104px; margin-top: -48px; }
 }
+@media (min-width: 700px) { .postes { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (min-width: 900px) {
+  .postes__carte { padding: 40px; }
   .attentes > div { display: grid; grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); column-gap: var(--gouttiere); align-items: center; padding-block: 36px; }
   .attentes dd { margin: 0; }
   .feuilles { grid-template-columns: repeat(3, minmax(0, 1fr)); padding-bottom: 128px; }

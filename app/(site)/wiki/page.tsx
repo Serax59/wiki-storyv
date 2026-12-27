@@ -106,9 +106,9 @@ export default function Wiki() {
           href: '/recrutements/',
           title: 'Recrutements du staff',
           category: 'Recrutement',
-          description: 'Ce qu’on attend de toi, les étapes pour postuler et la suite en cas de refus.',
+          description: 'Ce qu’on attend de toi, le formulaire pour postuler et la suite en cas de refus.',
           sectionTitles: [],
-          text: 'Rejoins le Discord, ouvre le salon Recrutement et remplis le dossier staff. Le staff lit tes réponses, puis on se parle de vive voix. Dossier refusé : tu peux repostuler après 7 jours.',
+          text: 'Modération IG et Modération Discord : choisis ton poste et remplis le formulaire sur le site. Le staff lit tes réponses, puis on se parle de vive voix. Dossier refusé : tu peux repostuler après 7 jours.',
         },
         ...FAQ.map(({ q, a }) => ({ href: `/faq/#${ancreDe(q)}`, title: q, category: 'Questions fréquentes', description: '', sectionTitles: [], text: a, question: true })),
       ]}

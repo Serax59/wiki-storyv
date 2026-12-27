@@ -1,8 +1,9 @@
 import { Banniere } from '@/components/Banniere';
-import { Bouton } from '@/components/Bouton';
 import { Lien } from '@/components/Lien';
+import { Etat } from '@/components/recrutement/Etat';
 import { Section } from '@/components/Section';
 import { Visuel } from '@/components/Visuel';
+import { POSTES } from '@/lib/postes';
 import { DonneesStructurees, filAriane } from '@/lib/seo';
 import { metaPage, SITE } from '@/lib/site';
 import '../pages.css';
@@ -10,7 +11,7 @@ import './recrutements.css';
 
 export const metadata = metaPage({
   titre: 'Recrutements du staff',
-  description: 'Le staff Story\u00a0V recrute\u00a0: ce qu’on attend de toi, les étapes pour postuler sur notre Discord et la suite en cas de refus.',
+  description: 'Le staff Story\u00a0V recrute\u00a0: ce qu’on attend de toi, les postes, le formulaire pour postuler sur le site et la suite en cas de refus.',
   photo: 'recrutement',
 });
 
@@ -23,8 +24,8 @@ const ATTENTES = [
 ];
 
 const ETAPES = [
-  ['Ton dossier', 'Rejoins le Discord, ouvre le salon Recrutement et remplis le dossier staff.'],
-  ['L’étude du dossier', 'Le staff lit tes réponses.'],
+  ['Ton dossier', 'Choisis ton poste et remplis le formulaire ici, sur le site.'],
+  ['L’étude du dossier', 'Le staff lit tes réponses et te répond en message privé sur Discord.'],
   ['L’entretien vocal', 'Ton dossier convient\u00a0? On se parle de vive voix.'],
 ];
 
@@ -33,6 +34,22 @@ export default function Recrutements() {
     <div data-camp="staff">
       <DonneesStructurees donnees={[filAriane(FIL, '/recrutements/')]} />
       <Banniere camp="staff" photo="recrutement" titre="Recrutements" accroche="Story V se construit à plusieurs. Voici les profils qu’on cherche, et comment postuler." fil={FIL} />
+      <Section titre="Choisis ton poste" id="postes">
+        <ul className="postes">
+          {POSTES.map(({ slug, nom, accroche }) => (
+            <li key={slug}>
+              <Lien className="postes__carte contour" href={`/recrutements/${slug}/`}>
+                <h3 className="griffable">
+                  <span className="entailles" aria-hidden="true" />
+                  {nom}
+                </h3>
+                <p>{accroche}</p>
+                <Etat poste={slug} />
+              </Lien>
+            </li>
+          ))}
+        </ul>
+      </Section>
       <Section titre="Ce qu’on cherche">
         <dl className="attentes">
           {ATTENTES.map(([titre, detail]) => (
@@ -43,16 +60,7 @@ export default function Recrutements() {
           ))}
         </dl>
       </Section>
-      <Section
-        alterne
-        vague
-        titre="Comment postuler"
-        action={
-          <Bouton taille="grand" href={SITE.discord} icone="discord">
-            Postuler sur le Discord
-          </Bouton>
-        }
-      >
+      <Section alterne vague titre="Comment ça se passe">
         <ol className="feuilles">
           {ETAPES.map(([titre, detail]) => (
             <li key={titre}>
