@@ -48,13 +48,13 @@ export const PACKS: (Article & { contenu: [string, string][] })[] = [
     nom: 'Pack Élite',
     euros: 55,
     photos: photos('pack-elite-1'),
-    contenu: [['Sentinel Hycade', 'Véhicule'], ['Tec-9 M', 'Arme permanente'], ['Munitions 9 mm', '×250'], ['Kevlar', '×1'], ['Plaque de kevlar', '×10'], ['Kit de réparation', '×15'], ['Ticket de custom', '×1']],
+    contenu: [['Sentinel Hycade', 'Véhicule'], ['Tec-9 M', 'Arme'], ['Munitions 9 mm', '×250'], ['Kevlar', '×1'], ['Plaque de kevlar', '×10'], ['Kit de réparation', '×15'], ['Ticket de custom', '×1']],
   },
   {
     nom: 'Pack Légende',
     euros: 92,
     photos: photos('pack-legende-1 pack-legende-2'),
-    contenu: [['Schneider STR X', 'Véhicule'], ['Pegassi Toros Venuum', 'Véhicule'], ['Scar SC', 'Arme permanente'], ['Munitions 7,62 mm', '×250'], ['Nitro', '×5'], ['Kit de réparation', '×20'], ['Ticket de custom', '×2']],
+    contenu: [['Schneider STR X', 'Véhicule'], ['Pegassi Toros Venuum', 'Véhicule'], ['Scar SC', 'Arme'], ['Munitions 7,62 mm', '×250'], ['Nitro', '×5'], ['Kit de réparation', '×20'], ['Ticket de custom', '×2']],
   },
 ];
 
@@ -89,8 +89,8 @@ export const RAYONS: Rayon[] = [
     id: 'armes',
     titre: 'Armes',
     menu: 'Armes',
-    texte: 'Permanentes, mais toujours soumises au règlement.',
-    livraison: 'Livrée dans ton inventaire. Elle est permanente.',
+    texte: 'Soumises au règlement, comme toutes les armes en ville.',
+    livraison: 'Livrée dans ton inventaire. Elle n’est pas permanente.',
     camp: 'illegal',
     articles: [
       { nom: 'Grau 5.56', euros: 60, nouveau: true, photos: photos('arme-grau-5-56-2') },

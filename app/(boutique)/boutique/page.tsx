@@ -20,7 +20,7 @@ const PORTES: { id: string; titre: string; texte: string; camp: Camp; image: str
   { id: 'vehicules', titre: 'Véhicules', texte: 'Introuvables au concessionnaire', camp: 'actualites', image: 'vehicule' },
   { id: 'vip', titre: 'VIP', texte: 'Trois niveaux, trente jours', camp: 'guides', image: 'couronne3' },
   { id: 'packs', titre: 'Packs', texte: 'De quoi bien démarrer', camp: 'staff', image: 'pack' },
-  { id: 'armes', titre: 'Armes', texte: 'À toi pour de bon', camp: 'illegal', image: 'arme' },
+  { id: 'armes', titre: 'Armes', texte: 'Du poing au fusil', camp: 'illegal', image: 'arme' },
   { id: 'objets', titre: 'Objets', texte: 'Boosts, nitros, slot personnage', camp: 'faq', image: 'boost3' },
 ];
 const ETAPES = [
