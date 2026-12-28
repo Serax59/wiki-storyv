@@ -1,13 +1,19 @@
 'use client';
 
 import { useState } from 'react';
-import type { Article } from '@/lib/boutique';
+import { articleDe, type Article } from '@/lib/boutique';
+import { useReglages } from '@/lib/reglages';
 import { Ajouter, Prix } from './Offre';
 import { Photo } from './Photo';
 
-export const Vitrine = ({ articles }: { articles: Article[] }) => {
-  const [choix, setChoix] = useState(0);
-  const article = articles[choix]!;
+export const Vitrine = ({ articles: nouveaux }: { articles: Article[] }) => {
+  const [rang, setChoix] = useState(0);
+  const { vedette, articles: regles } = useReglages();
+  const avant = articleDe(vedette);
+  const articles = (avant ? [avant, ...nouveaux.filter(({ nom }) => nom !== vedette)] : nouveaux).filter(({ nom }) => regles[nom]?.etat !== 'masque');
+  const choix = rang < articles.length ? rang : 0;
+  const article = articles[choix];
+  if (!article) return null;
   return (
     <div className="phare" role="group" aria-label="Nouveautés">
       <div className="phare__photo">
@@ -18,6 +24,7 @@ export const Vitrine = ({ articles }: { articles: Article[] }) => {
         ))}
       </div>
       <div className="phare__achat" aria-live="polite">
+        {regles[article.nom]?.etiquette && <p className="reglage-etiquette">{regles[article.nom]!.etiquette}</p>}
         <p className="phare__nom">{article.nom}</p>
         <Prix euros={article.euros} />
         <Ajouter article={article} fort />

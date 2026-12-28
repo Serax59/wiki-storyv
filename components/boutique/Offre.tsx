@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react';
 import { enCoins, JETON_TEBEX, type Article } from '@/lib/boutique';
 import { changerQuantite, usePanier } from '@/lib/panier';
+import { useReglages } from '@/lib/reglages';
 import { chercherPaquet, type Paquet } from '@/lib/tebex';
 import { Bouton } from '../Bouton';
 
@@ -22,8 +23,12 @@ export const Ajouter = ({ article: { nom, bientot }, fort = false }: Props) => {
   const present = usePanier().some((ligne) => ligne.nom === nom);
   const absent = usePaquet(nom) === null;
   const taille = fort ? undefined : 'compact';
+  const { ouverte, articles } = useReglages();
+  const etat = articles[nom]?.etat;
 
-  if (bientot || absent) return <span className="bientot">Bientôt</span>;
+  if (etat === 'epuise') return <span className="bientot">Épuisé</span>;
+  if (bientot || absent || etat === 'bientot' || etat === 'masque') return <span className="bientot">Bientôt</span>;
+  if (!ouverte) return <span className="bientot">En pause</span>;
   if (present) {
     return (
       <Bouton href="/boutique/panier/" variante="secondaire" taille={taille} className="ajouter" aria-label={`${nom} est dans le panier, voir le panier`}>

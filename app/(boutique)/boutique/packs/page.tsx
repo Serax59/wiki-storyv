@@ -1,5 +1,6 @@
 import { Ajouter, Prix } from '@/components/boutique/Offre';
 import { Photo } from '@/components/boutique/Photo';
+import { Rangee } from '@/components/boutique/Reglages';
 import { TeteRayon } from '@/components/boutique/TeteRayon';
 import { PACKS } from '@/lib/boutique';
 import { metaPage } from '@/lib/site';
@@ -17,7 +18,7 @@ export default function PagePacks() {
         <h2 className="sr-only">Les quatre packs</h2>
         <ul className="packs">
           {PACKS.map((pack, i) => (
-            <li key={pack.nom} className={pack.photos.length > 1 ? 'packs__duo' : undefined}>
+            <Rangee key={pack.nom} nom={pack.nom} className={pack.photos.length > 1 ? 'packs__duo' : undefined}>
               <div className="packs__photos">
                 {pack.photos.map((photo) => (
                   <Photo key={photo} src={photo} sizes={pack.photos.length > 1 ? '(min-width: 700px) 60vw, 110vw' : '(min-width: 700px) 58vw, 100vw'} priorite={i === 0} />
@@ -38,7 +39,7 @@ export default function PagePacks() {
                   <Ajouter article={pack} fort />
                 </div>
               </div>
-            </li>
+            </Rangee>
           ))}
         </ul>
       </section>

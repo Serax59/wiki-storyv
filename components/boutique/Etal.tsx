@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import type { Article } from '@/lib/boutique';
+import { useReglages } from '@/lib/reglages';
 import { Carte } from './Carte';
 import { Fiche } from './Fiche';
 
@@ -16,7 +17,10 @@ const TRIS = {
 export const Etal = ({ articles, livraison, complet = false }: Props) => {
   const [tri, setTri] = useState<keyof typeof TRIS>('choix');
   const [ouvert, setOuvert] = useState<Article | null>(null);
-  const visibles = articles.toSorted(TRIS[tri].ordre);
+  const { vedette, articles: regles } = useReglages();
+  const visibles = articles
+    .filter(({ nom }) => regles[nom]?.etat !== 'masque')
+    .toSorted(tri === 'choix' ? (a, b) => Number(b.nom === vedette) - Number(a.nom === vedette) : TRIS[tri].ordre);
 
   return (
     <>

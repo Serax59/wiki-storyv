@@ -1,5 +1,6 @@
 import { Ajouter, Prix } from '@/components/boutique/Offre';
 import { Photo } from '@/components/boutique/Photo';
+import { Rangee } from '@/components/boutique/Reglages';
 import { TeteRayon } from '@/components/boutique/TeteRayon';
 import { Trace } from '@/components/Trace';
 import { badgeCheck, car, handCoins, headphones } from '@/components/icones/traces';
@@ -26,7 +27,7 @@ export default function PageVip() {
         <h2 className="sr-only">Les trois VIP</h2>
         <ul className="vips">
           {VIP.map((vip, i) => (
-            <li key={vip.nom}>
+            <Rangee key={vip.nom} nom={vip.nom}>
               <Photo src={vip.photos[0]} priorite />
               <h3>{vip.nom}</h3>
               <p className="vips__prix">
@@ -41,7 +42,7 @@ export default function PageVip() {
                 ))}
               </dl>
               <Ajouter article={vip} fort />
-            </li>
+            </Rangee>
           ))}
         </ul>
         <div className="communs">

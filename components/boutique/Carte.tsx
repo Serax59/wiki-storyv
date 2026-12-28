@@ -1,4 +1,7 @@
+'use client';
+
 import type { Article } from '@/lib/boutique';
+import { useReglages } from '@/lib/reglages';
 import { Ajouter, Prix } from './Offre';
 import { Photo } from './Photo';
 
@@ -6,7 +9,9 @@ type Props = { article: Article; onVoir: () => void; priorite?: boolean };
 
 export const Carte = ({ article, onVoir, priorite }: Props) => {
   const { nom, euros, photos, detail, limite, nouveau } = article;
-  const note = limite ? '10 exemplaires' : nouveau ? 'Nouveau' : detail;
+  const reglage = useReglages().articles[nom];
+  const note = reglage?.etiquette || (limite ? '10 exemplaires' : nouveau ? 'Nouveau' : detail);
+  if (reglage?.etat === 'masque') return null;
   return (
     <li className="carte">
       <Photo src={photos[0]} priorite={priorite} repli={<b aria-hidden="true">{nom}</b>} />
