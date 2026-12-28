@@ -34,9 +34,9 @@ export const Header = () => (
         </Bouton>
         <GriffesPage className="menu-mobile__griffe" sizes="190px" />
       </MenuMobile>
-      <nav className="menu" aria-label="Navigation principale">
+      <nav className="onglets" aria-label="Navigation principale">
         {NAV.map((lien) => (
-          <LienMenu key={lien.label} {...lien} />
+          <LienMenu key={lien.label} {...lien} className="onglet" />
         ))}
       </nav>
       <OuvrirRecherche />

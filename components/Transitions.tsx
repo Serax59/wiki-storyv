@@ -30,6 +30,10 @@ export const Transitions = () => {
   }, [chemin]);
 
   useEffect(() => {
+    router.prefetch(chemin.startsWith('/boutique/') ? '/' : '/boutique/');
+  }, [router, chemin]);
+
+  useEffect(() => {
     const preparer = (event: Event) => {
       const lien = lienInterne(event.target);
       if (lien) router.prefetch(lien.pathname);
@@ -51,7 +55,7 @@ export const Transitions = () => {
         const arrive = new Promise<void>((suite) => { arrivee.current = suite; });
         router.push(href);
         await Promise.race([arrive.then(contenuPret), attendre(1500)]);
-        const images = [...document.querySelectorAll<HTMLImageElement>(HAUT)].map((image) => image.decode().catch(() => {}));
+        const images = [...document.querySelectorAll<HTMLImageElement>(HAUT)].filter((image) => image.getBoundingClientRect().top < innerHeight).map((image) => image.decode().catch(() => {}));
         await Promise.race([Promise.all(images), attendre(350)]);
       });
       enCours.current = passage;

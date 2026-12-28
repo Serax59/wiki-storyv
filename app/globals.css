@@ -219,13 +219,18 @@
   .entete:has(+ main .sous-entete):not([data-plein], :has(:popover-open))::before { opacity: 0; }
   @media (scripting: none) { .entete::before { opacity: 1 !important; } }
   .entete__cadre { height: 100%; display: flex; align-items: center; gap: 4px; }
-  .menu { display: none; }
+  .onglets { display: none; }
+  .onglet { position: relative; isolation: isolate; display: flex; align-items: center; min-height: 44px; padding: 0 30px 0 16px; color: var(--gris); font-size: 0.9375rem; font-weight: 700; white-space: nowrap; transition: color var(--survol); }
+  .onglet .entailles { position: absolute; inset: 0; z-index: -1; width: auto; aspect-ratio: auto; mask: url('./images/embout.svg') 100% 0 / 24px 100% no-repeat, linear-gradient(#000 0 0) 0 0 / calc(100% - 23px) 100% no-repeat; clip-path: inset(0 100% 0 0); }
+  .onglet:hover { color: var(--blanc); }
+  .onglet[aria-current] { color: var(--noir); transition: none; }
+  .onglet[aria-current] .entailles { clip-path: inset(0); transition: clip-path var(--ouverture); }
   .menu__lien { --taille: 14px; --ecart: 5px; position: relative; display: flex; align-items: center; min-height: 44px; color: var(--gris); font-size: 0.9375rem; font-weight: 700; white-space: nowrap; transition: color var(--survol); }
   .menu__lien:is(:hover, [aria-current]) { color: var(--blanc); }
   .menu__lien.menu__lien--bientot { gap: 7px; color: var(--discret); cursor: default; }
   .menu__lien--bientot small { color: var(--camp); font-size: 0.75rem; font-weight: 700; letter-spacing: 0; }
   :is(.entete__discord, .entete__admin) { display: none; }
-  .entete__recherche { display: grid; place-items: center; width: 44px; height: 44px; margin: 0 -11px 0 auto; border-radius: var(--rayon); color: var(--blanc); transition: color var(--survol), background-color var(--survol); }
+  .entete__recherche { flex: none; display: grid; place-items: center; width: 44px; height: 44px; margin: 0 -11px 0 auto; border-radius: var(--rayon); color: var(--blanc); transition: color var(--survol), background-color var(--survol); }
   .entete__recherche .icone { transition: transform var(--ouverture); }
   .entete__recherche:hover { color: var(--camp); }
   .entete__recherche:hover .icone { transform: rotate(-12deg) scale(1.12); }
@@ -258,12 +263,13 @@
   @media (max-height: 520px) and (min-width: 560px) { .menu-mobile ul { display: grid; grid-template-columns: 1fr 1fr; column-gap: 32px; } }
   @media (min-width: 64em) {
     .entete__cadre { gap: 12px; width: auto; margin-left: max(var(--marge), (100% - var(--largeur)) / 2); margin-right: 24px; }
-    .menu { display: flex; gap: clamp(22px, 2.7vw, 36px); }
+    .onglets { display: flex; margin-left: -16px; }
+    .entete:not(.entete--boutique) .onglet { padding: 0 clamp(20px, 4vw - 21px, 30px) 0 clamp(9px, 2.8vw - 20px, 16px); font-size: clamp(0.875rem, 1.2vw, 0.9375rem); }
     .entete__recherche { margin-right: 0; }
     :is(.entete__discord, .entete__admin) { display: inline-flex; }
     .entete__burger, .menu-mobile { display: none !important; }
   }
-  @media (max-width: 79.99em) { .entete__admin + .entete__discord { display: none; } }
+  @media (max-width: 87.49em) { .entete__admin + .entete__discord { display: none; } }
 
   .fil { display: flex; flex-wrap: wrap; column-gap: 10px; color: var(--gris); font-size: 0.875rem; font-weight: 700; line-height: 1.4; }
   .fil li { display: flex; align-items: center; gap: 10px; }
@@ -461,7 +467,7 @@
 @property --fondu { syntax: '<length>'; inherits: false; initial-value: 0px; }
 @keyframes fondu { from { --fondu: 48px; } to { --fondu: 0px; } }
 ::view-transition { pointer-events: none; }
-::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation-duration: 240ms; }
+::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation-duration: 280ms; animation-timing-function: ease-in-out; }
 .entete { view-transition-name: entete; }
 @keyframes neon { from { opacity: 0.35; } to { opacity: 1; } }
 @keyframes griffer { from { clip-path: polygon(0 0, 0 0, 0 0); } to { clip-path: polygon(0 0, 200% 0, 0 200%); } }

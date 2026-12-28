@@ -1,19 +1,8 @@
 .entete--boutique .entete__cadre { width: min(var(--largeur), 100% - 2 * var(--marge)); margin-inline: auto; }
-.onglets { display: none; }
-.onglet { position: relative; isolation: isolate; display: flex; align-items: center; min-height: 44px; padding: 0 30px 0 16px; color: var(--gris); font-size: 0.9375rem; font-weight: 700; white-space: nowrap; transition: color var(--survol); }
-.onglet .entailles { position: absolute; inset: 0; z-index: -1; width: auto; aspect-ratio: auto; mask: url('../../images/embout.svg') 100% 0 / 24px 100% no-repeat, linear-gradient(#000 0 0) 0 0 / calc(100% - 23px) 100% no-repeat; clip-path: inset(0 100% 0 0); }
-.onglet:hover { color: var(--blanc); }
-.onglet[aria-current] { color: var(--noir); transition: none; }
-.onglet[aria-current] .entailles { clip-path: inset(0); transition: clip-path var(--ouverture); }
 .lien-panier { margin-left: auto; }
 .lien-panier b { display: grid; place-items: center; min-width: 1.7em; height: 1.7em; margin-block: -4px; padding-inline: 0.4em; border-radius: 0.85em; line-height: 1; background: var(--noir); color: var(--camp); font-size: 0.8125rem; font-variant-numeric: tabular-nums; }
 .entete--boutique .entete__discord { margin-left: auto; }
 @media (min-width: 1240px) { .entete--boutique .entete__discord + .lien-panier { margin-left: 0; } }
-
-:root:has(.boutique)::view-transition-old(root) { animation: 110ms ease-out both estomper; }
-:root:has(.boutique)::view-transition-new(root) { animation: 220ms 50ms ease-out both apparaitre; }
-@keyframes estomper { to { opacity: 0; } }
-@keyframes apparaitre { from { opacity: 0; } }
 
 .prix { color: var(--camp); font-weight: 800; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .ajouter { min-width: 9.4em; }
@@ -196,7 +185,6 @@
   .caisse__quantite { grid-area: 1 / 3; }
 }
 @media (min-width: 1024px) {
-  .onglets { display: flex; margin-left: -16px; }
   .etal { grid-template-columns: repeat(3, 1fr); gap: 20px; }
   .comptoir__cadre { position: relative; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: center; min-height: min(780px, 100svh); padding-block: calc(var(--entete) + 20px) calc(var(--vague) * 0.7 + 32px); }
   .comptoir__texte { align-self: center; }

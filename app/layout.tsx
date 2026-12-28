@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from 'next';
 import localFont from 'next/font/local';
+import { Transitions } from '@/components/Transitions';
 import depart from '@/lib/depart.json';
 import { SITE, withBase } from '@/lib/site';
 import './globals.css';
@@ -34,6 +35,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           Aller au contenu
         </a>
         {children}
+        <Transitions />
       </body>
     </html>
   );

@@ -1,7 +1,6 @@
 import type { ReactNode } from 'react';
 import { EnteteBoutique } from '@/components/boutique/EnteteBoutique';
 import { Lien } from '@/components/Lien';
-import { Transitions } from '@/components/Transitions';
 import { Vague } from '@/components/Vague';
 import { SITE } from '@/lib/site';
 import './boutique.css';
@@ -25,7 +24,6 @@ export default function BoutiqueLayout({ children }: { children: ReactNode }) {
           </div>
         </div>
       </footer>
-      <Transitions />
     </>
   );
 }
