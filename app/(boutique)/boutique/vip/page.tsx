@@ -21,7 +21,7 @@ const COMMUNS = [
 export default function PageVip() {
   return (
     <div data-camp="guides" className="rayon">
-      <TeteRayon titre="VIP" texte="Trente jours par achat, sans abonnement." camp="guides" image="couronne3" />
+      <TeteRayon titre="VIP" texte="Trente jours par achat, sans abonnement." camp="guides" image="vip-cartes" />
       <section className="cadre rayon__corps">
         <h2 className="sr-only">Les trois VIP</h2>
         <ul className="vips">

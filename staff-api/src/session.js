@@ -82,11 +82,18 @@ export const lireEtat = (entetes) => {
   return { connecte: user !== undefined, admin: user?.level === 'admin' };
 };
 
+const profil = ({ nick, titre, user: { id, username, global_name: affiche, avatar } }) => ({
+  id,
+  name: nick || affiche || username,
+  avatar: /^\w+$/.test(avatar ?? '') ? `https://cdn.discordapp.com/avatars/${id}/${avatar}.png?size=64` : null,
+  titre: titre ?? null,
+});
+
 const verifierGrade = async (env, id, session) => {
   session.prochaine = session.acces ? Date.now() + REESSAI_MS : 0;
   const { statut, membre } = await relireMembre(env, session);
   const level = membre && gradeDe(env, membre);
-  if (level) Object.assign(session, { verifie: Date.now(), prochaine: session.acces ? Date.now() + VERIFICATION_MS : 0, user: { ...session.user, level, titre: membre.titre ?? null } });
+  if (level) Object.assign(session, { verifie: Date.now(), prochaine: session.acces ? Date.now() + VERIFICATION_MS : 0, user: { ...profil(membre), level } });
   else if (membre || [401, 403, 404].includes(statut)) sessions.delete(id);
   session.controle = null;
 };
@@ -109,14 +116,7 @@ export const fermerSession = (entetes) => {
 };
 
 const ouvrirSession = (membre, level, acces) => {
-  const { id, username, global_name: affiche, avatar } = membre.user;
-  const user = {
-    id,
-    name: membre.nick || affiche || username,
-    avatar: /^\w+$/.test(avatar ?? '') ? `https://cdn.discordapp.com/avatars/${id}/${avatar}.png?size=64` : null,
-    level,
-    titre: membre.titre ?? null,
-  };
+  const user = { ...profil(membre), level };
   const maintenant = Date.now();
   for (const [cle, { fin }] of sessions) if (fin < maintenant) sessions.delete(cle);
   const nouvelle = jeton();
@@ -127,6 +127,11 @@ const ouvrirSession = (membre, level, acces) => {
 export const envoyerCode = async (env, { pseudo }, ip) => {
   const { demande } = await exigerBot(env, 'code', { pseudo, ip });
   return { demande };
+};
+
+export const ouvrirPanel = async (env, entetes) => {
+  const user = await lireSession(env, entetes).catch(() => null);
+  return exigerBot(env, 'panel', { id: user?.id });
 };
 
 export const verifierCode = async (env, { demande, code }) => {

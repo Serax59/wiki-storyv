@@ -4,7 +4,7 @@ import { ajouterImage, enregistrerPage, listerPages, listerRetirees, listerVersi
 import { noter } from './journal.js';
 import { tropDeDemandes } from './limites.js';
 import { ecrirePage, lirePage, verifierChemin } from './page.js';
-import { auMoins, demarrerConnexion, envoyerCode, lireEtat, fermerSession, lireSession, liste, terminerConnexion, verifierCode } from './session.js';
+import { auMoins, demarrerConnexion, envoyerCode, lireEtat, fermerSession, lireSession, liste, ouvrirPanel, terminerConnexion, verifierCode } from './session.js';
 
 const PAGE_MAX = 1024 * 1024;
 const CODE_MAX = 1024;
@@ -111,6 +111,11 @@ const routes = {
     const { user, cookies } = fermerSession(entetes);
     if (user) noter(env.JOURNAL_STAFF, user, 'deconnexion');
     return { corps: { ok: true }, cookies };
+  },
+
+  'GET /panel': async (env, { entetes }) => {
+    const { adresse } = await ouvrirPanel(env, entetes);
+    return { status: 302, location: adresse };
   },
 
   'GET /me': async (env, { entetes }) => {

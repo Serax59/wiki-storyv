@@ -19,7 +19,7 @@ export const metadata = {
 const TOUS = RAYONS.flatMap(({ articles, livraison }) => articles.map((article) => ({ ...article, livraison })));
 const PORTES: { id: string; titre: string; texte: string; camp: Camp; image: string }[] = [
   { id: 'vehicules', titre: 'Véhicules', texte: 'Introuvables au concessionnaire', camp: 'actualites', image: 'vehicule' },
-  { id: 'vip', titre: 'VIP', texte: 'Trois niveaux, trente jours', camp: 'guides', image: 'couronne3' },
+  { id: 'vip', titre: 'VIP', texte: 'Trois niveaux, trente jours', camp: 'guides', image: 'vip-cartes' },
   { id: 'packs', titre: 'Packs', texte: 'De quoi bien démarrer', camp: 'staff', image: 'pack' },
   { id: 'armes', titre: 'Armes', texte: 'Du poing au fusil', camp: 'illegal', image: 'arme-biais' },
   { id: 'objets', titre: 'Objets', texte: 'Boosts, nitros, slot personnage', camp: 'faq', image: 'objets' },

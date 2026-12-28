@@ -23,6 +23,7 @@ export class StaffApiError extends Error {
 }
 
 export const loginUrl = `${API}/login`;
+export const panelUrl = `${API}/panel`;
 
 const call = async <T,>(method: string, path: string, body?: unknown): Promise<T> => {
   let res: Response;

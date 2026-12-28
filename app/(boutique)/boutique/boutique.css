@@ -1,4 +1,4 @@
-.entete--boutique .entete__cadre { width: min(var(--largeur), 100% - 2 * var(--marge)); margin-inline: auto; }
+@media (max-width: 1023px) { .entete--boutique .entete__cadre { width: min(var(--largeur), 100% - 2 * var(--marge)); margin-inline: auto; } }
 .lien-panier { margin-left: auto; }
 .lien-panier b { display: grid; place-items: center; min-width: 1.7em; height: 1.7em; margin-block: -4px; padding-inline: 0.4em; border-radius: 0.85em; line-height: 1; background: var(--noir); color: var(--camp); font-size: 0.8125rem; font-variant-numeric: tabular-nums; }
 .retour-site span { display: inline-block; }
@@ -22,7 +22,7 @@
 .photo img { width: 100%; height: 100%; object-fit: cover; }
 .photo:not(.photo--arme) img[srcset] { object-view-box: inset(3.5%); }
 .photo--rendu { background: radial-gradient(closest-side, rgb(169 139 255 / 0.32), transparent) center / 95% 130% no-repeat, url('/fonds/vagues-violet-960.avif') center / cover, var(--couche); }
-.photo--couronne { background: radial-gradient(closest-side, rgb(255 200 56 / 0.22), transparent) center / 95% 130% no-repeat, url('/fonds/vagues-jaune-960.avif') center / cover, var(--couche); }
+.photo--vip { background: radial-gradient(closest-side, rgb(255 200 56 / 0.22), transparent) center / 95% 130% no-repeat, url('/fonds/vagues-jaune-960.avif') center / cover, var(--couche); }
 .photo--rendu img { padding: 18px 14px 34px; object-fit: contain; }
 .photo--vide { display: grid; place-items: center; background: radial-gradient(closest-side, rgb(var(--camp-rvb) / 0.16), transparent) center / 90% 130% no-repeat, var(--couche); }
 .photo--vide b { color: rgb(var(--camp-rvb) / 0.75); font-size: clamp(2.25rem, 1.6rem + 2vw, 3.5rem); font-weight: 800; letter-spacing: -0.03em; }
@@ -68,9 +68,7 @@
   .porte p { min-height: 2lh; }
 }
 
-.etal__outils { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 32px; margin-bottom: 24px; }
-.etal__outils .filtres button { min-width: 24px; }
-.etal__outils .filtres { padding-left: 20px; }
+.etal__outils { display: flex; margin-bottom: 24px; }
 .etal__tri { display: flex; flex: 1 1 auto; padding: 4px; border-radius: var(--rayon); background: var(--panneau); }
 .etal__tri button { flex: 1; min-height: 44px; padding: 0 clamp(6px, 2.4vw, 14px); border: 0; border-radius: calc(var(--rayon) - 2px); background: none; color: var(--gris); font-size: clamp(0.8125rem, 0.6rem + 1.3vw, 0.9375rem); font-weight: 700; white-space: nowrap; transition: color var(--survol), background-color var(--survol); }
 .etal__tri button:hover { color: var(--blanc); }

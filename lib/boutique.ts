@@ -2,7 +2,7 @@ import type { Camp } from './camp';
 
 export const JETON_TEBEX = process.env.NEXT_PUBLIC_TEBEX ?? '';
 
-export type Article = { nom: string; livraison?: string; euros: number; photos: string[]; marque?: string; detail?: string; limite?: boolean; nouveau?: boolean; multiple?: boolean; bientot?: boolean };
+export type Article = { nom: string; livraison?: string; euros: number; photos: string[]; detail?: string; limite?: boolean; nouveau?: boolean; multiple?: boolean; bientot?: boolean };
 export type Rayon = { id: string; titre: string; menu: string; texte: string; livraison: string; camp: Camp; articles: Article[] };
 
 const photos = (liste: string) => liste.split(' ').map((photo) => `/images/boutique/photos/${photo}-1280.avif`);
@@ -13,9 +13,9 @@ export const enEuros = (montant: number, devise = 'EUR') =>
   new Intl.NumberFormat('fr-FR', { style: 'currency', currency: devise, minimumFractionDigits: Number.isInteger(montant) ? 0 : 2 }).format(montant);
 
 export const VIP: Article[] = [
-  { nom: 'VIP', euros: 10, photos: [rendu('couronne1')] },
-  { nom: 'VIP+', euros: 20, photos: [rendu('couronne2')] },
-  { nom: 'MVP', euros: 35, photos: [rendu('couronne3')] },
+  { nom: 'VIP', euros: 10, photos: [rendu('vip-1')] },
+  { nom: 'VIP+', euros: 20, photos: [rendu('vip-2')] },
+  { nom: 'MVP', euros: 35, photos: [rendu('vip-3')] },
 ];
 
 export const AVANTAGES: { nom: string; valeurs: [string, string, string] }[] = [
@@ -67,22 +67,22 @@ export const RAYONS: Rayon[] = [
     livraison: 'Livré dans ton garage. Il est à toi pour de bon.',
     camp: 'actualites',
     articles: [
-      { nom: 'BF Club 8R', marque: 'BF', euros: 25, nouveau: true, photos: photos('bf-club-8r-1 bf-club-8r-2 bf-club-8r-3 bf-club-8r-4') },
-      { nom: 'Obey Omnis SR7', marque: 'Obey', euros: 42, nouveau: true, photos: photos('obey-omnis-sr7-1 obey-omnis-sr7-2 obey-omnis-sr7-3 obey-omnis-sr7-4') },
-      { nom: 'Benefactor Schneider STR', marque: 'Benefactor', euros: 27, nouveau: true, photos: photos('benefactor-schneider-str-1 benefactor-schneider-str-2 benefactor-schneider-str-3 benefactor-schneider-str-4') },
-      { nom: 'Obey SR8', marque: 'Obey', euros: 35, nouveau: true, photos: photos('obey-sr8-1 obey-sr8-2 obey-sr8-3 obey-sr8-4') },
-      { nom: 'Pegassi Tempesta Hycade', marque: 'Pegassi', euros: 50, photos: photos('pegassi-tempesta-hycade-1 pegassi-tempesta-hycade-2 pegassi-tempesta-hycade-3 pegassi-tempesta-hycade-4') },
-      { nom: 'Benefactor Dubsta Monolith', marque: 'Benefactor', euros: 40, limite: true, photos: photos('benefactor-dubsta-monolith-1 benefactor-dubsta-monolith-2 benefactor-dubsta-monolith-3 benefactor-dubsta-monolith-4') },
-      { nom: 'Maibatsu Dawn', marque: 'Maibatsu', euros: 45, limite: true, photos: photos('maibatsu-dawn-1 maibatsu-dawn-2 maibatsu-dawn-3') },
-      { nom: 'Benefactor XLS STR', marque: 'Benefactor', euros: 35, photos: photos('benefactor-xls-str-1 benefactor-xls-str-2') },
-      { nom: 'Benefactor Schlagen GTR', marque: 'Benefactor', euros: 32, photos: photos('benefactor-schlagen-gtr-1 benefactor-schlagen-gtr-2 benefactor-schlagen-gtr-3 benefactor-schlagen-gtr-4') },
-      { nom: 'Elegy X Venuum', marque: 'Autres', euros: 30, photos: photos('elegy-x-venuum-1 elegy-x-venuum-2 elegy-x-venuum-3 elegy-x-venuum-4') },
-      { nom: 'Benefactor STR Coupe', marque: 'Benefactor', euros: 29, photos: photos('benefactor-str-coupe-1 benefactor-str-coupe-2 benefactor-str-coupe-3 benefactor-str-coupe-4') },
-      { nom: 'BF Cazador TCR', marque: 'BF', euros: 22, photos: photos('bf-cazador-tcr-1 bf-cazador-tcr-2 bf-cazador-tcr-3 bf-cazador-tcr-4') },
-      { nom: 'BF Taurion', marque: 'BF', euros: 20, photos: photos('bf-taurion-1 bf-taurion-2 bf-taurion-3 bf-taurion-4') },
-      { nom: 'BF Trager Speed', marque: 'BF', euros: 18, photos: photos('bf-trager-speed-1 bf-trager-speed-2 bf-trager-speed-3 bf-trager-speed-4') },
-      { nom: 'Var X Custom', marque: 'Autres', euros: 15, photos: photos('var-x-custom-1 var-x-custom-2 var-x-custom-3 var-x-custom-4') },
-      { nom: 'Dinka Verus Regen', marque: 'Autres', euros: 10, photos: photos('dinka-verus-regen-1 dinka-verus-regen-2 dinka-verus-regen-3 dinka-verus-regen-4') },
+      { nom: 'BF Club 8R', euros: 25, nouveau: true, photos: photos('bf-club-8r-1 bf-club-8r-2 bf-club-8r-3 bf-club-8r-4') },
+      { nom: 'Obey Omnis SR7', euros: 42, nouveau: true, photos: photos('obey-omnis-sr7-1 obey-omnis-sr7-2 obey-omnis-sr7-3 obey-omnis-sr7-4') },
+      { nom: 'Benefactor Schneider STR', euros: 27, nouveau: true, photos: photos('benefactor-schneider-str-1 benefactor-schneider-str-2 benefactor-schneider-str-3 benefactor-schneider-str-4') },
+      { nom: 'Obey SR8', euros: 35, nouveau: true, photos: photos('obey-sr8-1 obey-sr8-2 obey-sr8-3 obey-sr8-4') },
+      { nom: 'Pegassi Tempesta Hycade', euros: 50, photos: photos('pegassi-tempesta-hycade-1 pegassi-tempesta-hycade-2 pegassi-tempesta-hycade-3 pegassi-tempesta-hycade-4') },
+      { nom: 'Benefactor Dubsta Monolith', euros: 40, limite: true, photos: photos('benefactor-dubsta-monolith-1 benefactor-dubsta-monolith-2 benefactor-dubsta-monolith-3 benefactor-dubsta-monolith-4') },
+      { nom: 'Maibatsu Dawn', euros: 45, limite: true, photos: photos('maibatsu-dawn-1 maibatsu-dawn-2 maibatsu-dawn-3') },
+      { nom: 'Benefactor XLS STR', euros: 35, photos: photos('benefactor-xls-str-1 benefactor-xls-str-2') },
+      { nom: 'Benefactor Schlagen GTR', euros: 32, photos: photos('benefactor-schlagen-gtr-1 benefactor-schlagen-gtr-2 benefactor-schlagen-gtr-3 benefactor-schlagen-gtr-4') },
+      { nom: 'Elegy X Venuum', euros: 30, photos: photos('elegy-x-venuum-1 elegy-x-venuum-2 elegy-x-venuum-3 elegy-x-venuum-4') },
+      { nom: 'Benefactor STR Coupe', euros: 29, photos: photos('benefactor-str-coupe-1 benefactor-str-coupe-2 benefactor-str-coupe-3 benefactor-str-coupe-4') },
+      { nom: 'BF Cazador TCR', euros: 22, photos: photos('bf-cazador-tcr-1 bf-cazador-tcr-2 bf-cazador-tcr-3 bf-cazador-tcr-4') },
+      { nom: 'BF Taurion', euros: 20, photos: photos('bf-taurion-1 bf-taurion-2 bf-taurion-3 bf-taurion-4') },
+      { nom: 'BF Trager Speed', euros: 18, photos: photos('bf-trager-speed-1 bf-trager-speed-2 bf-trager-speed-3 bf-trager-speed-4') },
+      { nom: 'Var X Custom', euros: 15, photos: photos('var-x-custom-1 var-x-custom-2 var-x-custom-3 var-x-custom-4') },
+      { nom: 'Dinka Verus Regen', euros: 10, photos: photos('dinka-verus-regen-1 dinka-verus-regen-2 dinka-verus-regen-3 dinka-verus-regen-4') },
     ],
   },
   {

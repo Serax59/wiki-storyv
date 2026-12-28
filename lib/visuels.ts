@@ -42,6 +42,9 @@ export const VISUELS: Record<string, Objet> = {
   'news-bot': 'megaphone',
   'news-discord': 'casque',
   'news-wiki': 'livre',
+  'news-boutique': 'cles',
+  'news-recrutement': 'micro',
+  'news-site': 'journal',
 };
 
 export const objetDe = (nom: string): Objet | undefined => {

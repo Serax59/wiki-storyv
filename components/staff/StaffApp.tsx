@@ -1,9 +1,9 @@
 'use client';
 
 import { useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react';
-import { PANEL, withBase } from '@/lib/site';
+import { withBase } from '@/lib/site';
 import { retenirAcces } from '@/lib/staff/admin';
-import { loginUrl, StaffApiError, staffApi, type PageSummary, type StaffUser } from '@/lib/staff/api';
+import { loginUrl, panelUrl, StaffApiError, staffApi, type PageSummary, type StaffUser } from '@/lib/staff/api';
 import { preparerImage } from '@/lib/staff/image';
 import { cheminNouvellePage, htmlToMarkdown, markdownToHtml, pageHref, type Frontmatter } from '@/lib/staff/markdown';
 import { Fenetre } from '../Fenetre';
@@ -187,8 +187,8 @@ const StaffBar = ({ user, onLogout, fil, statut, children }: BarProps) => {
           <small className="staff-grade">{user.titre ?? LEVEL_LABEL[user.level]}</small>
         </span>
       </div>
-      {isAdmin(user) && (
-        <a className="staff-bar__btn staff-bar__site" title="Panel du bot" href={PANEL} target="_blank" rel="noreferrer">
+      {canCreate(user) && (
+        <a className="staff-bar__btn staff-bar__site" title="Panel du bot" href={panelUrl} target="_blank" rel="noreferrer">
           <Trace trace={settings} />
           <span>Panel du bot</span>
         </a>

@@ -1,6 +1,5 @@
 import type { Metadata } from 'next';
 
-export const PANEL = 'https://panel.storyvrp.fr';
 
 export const SITE = {
   name: 'Story V',

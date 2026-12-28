@@ -14,26 +14,14 @@ const TRIS = {
 };
 
 export const Etal = ({ articles, livraison, complet = false }: Props) => {
-  const [marque, setMarque] = useState('');
   const [tri, setTri] = useState<keyof typeof TRIS>('choix');
   const [ouvert, setOuvert] = useState<Article | null>(null);
-  const marques = [...new Set(articles.map((article) => article.marque).filter((nom) => nom && nom !== 'Autres'))].filter((nom) => articles.filter((article) => article.marque === nom).length > 1) as string[];
-  const visibles = articles.filter((article) => !marque || article.marque === marque).toSorted(TRIS[tri].ordre);
+  const visibles = articles.toSorted(TRIS[tri].ordre);
 
   return (
     <>
       {complet && (
         <div className="etal__outils">
-          {marques.length > 1 && (
-            <div className="filtres" role="group" aria-label="Filtrer par marque">
-              {['', ...marques].map((nom) => (
-                <button key={nom} type="button" aria-pressed={marque === nom} onClick={() => setMarque(nom)}>
-                  <span className="entailles" aria-hidden="true" />
-                  {nom || 'Tout'}
-                </button>
-              ))}
-            </div>
-          )}
           <div className="etal__tri" role="group" aria-label="Trier">
             {(Object.keys(TRIS) as (keyof typeof TRIS)[]).map((cle) => (
               <button key={cle} type="button" aria-pressed={tri === cle} onClick={() => setTri(cle)}>
