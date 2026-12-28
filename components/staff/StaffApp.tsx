@@ -22,8 +22,8 @@ import { encadre, important, sousTitre, titre as traceTitre } from './traces';
 
 const CATEGORIES = ['Règlement', 'Services publics', 'Légal', 'Illégal'] as const;
 
-const LEVEL_LABEL = { admin: 'Responsable', editeur: 'Éditeur', redacteur: 'Rédacteur' } as const;
-const canCreate = (user: StaffUser) => user.level !== 'redacteur';
+const LEVEL_LABEL = { admin: 'Responsable', editeur: 'Éditeur', redacteur: 'Rédacteur', lecteur: 'Lecteur' } as const;
+const canCreate = (user: StaffUser) => user.level === 'admin' || user.level === 'editeur';
 const isAdmin = (user: StaffUser) => user.level === 'admin';
 
 const LOGIN_ERRORS: Record<string, string> = {
@@ -35,6 +35,8 @@ const LOGIN_ERRORS: Record<string, string> = {
   attente: 'Trop de connexions d’un coup. Attends une minute, puis réessaie.',
   ferme: 'L’Espace staff n’est pas encore ouvert.',
 };
+
+const integre = () => window.self !== window.top || new URLSearchParams(window.location.search).has('panel');
 
 type Status = { kind: 'idle' | 'dirty' | 'saving' | 'saved' | 'error'; text: string; detail?: string };
 type Retour = { path: string; y: number };
@@ -58,9 +60,10 @@ export const StaffApp = ({ scene }: { scene: ReactNode }) => {
   useEffect(() => {
     const error = new URLSearchParams(window.location.hash.slice(1)).get('erreur');
     if (error) {
-      history.replaceState(null, '', window.location.pathname);
+      history.replaceState(null, '', window.location.pathname + window.location.search);
       setLoginError(Object.hasOwn(LOGIN_ERRORS, error) ? LOGIN_ERRORS[error]! : 'La connexion a échoué.');
     }
+    let redirige = false;
     staffApi
       .etat()
       .then(async (etat) => {
@@ -68,10 +71,13 @@ export const StaffApp = ({ scene }: { scene: ReactNode }) => {
         setParCode(etat.parCode ?? false);
         const connecte = etat.connecte ? await staffApi.me() : null;
         if (etat.ouvert) retenirAcces(connecte !== null);
-        setUser(connecte);
+        if (connecte && window.self === window.top) {
+          redirige = true;
+          window.location.replace(panelUrl);
+        } else setUser(connecte);
       })
       .catch((e: Error) => setLoginError(e.message))
-      .finally(() => setBooting(false));
+      .finally(() => redirige || setBooting(false));
   }, []);
 
   const leave = useCallback((message: string | null) => {
@@ -85,7 +91,7 @@ export const StaffApp = ({ scene }: { scene: ReactNode }) => {
     if (!connecte) return;
     const verifier = () =>
       staffApi.me().then(
-        (frais) => setUser((actuel) => (actuel?.level === frais.level && actuel.titre === frais.titre ? actuel : frais)),
+        (frais) => setUser((actuel) => (actuel?.level === frais.level && actuel.titre === frais.titre && String(actuel.categories) === String(frais.categories) ? actuel : frais)),
         (e: StaffApiError) => e.status === 401 && leave(e.message),
       );
     const minuterie = setInterval(verifier, 15_000);
@@ -134,10 +140,12 @@ const Login = ({ error, ouvert, parCode, scene }: { error: string | null; ouvert
         ) : (
           <Alerte trace={lock}>L’Espace staff est fermé pour le moment. Reviens plus tard.</Alerte>
         )}
-        <a className="lien" href={withBase('/wiki/')}>
-          <Trace trace={arrowLeft} taille={18} />
-          Retour au wiki
-        </a>
+        {!integre() && (
+          <a className="lien" href={withBase('/wiki/')}>
+            <Trace trace={arrowLeft} taille={18} />
+            Retour au wiki
+          </a>
+        )}
       </div>
     </div>
   </div>
@@ -147,6 +155,7 @@ type BarProps = { user: StaffUser; onLogout: () => void; fil?: { titre: string; 
 
 const StaffBar = ({ user, onLogout, fil, statut, children }: BarProps) => {
   const barre = useRef<HTMLElement>(null);
+  const cadre = integre();
 
   useLayoutEffect(() => {
     const mesurer = () => document.documentElement.style.setProperty('--tete', `${Math.floor(barre.current!.getBoundingClientRect().height)}px`);
@@ -157,11 +166,13 @@ const StaffBar = ({ user, onLogout, fil, statut, children }: BarProps) => {
   }, []);
 
   return (
-    <header ref={barre} className={`staff-bar ${fil ? 'staff-bar--edition' : ''}`.trim()}>
-      <a className="staff-bar__brand" href={withBase('/staff/')}>
-        <Logo taille={56} priorite />
-        <span>Espace staff</span>
-      </a>
+    <header ref={barre} className={`staff-bar ${fil ? 'staff-bar--edition' : ''} ${cadre ? 'staff-bar--integre' : ''}`.trim()}>
+      {!cadre && (
+        <a className="staff-bar__brand" href={withBase('/staff/')}>
+          <Logo taille={56} priorite />
+          <span>Espace staff</span>
+        </a>
+      )}
       {fil && (
         <nav className="staff-fil" aria-label="Fil d’Ariane">
           <button type="button" onClick={fil.onRetour}>
@@ -180,14 +191,16 @@ const StaffBar = ({ user, onLogout, fil, statut, children }: BarProps) => {
         </p>
       )}
       {children}
-      <div className="staff-bar__user">
-        {user.avatar && <img src={user.avatar} alt="" width={36} height={36} />}
-        <span>
-          <b>{user.name}</b>
-          <small className="staff-grade">{user.titre ?? LEVEL_LABEL[user.level]}</small>
-        </span>
-      </div>
-      {canCreate(user) && (
+      {!cadre && (
+        <div className="staff-bar__user">
+          {user.avatar && <img src={user.avatar} alt="" width={36} height={36} />}
+          <span>
+            <b>{user.name}</b>
+            <small className="staff-grade">{user.level === 'lecteur' ? LEVEL_LABEL.lecteur : (user.titre ?? LEVEL_LABEL[user.level])}</small>
+          </span>
+        </div>
+      )}
+      {!cadre && canCreate(user) && (
         <a className="staff-bar__btn staff-bar__site" title="Panel du bot" href={panelUrl} target="_blank" rel="noreferrer">
           <Trace trace={settings} />
           <span>Panel du bot</span>
@@ -197,10 +210,12 @@ const StaffBar = ({ user, onLogout, fil, statut, children }: BarProps) => {
         <Trace trace={externalLink} />
         <span>Voir le wiki</span>
       </a>
-      <button type="button" className="staff-bar__btn" title="Déconnexion" onClick={onLogout}>
-        <Trace trace={logOut} />
-        <span>Déconnexion</span>
-      </button>
+      {!cadre && (
+        <button type="button" className="staff-bar__btn" title="Déconnexion" onClick={onLogout}>
+          <Trace trace={logOut} />
+          <span>Déconnexion</span>
+        </button>
+      )}
     </header>
   );
 };
@@ -223,7 +238,7 @@ const Workspace = ({ user, onLogout, onExpired }: WorkspaceProps) => {
       .catch((e: StaffApiError) => (e.status === 401 ? onExpired(e.message) : setListError(e.message)));
   }, [onExpired]);
 
-  useEffect(loadPages, [loadPages]);
+  useEffect(loadPages, [loadPages, user]);
 
   const montrer = (page: Open) => {
     setRetour({ path: page.path, y: window.scrollY });
@@ -265,7 +280,9 @@ const Workspace = ({ user, onLogout, onExpired }: WorkspaceProps) => {
     setOpen({ ...page, html: markdownToHtml(page.body), rang: Date.now() });
   };
 
-  return open ? (
+  return open && user.level === 'lecteur' ? (
+    <PageLecture key={open.path} page={open} user={user} onClose={close} onLogout={onLogout} onRecharger={recharger} />
+  ) : open ? (
     <PageEditor key={`${open.path} ${open.rang ?? ''}`} page={open} user={user} onClose={close} onLogout={onLogout} onRecharger={recharger} />
   ) : (
     <div className="staff">
@@ -305,8 +322,10 @@ const PageList = ({ user, pages, error, openError, loadingPath, retour, onOpen, 
       .filter((p) => (c === 'Autre' ? !CATEGORIES.includes(p.category as (typeof CATEGORIES)[number]) : p.category === c))
       .sort((a, b) => a.path.localeCompare(b.path)),
   }));
-  const ouvertes = groups.map((g) => ({ ...g, items: g.items.filter((p) => p.editable) })).filter((g) => g.items.length);
-  const fermees = groups.flatMap((g) => g.items.filter((p) => !p.editable));
+  const lecture = user.level === 'lecteur';
+  const ouvrable = (p: PageSummary) => lecture || p.editable;
+  const ouvertes = groups.map((g) => ({ ...g, items: g.items.filter(ouvrable) })).filter((g) => g.items.length);
+  const fermees = groups.flatMap((g) => g.items.filter((p) => !ouvrable(p)));
 
   useLayoutEffect(() => {
     if (!retour) return;
@@ -335,18 +354,18 @@ const PageList = ({ user, pages, error, openError, loadingPath, retour, onOpen, 
     <li key={p.path}>
       <button
         type="button"
-        className={`staff-row ${p.editable ? '' : 'staff-row--ferme'}`.trim()}
+        className={`staff-row ${ouvrable(p) ? '' : 'staff-row--ferme'}`.trim()}
         data-path={p.path}
         aria-busy={loadingPath === p.path || undefined}
         onClick={(e) => {
           if (e.detail <= 1) onOpen(p.path);
         }}
-        disabled={!p.editable}
+        disabled={!ouvrable(p)}
       >
         <span className="entailles" aria-hidden="true" />
         <b>{p.title || p.path}</b>
         <small>{detail}</small>
-        <Trace trace={p.editable ? arrowRight : lock} />
+        <Trace trace={ouvrable(p) ? arrowRight : lock} />
       </button>
       {openError?.path === p.path && (
         <p ref={amener} className="champ__erreur" role="alert">
@@ -363,7 +382,7 @@ const PageList = ({ user, pages, error, openError, loadingPath, retour, onOpen, 
           <h1 ref={titreListe} tabIndex={-1}>
             Pages du wiki
           </h1>
-          <p className="accroche">Choisis une page pour la modifier. Chaque publication met le site à jour en 1 à 2&nbsp;minutes.</p>
+          <p className="accroche">{lecture ? 'Choisis une page pour la lire. Ton accès est en lecture seule.' : <>Choisis une page pour la modifier. Chaque publication met le site à jour en 1 à 2&nbsp;minutes.</>}</p>
           <div className="staff-recherche">
             <Trace trace={search} taille={24} />
             <input className="champ" type="search" placeholder="Chercher une page…" aria-label="Chercher une page" value={query} onChange={(e) => setQuery(e.target.value)} />
@@ -495,6 +514,58 @@ const Outil = ({ trace, children }: { trace: Dessin; children: string }) => (
 );
 
 type EditorProps = { page: Open; user: StaffUser; onClose: (path: string) => void; onLogout: () => void; onRecharger: (path: string) => Promise<void> };
+
+const PageLecture = ({ page, user, onClose, onLogout, onRecharger }: EditorProps) => {
+  const annonce = useRef<HTMLHeadingElement>(null);
+  const [historique, setHistorique] = useState(false);
+  const titre = String(page.data.title ?? '');
+  const href = pageHref(page.path);
+
+  useLayoutEffect(() => {
+    window.scrollTo({ top: 0, behavior: 'instant' });
+    annonce.current!.focus({ preventScroll: true });
+  }, []);
+
+  return (
+    <div className="staff staff--edition">
+      <StaffBar user={user} onLogout={onLogout} fil={{ titre, onRetour: () => onClose(page.path) }} />
+      <div className="staff-edit">
+        <div className="staff-edit__layout">
+          <div className="staff-edit__main">
+            <h1 ref={annonce} className="staff-h1" tabIndex={-1}>
+              {titre}
+            </h1>
+            <p className="staff-meta">
+              <span>{page.data.category}</span> <span>{href}</span>
+            </p>
+            {page.data.description && <p>{page.data.description}</p>}
+            {page.data.essentiel && (
+              <ul>
+                {page.data.essentiel.map((regle, rang) => (
+                  <li key={rang}>{regle}</li>
+                ))}
+              </ul>
+            )}
+            <div className="staff-editor prose" dangerouslySetInnerHTML={{ __html: page.html }} />
+          </div>
+          <aside className="staff-edit__aside" aria-label="Repères">
+            <div className="staff-liens">
+              <a className="lien" href={withBase(href)} target="_blank" rel="noreferrer">
+                <Trace trace={externalLink} taille={18} />
+                Voir la page en ligne
+              </a>
+              <button type="button" className="lien" onClick={() => setHistorique(true)}>
+                <Trace trace={clock} taille={18} />
+                Historique
+              </button>
+            </div>
+          </aside>
+        </div>
+      </div>
+      <Historique ouverte={historique} path={page.path} sha={page.sha!} peutRestaurer={false} nonPublie={false} onFermer={() => setHistorique(false)} onRestauree={() => onRecharger(page.path)} />
+    </div>
+  );
+};
 
 const PageEditor = ({ page, user, onClose, onLogout, onRecharger }: EditorProps) => {
   const editorRef = useRef<HTMLDivElement>(null);
@@ -836,7 +907,7 @@ const PageEditor = ({ page, user, onClose, onLogout, onRecharger }: EditorProps)
           ouverte={historique}
           path={path}
           sha={sha}
-          peutRestaurer={user.level !== 'redacteur'}
+          peutRestaurer={canCreate(user)}
           nonPublie={unsaved}
           onFermer={() => setHistorique(false)}
           onRestauree={() => onRecharger(path)}

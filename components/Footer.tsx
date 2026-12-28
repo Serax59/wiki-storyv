@@ -1,4 +1,5 @@
 import { SITE } from '@/lib/site';
+import { panelUrl } from '@/lib/staff/api';
 import { Lien } from './Lien';
 import { Pied } from './Pied';
 
@@ -12,6 +13,6 @@ export const Footer = () => (
     <p>© 2026 {SITE.name}</p>
     <Lien href="/historique/">Modifications du règlement</Lien>
     <Lien href="/confidentialite/">Confidentialité</Lien>
-    <Lien href="/staff/">Espace staff</Lien>
+    <a href={panelUrl}>Espace staff</a>
   </Pied>
 );

@@ -4,11 +4,11 @@ import { useEffect, useState, type MouseEvent } from 'react';
 import { createPortal } from 'react-dom';
 import { SITE } from '@/lib/site';
 import { retenirAcces, verifierAcces } from '@/lib/staff/admin';
+import { panelUrl } from '@/lib/staff/api';
 import { Bouton } from './Bouton';
 import { Fenetre } from './Fenetre';
 import { FormulaireCode } from './FormulaireCode';
 import { shieldCheck } from './icones/traces';
-import { Lien } from './Lien';
 import { Trace } from './Trace';
 
 type Props = { className?: string; taille: 'grand' | 'compact'; variante?: 'principal' | 'secondaire' };
@@ -23,10 +23,10 @@ export const BoutonRejoindre = ({ className = '', taille, variante = 'principal'
 
   if (acces)
     return (
-      <Lien href="/staff/" className={`bouton bouton--${variante} bouton--${taille} ${className}`.trim()}>
+      <a href={panelUrl} className={`bouton bouton--${variante} bouton--${taille} ${className}`.trim()}>
         <Trace trace={shieldCheck} taille={20} />
         Admin
-      </Lien>
+      </a>
     );
 
   const ouvrir = (event: MouseEvent) => {

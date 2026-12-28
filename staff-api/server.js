@@ -67,7 +67,7 @@ const traiter = async (req) => {
   const url = URL.parse(req.url, 'http://api');
   if (!url?.pathname.startsWith('/api/')) return refuser(404, 'Introuvable.');
   const chemin = url.pathname.slice('/api'.length);
-  const connexion = chemin === '/login' || chemin === '/callback';
+  const connexion = ['/login', '/callback', '/entree'].includes(chemin);
   const versSite = (erreur) => ({ status: 302, location: `${env.SITE_URL}/staff/#erreur=${erreur}` });
   const ip = visiteur(req);
   if (tropDeDemandes(ip, PAR_MINUTE)) return refuser(429, 'Trop de demandes. Attends une minute.');

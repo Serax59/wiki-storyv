@@ -14,7 +14,7 @@ const ECHANGES_PAR_VISITEUR = 3;
 const CONNEXIONS_MAX = 10_000;
 const SESSION = '__Host-storyv_staff';
 const CONNEXION = '__Host-storyv_oauth';
-const GRADES = ['redacteur', 'editeur', 'admin'];
+const GRADES = ['lecteur', 'redacteur', 'editeur', 'admin'];
 
 const sessions = new Map();
 const connexions = new Map();
@@ -28,6 +28,14 @@ const lireBiscuit = (entetes, nom) =>
 export const liste = (valeur) => (valeur ?? '').split(',').map((element) => element.trim()).filter(Boolean);
 export const auMoins = (user, grade) => GRADES.indexOf(user.level) >= GRADES.indexOf(grade);
 const gradeDe = (env, { roles = [], proprietaire }) => (proprietaire ? 'admin' : GRADES.findLast((grade) => liste(env[`ROLES_${grade.toUpperCase()}`]).some((role) => roles.includes(role))) ?? null);
+const droitsDe = (env, membre) => {
+  if (!env.DISCORD_CLIENT_SECRET) {
+    const { level, categories } = membre.wiki ?? {};
+    return GRADES.includes(level) && Array.isArray(categories) ? { level, categories } : null;
+  }
+  const level = gradeDe(env, membre);
+  return level && { level, categories: level === 'redacteur' ? liste(env.REDACTEUR_CATEGORIES) : [] };
+};
 
 const demander = (url, options = {}) =>
   fetch(url, { ...options, signal: AbortSignal.timeout(10_000) }).catch((error) => {
@@ -92,8 +100,8 @@ const profil = ({ nick, titre, user: { id, username, global_name: affiche, avata
 const verifierGrade = async (env, id, session) => {
   session.prochaine = session.acces ? Date.now() + REESSAI_MS : 0;
   const { statut, membre } = await relireMembre(env, session);
-  const level = membre && gradeDe(env, membre);
-  if (level) Object.assign(session, { verifie: Date.now(), prochaine: session.acces ? Date.now() + VERIFICATION_MS : 0, user: { ...profil(membre), level } });
+  const droits = membre && droitsDe(env, membre);
+  if (droits) Object.assign(session, { verifie: Date.now(), prochaine: session.acces ? Date.now() + VERIFICATION_MS : 0, user: { ...profil(membre), ...droits } });
   else if (membre || [401, 403, 404].includes(statut)) sessions.delete(id);
   session.controle = null;
 };
@@ -115,8 +123,8 @@ export const fermerSession = (entetes) => {
   return { user: trouvee?.session.user ?? null, cookies: [biscuit(SESSION, '', 0, 'Strict')] };
 };
 
-const ouvrirSession = (membre, level, acces) => {
-  const user = { ...profil(membre), level };
+const ouvrirSession = (membre, droits, acces) => {
+  const user = { ...profil(membre), ...droits };
   const maintenant = Date.now();
   for (const [cle, { fin }] of sessions) if (fin < maintenant) sessions.delete(cle);
   const nouvelle = jeton();
@@ -136,9 +144,9 @@ export const ouvrirPanel = async (env, entetes) => {
 
 export const verifierCode = async (env, { demande, code }) => {
   const membre = await exigerBot(env, 'connexion', { demande, code });
-  const level = gradeDe(env, membre);
-  if (!level) throw new HttpError(403, 'Ton compte n’a pas le rôle staff : l’Espace staff t’est fermé.');
-  return ouvrirSession(membre, level, null);
+  const droits = droitsDe(env, membre);
+  if (!droits) throw new HttpError(403, 'Ton compte n’a pas le rôle staff : l’Espace staff t’est fermé.');
+  return ouvrirSession(membre, droits, null);
 };
 
 export const demarrerConnexion = (env) => {
@@ -191,9 +199,9 @@ export const terminerConnexion = async (env, { entetes, parametres, ip }) => {
   if (!acces) return echec('discord');
   const { statut, membre } = await lireMembre(env, acces);
   if (!membre) return echec([403, 404].includes(statut) ? 'pas-membre' : 'discord');
-  const level = gradeDe(env, membre);
-  if (!level) return echec('pas-staff');
+  const droits = droitsDe(env, membre);
+  if (!droits) return echec('pas-staff');
   reseauxStaff.add(ip);
-  const { user, cookies } = ouvrirSession(membre, level, acces);
+  const { user, cookies } = ouvrirSession(membre, droits, acces);
   return { user, cookies: [effacer, ...cookies] };
 };

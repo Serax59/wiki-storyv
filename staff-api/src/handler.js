@@ -4,7 +4,7 @@ import { ajouterImage, enregistrerPage, listerPages, listerRetirees, listerVersi
 import { noter } from './journal.js';
 import { tropDeDemandes } from './limites.js';
 import { ecrirePage, lirePage, verifierChemin } from './page.js';
-import { auMoins, demarrerConnexion, envoyerCode, lireEtat, fermerSession, lireSession, liste, ouvrirPanel, terminerConnexion, verifierCode } from './session.js';
+import { auMoins, demarrerConnexion, envoyerCode, lireEtat, fermerSession, lireSession, ouvrirPanel, terminerConnexion, verifierCode } from './session.js';
 
 const PAGE_MAX = 1024 * 1024;
 const CODE_MAX = 1024;
@@ -24,14 +24,12 @@ const exiger = (user, grade, message) => {
   if (!auMoins(user, grade)) throw new HttpError(403, message);
 };
 
-const peutModifier = (env, user, categorie) => {
-  if (auMoins(user, 'editeur')) return true;
-  const permises = liste(env.REDACTEUR_CATEGORIES);
-  return permises.length === 0 || permises.includes(categorie);
-};
+const exigerEcriture = (user) => exiger(user, 'redacteur', 'Ton accès est en lecture seule.');
 
-const exigerCategorie = (env, user, categorie) => {
-  if (!peutModifier(env, user, categorie)) throw new HttpError(403, `Ton grade ne permet pas de modifier la catégorie ${categorie ?? 'de cette page'}.`);
+const peutModifier = (user, categorie) => auMoins(user, 'redacteur') && (user.categories.length === 0 || user.categories.includes(categorie));
+
+const exigerCategorie = (user, categorie) => {
+  if (!peutModifier(user, categorie)) throw new HttpError(403, `Ton grade ne permet pas de modifier la catégorie ${categorie ?? 'de cette page'}.`);
 };
 
 const verifierSha = (sha) => {
@@ -70,7 +68,7 @@ const limiterPublications = (user) => {
   if (tropDeDemandes(`publication ${user.id}`, PUBLICATIONS_PAR_MINUTE)) throw new HttpError(429, 'Trop de publications d’un coup. Attends une minute, puis réessaie.');
 };
 
-const retour = (env, erreur, cookies) => ({ status: 302, location: `${env.SITE_URL}/staff/${erreur ? `#erreur=${erreur}` : ''}`, cookies });
+const retour = (env, erreur, cookies, recherche = '') => ({ status: 302, location: `${env.SITE_URL}/staff/${recherche}${erreur ? `#erreur=${erreur}` : ''}`, cookies });
 
 const lireImage = (data) => {
   if (typeof data !== 'string' || data.length % 4 !== 0 || !/^[A-Za-z0-9+/]+={0,2}$/.test(data)) throw new HttpError(400, 'Image illisible. Réessaie avec un autre fichier.');
@@ -93,6 +91,18 @@ const routes = {
     const { user, cookies } = await verifierCode(env, await demande.lireJson(CODE_MAX));
     noter(env.JOURNAL_STAFF, user, 'connexion');
     return { corps: { ok: true }, cookies };
+  },
+
+  'GET /entree': async (env, { entetes, parametres }) => {
+    if (entetes['sec-fetch-site'] !== 'same-site') throw new HttpError(403, 'Origine refusée.');
+    try {
+      const { user, cookies } = await verifierCode(env, Object.fromEntries(parametres));
+      noter(env.JOURNAL_STAFF, user, 'connexion');
+      return retour(env, undefined, cookies, '?panel');
+    } catch (error) {
+      if (!(error instanceof HttpError)) throw error;
+      return retour(env, error.status === 403 ? 'pas-staff' : 'expire', undefined, '?panel');
+    }
   },
 
   'GET /login': async (env) => {
@@ -118,15 +128,12 @@ const routes = {
     return { status: 302, location: adresse };
   },
 
-  'GET /me': async (env, { entetes }) => {
-    const user = await lireSession(env, entetes);
-    return { ...user, categories: auMoins(user, 'editeur') ? [] : liste(env.REDACTEUR_CATEGORIES) };
-  },
+  'GET /me': async (env, { entetes }) => lireSession(env, entetes),
 
   'GET /pages': async (env, demande) => {
     const user = await lireStaff(env, demande);
     const pages = await listerPages(env);
-    return pages.map(({ path, title, category, lisible }) => ({ path, title, category, editable: lisible && peutModifier(env, user, category) }));
+    return pages.map(({ path, title, category, lisible }) => ({ path, title, category, editable: lisible && peutModifier(user, category) }));
   },
 
   'GET /page': async (env, demande) => {
@@ -138,14 +145,15 @@ const routes = {
 
   'PUT /page': async (env, demande) => {
     const user = await lireStaff(env, demande);
+    exigerEcriture(user);
     const { path, sha, data, body, resume } = await demande.lireJson(PAGE_MAX);
     verifierChemin(path);
     if (sha) verifierSha(sha);
     else exiger(user, 'editeur', 'Ton grade ne permet pas de créer une page.');
     const composer = (ancienne) => {
-      if (ancienne) exigerCategorie(env, user, ancienne.data.category);
+      if (ancienne) exigerCategorie(user, ancienne.data.category);
       const page = ecrirePage(ancienne ?? lirePage(''), data, body);
-      exigerCategorie(env, user, page.data.category);
+      exigerCategorie(user, page.data.category);
       return page.texte;
     };
     const signature = { action: sha ? 'modification' : 'creation', auteur: lireAuteur(user), resume: lireResume(resume ?? '') };
@@ -204,6 +212,7 @@ const routes = {
 
   'POST /image': async (env, demande) => {
     const user = await lireStaff(env, demande);
+    exigerEcriture(user);
     if (tropDeDemandes(`image ${user.id}`, 10)) throw new HttpError(429, 'Trop d’images d’un coup. Attends une minute.');
     const { data } = await demande.lireJson(Math.ceil(IMAGE_MAX / 3) * 4 + 1024);
     const { octets, format } = lireImage(data);

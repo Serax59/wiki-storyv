@@ -3,11 +3,16 @@ storyvrp.fr {
 		Strict-Transport-Security "max-age=31536000"
 		X-Content-Type-Options nosniff
 		Referrer-Policy strict-origin-when-cross-origin
-		X-Frame-Options DENY
-		Content-Security-Policy "frame-ancestors 'none'"
 		Permissions-Policy "camera=(), microphone=(), geolocation=()"
 		Cross-Origin-Opener-Policy same-origin
 	}
+
+	@hors_editeur not path /staff/*
+	header @hors_editeur {
+		X-Frame-Options DENY
+		Content-Security-Policy "frame-ancestors 'none'"
+	}
+	header /staff/* Content-Security-Policy "frame-ancestors https://panel.storyvrp.fr"
 
 	handle /api/* {
 		request_body {

@@ -17,7 +17,7 @@ const contenuPret = async () => {
 
 const lienInterne = (cible: EventTarget | null) => {
   const lien = cible instanceof Element ? cible.closest<HTMLAnchorElement>('a[href]') : null;
-  if (!lien || lien.target || lien.ariaHasPopup || lien.origin !== location.origin || lien.pathname === location.pathname || lien.pathname.startsWith('/staff')) return null;
+  if (!lien || lien.target || lien.ariaHasPopup || lien.origin !== location.origin || lien.pathname === location.pathname || /^\/(staff|api)/.test(lien.pathname)) return null;
   return lien;
 };
 

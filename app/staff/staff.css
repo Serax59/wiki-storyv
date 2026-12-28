@@ -58,6 +58,7 @@ html:has(.staff--edition) { scroll-padding-block: calc(var(--tete, 73px) + 88px)
 .staff-bar__brand:hover { color: var(--camp); }
 .staff-bar__user { flex: none; display: flex; align-items: center; gap: 12px; margin-left: auto; line-height: 1.25; }
 .staff-bar__user img { border-radius: var(--rayon); }
+.staff-bar--integre .staff-bar__site { margin-left: auto; }
 .staff-bar__user b, .staff-grade { display: block; max-width: 11rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .staff-bar__user b { color: var(--blanc); font-size: 0.9375rem; }
 .staff-grade { color: var(--discret); font-size: 0.8125rem; }
