@@ -26,7 +26,7 @@ export const Vitrine = ({ articles: nouveaux }: { articles: Article[] }) => {
       <div className="phare__achat" aria-live="polite">
         {regles[article.nom]?.etiquette && <p className="reglage-etiquette">{regles[article.nom]!.etiquette}</p>}
         <p className="phare__nom">{article.nom}</p>
-        <Prix euros={article.euros} />
+        <Prix nom={article.nom} euros={article.euros} />
         <Ajouter article={article} fort />
       </div>
       <div className="phare__choix">

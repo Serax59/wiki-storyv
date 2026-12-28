@@ -15,7 +15,7 @@ export const usePaquet = (nom: string) => {
   return paquet;
 };
 
-export const Prix = ({ euros }: { euros: number }) => <span className="prix">{enCoins(euros)}</span>;
+export const Prix = ({ nom, euros }: { nom: string; euros: number }) => <span className="prix">{enCoins(usePaquet(nom)?.total_price ?? euros)}</span>;
 
 type Props = { article: Pick<Article, 'nom' | 'bientot'>; fort?: boolean };
 

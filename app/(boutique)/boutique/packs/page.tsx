@@ -35,7 +35,7 @@ export default function PagePacks() {
                   ))}
                 </dl>
                 <div className="packs__bas">
-                  <Prix euros={pack.euros} />
+                  <Prix nom={pack.nom} euros={pack.euros} />
                   <Ajouter article={pack} fort />
                 </div>
               </div>

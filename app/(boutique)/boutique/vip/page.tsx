@@ -31,7 +31,7 @@ export default function PageVip() {
               <Photo src={vip.photos[0]} priorite />
               <h3>{vip.nom}</h3>
               <p className="vips__prix">
-                <Prix euros={vip.euros} /> les 30 jours
+                <Prix nom={vip.nom} euros={vip.euros} /> les 30 jours
               </p>
               <dl>
                 {AVANTAGES.map(({ nom, valeurs }) => (

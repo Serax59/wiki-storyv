@@ -43,7 +43,7 @@ export const Fiche = ({ article, livraison, onFermer }: Props) => {
           <Galerie key={montre.nom} {...montre} />
           <div className="fiche__bas">
             <div>
-              <Prix euros={montre.euros} />
+              <Prix nom={montre.nom} euros={montre.euros} />
               <p>{[montre.detail && `${montre.detail}.`, montre.livraison ?? livraison, montre.limite && '10 exemplaires, pas un de plus.'].filter(Boolean).join(' ')}</p>
             </div>
             <Ajouter article={montre} fort />

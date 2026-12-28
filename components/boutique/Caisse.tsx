@@ -2,8 +2,8 @@
 
 import { useEffect, useState, type FormEvent } from 'react';
 import { articleDe, enCoins, enEuros, JETON_TEBEX } from '@/lib/boutique';
-import { changerQuantite, usePanier, viderPanier } from '@/lib/panier';
-import { useReglages } from '@/lib/reglages';
+import { changerQuantite, contenuPanier, usePanier, viderPanier } from '@/lib/panier';
+import { relireReglages, useReglages } from '@/lib/reglages';
 import { chercherPaquet, commander, payer, type Paquet } from '@/lib/tebex';
 import { Bouton } from '../Bouton';
 import { minus, plus, x } from '../icones/traces';
@@ -11,21 +11,24 @@ import { Trace } from '../Trace';
 import { Photo } from './Photo';
 
 const MESSAGES = {
+  change: 'La boutique a changé pendant ta connexion. Rien n’a été débité\u00a0: vérifie ton panier puis relance le paiement.',
   attente: 'Ton panier est prêt, on t’envoie vers le paiement.',
   merci: 'Merci. L’achat arrive en jeu dans quelques minutes\u00a0: la personne qui le reçoit doit rester connectée. Rien reçu\u00a0? Ouvre un ticket avec ton numéro de commande.',
   erreur: 'Le paiement n’a pas pu s’ouvrir. Rien n’a été débité\u00a0: réessaie dans un instant.',
 };
+
+const IDENTIFIANT = 'storyv-id';
 
 export const Caisse = () => {
   const lignes = usePanier();
   const [message, setMessage] = useState<keyof typeof MESSAGES | null>(null);
   const [identifiant, setIdentifiant] = useState('');
   const [fautif, setFautif] = useState(false);
-  const [paquets, setPaquets] = useState<Record<string, Paquet | undefined>>({});
+  const [paquets, setPaquets] = useState<Record<string, Paquet | null>>({});
   const occupe = message === 'attente';
-  const { ouverte, articles } = useReglages();
-  const retires = lignes.filter(({ nom }) => (articles[nom]?.etat ?? 'normal') !== 'normal').map(({ nom }) => nom);
-  const bloque = !ouverte || retires.length > 0;
+  const { lus, ouverte, articles } = useReglages();
+  const retires = lignes.filter(({ nom }) => (articles[nom]?.etat ?? 'normal') !== 'normal' || paquets[nom] === null).map(({ nom }) => nom);
+  const bloque = !lus || !ouverte || retires.length > 0;
 
   useEffect(() => {
     const revenir = (event: PageTransitionEvent) => {
@@ -36,18 +39,24 @@ export const Caisse = () => {
   }, []);
 
   useEffect(() => {
+    setIdentifiant(sessionStorage.getItem(IDENTIFIANT) ?? '');
     const parametres = new URLSearchParams(location.search);
     const retour = parametres.has('retour');
     if (!retour && !parametres.has('merci')) return;
     history.replaceState(history.state, '', location.pathname);
     setMessage(retour ? 'attente' : 'merci');
-    if (retour) payer().catch(() => setMessage('erreur'));
-    else viderPanier();
+    if (!retour) return viderPanier();
+    relireReglages()
+      .then((frais) => {
+        if (frais.ouverte && contenuPanier().every(({ nom }) => (frais.articles[nom]?.etat ?? 'normal') === 'normal')) return payer();
+        setMessage('change');
+      })
+      .catch(() => setMessage('erreur'));
   }, []);
 
   useEffect(() => {
     if (!JETON_TEBEX) return;
-    Promise.all(lignes.map(async ({ nom }) => [nom, await chercherPaquet(nom)] as const)).then((trouves) => setPaquets(Object.fromEntries(trouves)), () => {});
+    Promise.all(lignes.map(async ({ nom }) => [nom, (await chercherPaquet(nom)) ?? null] as const)).then((trouves) => setPaquets(Object.fromEntries(trouves)), () => {});
   }, [lignes]);
 
   const prixDe = (nom: string) => paquets[nom]?.total_price ?? articleDe(nom)!.euros;
@@ -77,7 +86,7 @@ export const Caisse = () => {
         <div className="caisse">
           <ul className="caisse__lignes">
             {lignes.map(({ nom, quantite }) => {
-              const { euros, photos, detail, multiple } = articleDe(nom)!;
+              const { photos, detail, multiple } = articleDe(nom)!;
               return (
                 <li key={nom}>
                   <Photo src={photos[0]} sizes="150px" repli={<b aria-hidden="true">{nom.split(' ')[0]}</b>} />
@@ -96,7 +105,7 @@ export const Caisse = () => {
                       </button>
                     </div>
                   )}
-                  <span className="prix">{enCoins(euros * quantite)}</span>
+                  <span className="prix">{enCoins(prixDe(nom) * quantite)}</span>
                   <button type="button" className="bouton-icone" aria-label={`Retirer ${nom}`} onClick={() => changerQuantite(nom, 0)}>
                     <Trace trace={x} taille={20} />
                   </button>
@@ -107,7 +116,7 @@ export const Caisse = () => {
           <form className="caisse__recu" onSubmit={envoyer} noValidate>
             <p className="caisse__total">
               <span>Total</span>
-              <b>{enCoins(lignes.reduce((somme, { nom, quantite }) => somme + articleDe(nom)!.euros * quantite, 0))}</b>
+              <b>{enCoins(total)}</b>
             </p>
             {JETON_TEBEX && <p className="caisse__note">À payer chez Tebex&nbsp;: {enEuros(total)}</p>}
             <label className="etiquette" htmlFor="id-boutique">
@@ -124,6 +133,7 @@ export const Caisse = () => {
               aria-describedby="aide-id"
               onChange={(event) => {
                 setIdentifiant(event.target.value.trim());
+                sessionStorage.setItem(IDENTIFIANT, event.target.value.trim());
                 setFautif(false);
               }}
             />
@@ -131,7 +141,7 @@ export const Caisse = () => {
               {fautif ? 'Il faut un numéro, 8 chiffres au plus.' : 'Le tien, ou celui de la personne à qui tu offres. Il s’affiche en jeu dans la boutique, touche F1. Vérifie-le bien, tout le panier part à ce numéro.'}
             </p>
             <Bouton type="submit" taille="grand" disabled={!JETON_TEBEX || occupe || bloque}>
-              {!ouverte ? 'Boutique en pause' : JETON_TEBEX ? 'Payer avec Tebex' : 'Paiement bientôt ouvert'}
+              {!ouverte ? 'Boutique en pause' : !JETON_TEBEX ? 'Paiement bientôt ouvert' : lus ? 'Payer avec Tebex' : 'Vérification de la boutique…'}
             </Bouton>
             {retires.length > 0 && (
               <p className="champ__erreur" role="alert">

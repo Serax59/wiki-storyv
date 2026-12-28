@@ -28,7 +28,7 @@ export const Carte = ({ article, onVoir, priorite }: Props) => {
         {note && <p className="carte__note">{note}</p>}
       </div>
       <div className="carte__bas">
-        <Prix euros={euros} />
+        <Prix nom={nom} euros={euros} />
         <Ajouter article={article} />
       </div>
     </li>
