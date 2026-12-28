@@ -77,7 +77,7 @@ const fichiers = (await readdir(DOSSIER, { recursive: true, withFileTypes: true 
   .filter((entree) => entree.isFile() && TEXTES.has(extname(entree.name)))
   .map((entree) => join(entree.parentPath, entree.name));
 const pages = new Map();
-for (const fichier of fichiers.filter((nom) => nom.endsWith('.html'))) {
+for (const fichier of fichiers.filter((nom) => nom.endsWith('.html') && !/google[0-9a-f]+\.html$/.test(nom))) {
   pages.set(fichier, proteger(fichier.slice(DOSSIER.length + 1).replaceAll('\\', '/'), await readFile(fichier, 'utf8')));
 }
 if (!pages.size) throw new Error(`Aucune page dans ${DOSSIER}`);
