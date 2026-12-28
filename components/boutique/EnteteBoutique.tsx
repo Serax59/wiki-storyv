@@ -10,6 +10,11 @@ export const EnteteBoutique = () => (
   <header className="entete entete--boutique">
     <EtatEntete />
     <div className="cadre entete__cadre">
+      <Bouton className="retour-site" taille="compact" variante="secondaire" href="/" icone="arrow-left" aria-label="Retour au site">
+        <span>
+          <i>Retour au </i>site
+        </span>
+      </Bouton>
       <button type="button" className="entete__burger" popoverTarget="menu-mobile">
         <span aria-hidden="true">
           <i />
@@ -37,9 +42,6 @@ export const EnteteBoutique = () => (
           <Onglet key={onglet.href} {...onglet} className="onglet" />
         ))}
       </nav>
-      <Bouton className="entete__discord" taille="compact" variante="secondaire" href="/">
-        Retour au site
-      </Bouton>
       <LienPanier />
     </div>
   </header>

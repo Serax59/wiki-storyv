@@ -1,8 +1,18 @@
 .entete--boutique .entete__cadre { width: min(var(--largeur), 100% - 2 * var(--marge)); margin-inline: auto; }
 .lien-panier { margin-left: auto; }
 .lien-panier b { display: grid; place-items: center; min-width: 1.7em; height: 1.7em; margin-block: -4px; padding-inline: 0.4em; border-radius: 0.85em; line-height: 1; background: var(--noir); color: var(--camp); font-size: 0.8125rem; font-variant-numeric: tabular-nums; }
-.entete--boutique .entete__discord { margin-left: auto; }
-@media (min-width: 1240px) { .entete--boutique .entete__discord + .lien-panier { margin-left: 0; } }
+.retour-site span { display: inline-block; }
+.retour-site span::first-letter { text-transform: uppercase; }
+.entete--boutique .entete__burger { margin-left: 4px; }
+.entete--boutique .onglets { margin-left: 0; }
+.retour-site i { font-style: normal; }
+@media (max-width: 1239px) { .retour-site i { display: none; } }
+@media (max-width: 374px) {
+  .entete--boutique .entete__burger { padding-right: 4px; font-size: 0.9375rem; }
+  .entete--boutique .entete__burger span { display: none; }
+  .lien-panier { --embout: 20px; gap: 0.35em; padding: 0 24px 0 12px; }
+}
+@media (max-width: 399px) { .retour-site { --embout: 20px; padding-inline: 11px 21px; } .retour-site span { display: none; } }
 
 .prix { color: var(--camp); font-weight: 800; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .ajouter { min-width: 9.4em; }
@@ -201,4 +211,3 @@
   .phare__nom { font-size: 1.875rem; text-align: right; }
   .phare__choix { justify-content: flex-end; }
 }
-@media (max-width: 1239px) { .entete--boutique .entete__discord { display: none; } }

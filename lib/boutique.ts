@@ -127,7 +127,7 @@ export const ARTICLES: Article[] = [...VIP, ...PACKS, ...RAYONS.flatMap(({ artic
 export const articleDe = (nom: string) => ARTICLES.find((article) => article.nom === nom);
 
 export const ONGLETS = [
-  { href: '/boutique/', label: 'Accueil' },
+  { href: '/boutique/', label: 'Boutique' },
   { href: '/boutique/vip/', label: 'VIP' },
   { href: '/boutique/packs/', label: 'Packs' },
   ...RAYONS.map(({ id, menu }) => ({ href: `/boutique/${id}/`, label: menu })),
