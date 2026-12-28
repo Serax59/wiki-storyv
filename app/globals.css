@@ -49,10 +49,10 @@
     --vague: clamp(44px, 8.4vw, 160px);
     --griffe: clamp(104px, 19vw, 336px);
 
-    --titre-role: clamp(3.25rem, 1rem + 9.4vw, 10rem);
+    --titre-role: clamp(2.75rem, 2.1rem + 2.6vw, 5rem);
     --titre-accueil: clamp(2.25rem, 1.3rem + 3.6vw, 4.75rem);
-    --titre-page: clamp(2.375rem, 1.5rem + 3.7vw, 5rem);
-    --titre-section: clamp(1.875rem, 1.3rem + 2.3vw, 3.375rem);
+    --titre-page: clamp(2.25rem, 1.6rem + 2.6vw, 4.25rem);
+    --titre-section: clamp(1.75rem, 1.4rem + 1.4vw, 2.875rem);
     --titre-article: clamp(1.5rem, 1.3rem + 0.8vw, 2rem);
     --chasse-fixe: ui-monospace, 'Cascadia Mono', 'SF Mono', Menlo, Consolas, monospace;
 
@@ -70,7 +70,7 @@
   @supports (width: round(1px, 1px)) { :root { --vague: round(clamp(44px, 8.4vw, 160px), 1px); } }
   @media (max-width: 359px) { :root { --titre-page: 2rem; --titre-accueil: 1.95rem; } }
   @media (min-width: 768px) { :root { --marge: 32px; --gouttiere: 24px; } }
-  @media (min-width: 900px) { :root { --espace-section: clamp(4.5rem, 3.4rem + 2.6vw, 7rem); } }
+  @media (min-width: 900px) { :root { --espace-section: clamp(4rem, 3.2rem + 1.7vw, 5.5rem); } }
   @media (min-width: 1024px) { :root { --marge: 48px; --entete: 80px; --gouttiere: 32px; } }
   @media (min-width: 1920px) { :root { --largeur: 1400px; } }
   @media (min-width: 2400px) { :root { --largeur: 1640px; font-size: 112.5%; } }

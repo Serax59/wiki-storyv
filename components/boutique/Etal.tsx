@@ -1,9 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { flushSync } from 'react-dom';
 import type { Article } from '@/lib/boutique';
-import { passageAnime, passer } from '@/lib/passage';
 import { Carte } from './Carte';
 import { Fiche } from './Fiche';
 
@@ -13,11 +11,6 @@ const TRIS = {
   choix: { nom: 'Sélection', ordre: () => 0 },
   bas: { nom: 'Moins cher', ordre: (a: Article, b: Article) => a.euros - b.euros },
   haut: { nom: 'Plus cher', ordre: (a: Article, b: Article) => b.euros - a.euros },
-};
-
-const adoucir = (changer: () => void) => {
-  if (!passageAnime()) return changer();
-  passer(() => flushSync(changer));
 };
 
 export const Etal = ({ articles, livraison, complet = false }: Props) => {
@@ -34,7 +27,7 @@ export const Etal = ({ articles, livraison, complet = false }: Props) => {
           {marques.length > 1 && (
             <div className="filtres" role="group" aria-label="Filtrer par marque">
               {['', ...marques].map((nom) => (
-                <button key={nom} type="button" aria-pressed={marque === nom} onClick={() => adoucir(() => setMarque(nom))}>
+                <button key={nom} type="button" aria-pressed={marque === nom} onClick={() => setMarque(nom)}>
                   <span className="entailles" aria-hidden="true" />
                   {nom || 'Tout'}
                 </button>
@@ -43,7 +36,7 @@ export const Etal = ({ articles, livraison, complet = false }: Props) => {
           )}
           <div className="etal__tri" role="group" aria-label="Trier">
             {(Object.keys(TRIS) as (keyof typeof TRIS)[]).map((cle) => (
-              <button key={cle} type="button" aria-pressed={tri === cle} onClick={() => adoucir(() => setTri(cle))}>
+              <button key={cle} type="button" aria-pressed={tri === cle} onClick={() => setTri(cle)}>
                 {TRIS[cle].nom}
               </button>
             ))}

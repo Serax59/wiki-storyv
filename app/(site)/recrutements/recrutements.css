@@ -1,6 +1,6 @@
 .attentes { border-top: 1px solid var(--trait); }
 .attentes > div { padding-block: 26px; border-bottom: 1px solid var(--trait); }
-.attentes dt { color: var(--blanc); font-size: clamp(2rem, 1rem + 4.4vw, 5.25rem); font-weight: 800; line-height: 1; letter-spacing: -0.036em; }
+.attentes dt { color: var(--blanc); font-size: clamp(1.875rem, 1.4rem + 2.4vw, 4.25rem); font-weight: 800; line-height: 1; letter-spacing: -0.036em; }
 .attentes dd { max-width: 30em; margin-top: 12px; font-size: clamp(1rem, 0.95rem + 0.25vw, 1.1875rem); }
 
 .postes { display: grid; gap: var(--gouttiere); }

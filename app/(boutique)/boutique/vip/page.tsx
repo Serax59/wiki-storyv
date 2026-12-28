@@ -5,7 +5,7 @@ import { AVANTAGES, VIP } from '@/lib/boutique';
 import { metaPage } from '@/lib/site';
 
 export const metadata = {
-  ...metaPage({ titre: 'VIP, boutique', description: 'VIP, VIP+ et MVP\u00a0: les trois grades de Story\u00a0V, comparés.', photo: 'accueil' }),
+  ...metaPage({ titre: 'VIP, boutique', description: 'VIP, VIP+ et MVP\u00a0: les trois grades de Story\u00a0V et tous leurs avantages.', photo: 'accueil' }),
   robots: { index: false },
 };
 
@@ -24,7 +24,7 @@ export default function PageVip() {
                 <Prix euros={vip.euros} /> les 30 jours
               </p>
               <dl>
-                {AVANTAGES.filter(({ fort }) => fort).map(({ nom, valeurs }) => (
+                {AVANTAGES.map(({ nom, valeurs }) => (
                   <div key={nom} data-vide={valeurs[i] === '—' || undefined}>
                     <dt>{nom}</dt>
                     <dd>{valeurs[i]}</dd>
@@ -36,33 +36,6 @@ export default function PageVip() {
           ))}
         </ul>
         <p className="vips__commun">Dans les trois&nbsp;: mode drift, musique en voiture et BoomBox partout, revente en un clic, voiture propre à chaque sortie de garage.</p>
-        <h2 className="vips__titre">Tout comparer</h2>
-        <div className="vip">
-          <table aria-label="Comparer les VIP">
-            <thead>
-              <tr>
-                <td />
-                {VIP.map(({ nom }) => (
-                  <th key={nom} scope="col">
-                    {nom}
-                  </th>
-                ))}
-              </tr>
-            </thead>
-            <tbody>
-              {AVANTAGES.map(({ nom, valeurs }) => (
-                <tr key={nom}>
-                  <th scope="row">{nom}</th>
-                  {valeurs.map((valeur, i) => (
-                    <td key={i} data-vide={valeur === '—' || undefined}>
-                      {valeur}
-                    </td>
-                  ))}
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
       </section>
     </div>
   );

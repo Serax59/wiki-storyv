@@ -18,17 +18,17 @@ export const VIP: Article[] = [
   { nom: 'MVP', euros: 35, photos: [rendu('couronne3')] },
 ];
 
-export const AVANTAGES: { nom: string; valeurs: [string, string, string]; fort?: boolean }[] = [
-  { nom: 'Salaire', valeurs: ['+15\u00a0%', '+25\u00a0%', '+50\u00a0%'], fort: true },
-  { nom: 'Jetons AFK', valeurs: ['×2', '×3', '×4'], fort: true },
-  { nom: 'Inventaire', valeurs: ['—', '+25\u00a0kg', '+35\u00a0kg'], fort: true },
-  { nom: 'Véhicules exclusifs', valeurs: ['—', '20', '40'], fort: true },
-  { nom: 'Attente entre deux nitros', valeurs: ['10\u00a0min', '5\u00a0min', '3\u00a0min'], fort: true },
-  { nom: 'Props temporaires', valeurs: ['10', '20', '30'], fort: true },
+export const AVANTAGES: { nom: string; valeurs: [string, string, string] }[] = [
+  { nom: 'Salaire', valeurs: ['+15\u00a0%', '+25\u00a0%', '+50\u00a0%'] },
+  { nom: 'Jetons AFK', valeurs: ['×2', '×3', '×4'] },
+  { nom: 'Inventaire', valeurs: ['—', '+25\u00a0kg', '+35\u00a0kg'] },
+  { nom: 'Véhicules exclusifs', valeurs: ['—', '20', '40'] },
+  { nom: 'Attente entre deux nitros', valeurs: ['10\u00a0min', '5\u00a0min', '3\u00a0min'] },
+  { nom: 'Props temporaires', valeurs: ['10', '20', '30'] },
   { nom: 'Fourrière et concessionnaires, hors véhicules exclusifs', valeurs: ['—', '−10\u00a0%', '−20\u00a0%'] },
-  { nom: 'Offert à chaque achat', valeurs: ['1 ticket de custom', '1 ticket de custom et 5 nitros', '1 ticket de custom, 5 nitros et un boost ×2 d’un jour'] },
   { nom: 'Reports et demandes BDA prioritaires', valeurs: ['—', '—', 'Oui'] },
   { nom: 'Réanimation depuis le coma', valeurs: ['—', '—', 'Toutes les 4\u00a0h'] },
+  { nom: 'Offert à chaque achat', valeurs: ['1 ticket de custom', '1 ticket de custom et 5 nitros', '1 ticket de custom, 5 nitros et un boost ×2 d’un jour'] },
 ];
 
 export const PACKS: (Article & { contenu: [string, string][] })[] = [

@@ -76,6 +76,8 @@
 .etal__tri button:hover { color: var(--blanc); }
 .etal__tri button[aria-pressed='true'] { background: rgb(var(--camp-rvb) / 0.24); color: var(--blanc); }
 .etal { display: grid; gap: 16px; }
+.etal__outils + .etal { align-content: start; min-height: 100svh; }
+.etal__outils + .etal > li { transition: opacity 200ms ease-out; @starting-style { opacity: 0; } }
 .carte { container-type: inline-size; position: relative; isolation: isolate; display: grid; grid-template-rows: auto 1fr auto; border-radius: var(--rayon); overflow: hidden; background: var(--panneau); box-shadow: var(--ombre-contact); transition: background-color var(--survol); }
 .carte .photo { z-index: -1; mask: linear-gradient(#000 72%, transparent); }
 .carte .photo img { transition: scale 600ms var(--courbe); }
@@ -132,15 +134,9 @@
 .vips dl { flex: 1; }
 :is(.vips, .packs) dl div { display: flex; justify-content: space-between; gap: 18px; padding-block: 9px; border-top: 1px solid var(--trait); }
 :is(.vips, .packs) dd { flex: none; color: var(--blanc); font-weight: 700; font-variant-numeric: tabular-nums; }
-.vips [data-vide] dd, .vip [data-vide] { color: var(--trait-fort); }
+.vips [data-vide] dd { color: var(--trait-fort); }
+.vips dd { flex: 0 1 auto; max-width: 58%; text-align: right; text-wrap: balance; }
 .vips__commun { max-width: 46em; margin-top: 26px; }
-.vips__titre { margin-block: calc(var(--espace-section) * 0.9) 26px; }
-.vip table { width: 100%; min-width: 0; table-layout: fixed; font-size: 0.8125rem; }
-.vip :is(th, td) { padding: 13px 5px 13px 0; vertical-align: top; hyphens: auto; border: 0; border-bottom: 1px solid var(--trait); background: none; white-space: normal; }
-.vip thead th { color: var(--camp); font-size: 0.8125rem; font-weight: 800; }
-.vip tbody th { color: var(--gris); font-size: inherit; font-weight: 500; }
-.vip thead td { width: 34%; }
-.vip tbody td { color: var(--blanc); font-weight: 700; }
 
 .packs { display: grid; gap: 20px; }
 .packs > li { display: grid; border-radius: var(--rayon); overflow: hidden; background: var(--panneau); box-shadow: var(--ombre-contact); }
@@ -180,9 +176,6 @@
 
 @media (min-width: 600px) { .etal { grid-template-columns: 1fr 1fr; } }
 @media (min-width: 700px) {
-  .vip table { font-size: 1rem; }
-  .vip :is(th, td) { padding: 15px 18px 15px 0; }
-  .vip thead th { font-size: 1.25rem; }
   .packs > li { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
   .packs__photos .photo { aspect-ratio: auto; min-height: 150px; }
   .packs__photos .photo img { position: absolute; inset: 0; }
