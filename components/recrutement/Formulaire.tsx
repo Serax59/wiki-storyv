@@ -167,7 +167,7 @@ export const Formulaire = ({ poste }: { poste: Poste }) => {
           );
         })}
         <h2 className="postuler__titre">Le règlement en situation</h2>
-        <p>Une seule bonne réponse par situation.</p>
+        <p>Une seule bonne réponse par situation. Il en faut au moins 8 sur 10.</p>
         {session.quiz.map(({ titre: nom, situation, choix }) => (
           <fieldset key={nom} className="postuler__situation">
             <legend>{nom}</legend>
