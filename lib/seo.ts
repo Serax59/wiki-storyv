@@ -67,10 +67,13 @@ export const metaDoc = (doc: Doc): Metadata => {
   return /Story\sV/.test(titre) ? { ...meta, title: { absolute: titre } } : meta;
 };
 
+const AUTRES_NOMS = ['StoryV', 'Story V RP', 'StoryV RP', 'Story V FiveM', 'Story V GTA RP'];
+
 export const ORGANISATION: Donnee = {
   '@type': 'Organization',
   '@id': absolue('/#organisation'),
   name: SITE.name,
+  alternateName: AUTRES_NOMS,
   url: absolue('/'),
   logo: { '@type': 'ImageObject', url: absolue('/icon.png'), width: 512, height: 512 },
   sameAs: [SITE.discord],
@@ -80,7 +83,7 @@ export const SITE_WEB: Donnee = {
   '@type': 'WebSite',
   '@id': absolue('/#site'),
   name: SITE.name,
-  alternateName: 'Wiki Story V',
+  alternateName: [...AUTRES_NOMS, 'storyvrp.fr'],
   url: absolue('/'),
   description: SITE.description,
   inLanguage: 'fr-FR',

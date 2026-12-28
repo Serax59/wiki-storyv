@@ -33,7 +33,7 @@ export const FormulaireCode = ({ onConnecte }: { onConnecte: () => void }) => {
   return (
     <form key={demande} className="code-acces" onSubmit={envoyer}>
       <label className="etiquette" htmlFor={id}>
-        {demande ? 'Code à 6 chiffres reçu en message privé' : 'Ton nom d’utilisateur Discord'}
+        {demande ? 'Code à 8 chiffres reçu en message privé' : 'Ton nom d’utilisateur Discord'}
       </label>
       <input
         id={id}

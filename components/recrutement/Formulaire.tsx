@@ -199,8 +199,8 @@ export const Formulaire = ({ poste }: { poste: Poste }) => {
     <form key="code" className="postuler__acces" onSubmit={verifierCode}>
       {tete('Entre ton code')}
       <p>Le bot Story&nbsp;V vient de t’écrire en message privé sur Discord.</p>
-      <label htmlFor="postuler-code">Code à 6 chiffres</label>
-      <input id="postuler-code" name="code" className="champ postuler__code" inputMode="numeric" autoComplete="one-time-code" pattern="\s*(\d\s*){6}" title="6 chiffres" maxLength={12} required />
+      <label htmlFor="postuler-code">Code à 8 chiffres</label>
+      <input id="postuler-code" name="code" className="champ postuler__code" inputMode="numeric" autoComplete="one-time-code" pattern="\s*(\d\s*){8}" title="8 chiffres" maxLength={16} required />
       {alerte}
       <div className="boutons">
         <Bouton type="submit" taille="grand" aria-disabled={attente}>

@@ -56,6 +56,11 @@ export type Question = { q: string; a: string; lien?: { href: string; texte: str
 
 export const FAQ: Question[] = [
   {
+    q: 'Story V, StoryV, Story V RP\u00a0: c’est le même serveur\u00a0?',
+    a: 'Oui. Story V est un serveur GTA RP français sur FiveM. Son site officiel est storyvrp.fr et son Discord discord.gg/storyv.',
+    lien: { href: SITE.discord, texte: 'Rejoindre le Discord' },
+  },
+  {
     q: 'Story V est-il gratuit\u00a0?',
     a: 'Oui. FiveM est gratuit et le serveur aussi. Il te faut seulement une copie de GTA\u00a0V sur PC.',
     lien: { href: '/guides/installer-fivem/', texte: 'Installer FiveM' },
