@@ -99,7 +99,7 @@
 .galerie__vues { display: flex; gap: 8px; margin-top: 10px; }
 .fiche__bas { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px 28px; margin-top: 22px; }
 .fiche__bas > div { flex: 1 1 16rem; }
-@media (max-width: 599px) { .fiche__bas .ajouter { width: 100%; } }
+@media (max-width: 599px) { :is(.fiche__bas, .packs__bas, .vips) .ajouter { width: 100%; } }
 .fiche__bas .prix { font-size: 2rem; line-height: 1.1; }
 .fiche__bas p { margin-top: 6px; }
 
