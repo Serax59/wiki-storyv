@@ -8,13 +8,13 @@ const CONNEXION_S = 600;
 const VERIFICATION_MS = 5 * 60_000;
 const REESSAI_MS = 30_000;
 const TOLERANCE_MS = 30 * 60_000;
+const TOLERANCE_BOT_MS = 60_000;
 const ECHANGES_PAR_MINUTE = 300;
 const ECHANGES_PAR_VISITEUR = 3;
 const CONNEXIONS_MAX = 10_000;
 const SESSION = '__Host-storyv_staff';
 const CONNEXION = '__Host-storyv_oauth';
 const GRADES = ['redacteur', 'editeur', 'admin'];
-const ADMINISTRATEUR = 8n;
 
 const sessions = new Map();
 const connexions = new Map();
@@ -27,7 +27,7 @@ const lireBiscuit = (entetes, nom) =>
 
 export const liste = (valeur) => (valeur ?? '').split(',').map((element) => element.trim()).filter(Boolean);
 export const auMoins = (user, grade) => GRADES.indexOf(user.level) >= GRADES.indexOf(grade);
-const gradeDe = (env, { roles = [], administrateur }) => (administrateur ? 'admin' : GRADES.findLast((grade) => liste(env[`ROLES_${grade.toUpperCase()}`]).some((role) => roles.includes(role))) ?? null);
+const gradeDe = (env, { roles = [], proprietaire }) => (proprietaire ? 'admin' : GRADES.findLast((grade) => liste(env[`ROLES_${grade.toUpperCase()}`]).some((role) => roles.includes(role))) ?? null);
 
 const demander = (url, options = {}) =>
   fetch(url, { ...options, signal: AbortSignal.timeout(10_000) }).catch((error) => {
@@ -42,8 +42,7 @@ const lireMembre = async (env, acces) => {
   const [membre, liste] = await Promise.all([fiche.json().catch(() => null), serveurs.json().catch(() => null)]);
   if (!membre?.user || !Array.isArray(liste)) return { statut: null, membre: null };
   const serveur = liste.find(({ id }) => id === env.STAFF_GUILD_ID);
-  const administrateur = serveur !== undefined && (serveur.owner === true || (BigInt(serveur.permissions) & ADMINISTRATEUR) !== 0n);
-  return { statut: 200, membre: { ...membre, administrateur } };
+  return { statut: 200, membre: { ...membre, proprietaire: serveur?.owner === true } };
 };
 
 const demanderBot = async (env, chemin, corps) => {
@@ -84,10 +83,10 @@ export const lireEtat = (entetes) => {
 };
 
 const verifierGrade = async (env, id, session) => {
-  session.prochaine = Date.now() + REESSAI_MS;
+  session.prochaine = session.acces ? Date.now() + REESSAI_MS : 0;
   const { statut, membre } = await relireMembre(env, session);
   const level = membre && gradeDe(env, membre);
-  if (level) Object.assign(session, { verifie: Date.now(), prochaine: Date.now() + VERIFICATION_MS, user: { ...session.user, level } });
+  if (level) Object.assign(session, { verifie: Date.now(), prochaine: session.acces ? Date.now() + VERIFICATION_MS : 0, user: { ...session.user, level, titre: membre.titre ?? null } });
   else if (membre || [401, 403, 404].includes(statut)) sessions.delete(id);
   session.controle = null;
 };
@@ -98,8 +97,8 @@ export const lireSession = async (env, entetes) => {
   const { id, session } = trouvee;
   if (session.prochaine < Date.now()) session.controle = verifierGrade(env, id, session);
   await session.controle;
-  if (!sessions.has(id)) throw new HttpError(401, 'Ton grade a changé. Reconnecte-toi avec Discord.');
-  if (Date.now() - session.verifie > TOLERANCE_MS) throw new HttpError(503, 'Discord ne répond pas : impossible de vérifier ton grade. Réessaie dans un instant.');
+  if (!sessions.has(id)) throw new HttpError(401, 'Ton accès staff a été retiré.');
+  if (Date.now() - session.verifie > (session.acces ? TOLERANCE_MS : TOLERANCE_BOT_MS)) throw new HttpError(503, 'Discord ne répond pas : impossible de vérifier ton grade. Réessaie dans un instant.');
   return session.user;
 };
 
@@ -116,11 +115,12 @@ const ouvrirSession = (membre, level, acces) => {
     name: membre.nick || affiche || username,
     avatar: /^\w+$/.test(avatar ?? '') ? `https://cdn.discordapp.com/avatars/${id}/${avatar}.png?size=64` : null,
     level,
+    titre: membre.titre ?? null,
   };
   const maintenant = Date.now();
   for (const [cle, { fin }] of sessions) if (fin < maintenant) sessions.delete(cle);
   const nouvelle = jeton();
-  sessions.set(nouvelle, { acces, user, controle: null, verifie: maintenant, prochaine: maintenant + VERIFICATION_MS, fin: maintenant + SESSION_S * 1000 });
+  sessions.set(nouvelle, { acces, user, controle: null, verifie: maintenant, prochaine: acces ? maintenant + VERIFICATION_MS : 0, fin: maintenant + SESSION_S * 1000 });
   return { user, cookies: [biscuit(SESSION, nouvelle, SESSION_S, 'Strict')] };
 };
 

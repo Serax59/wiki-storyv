@@ -1,6 +1,8 @@
 import { Ajouter, Prix } from '@/components/boutique/Offre';
 import { Photo } from '@/components/boutique/Photo';
 import { TeteRayon } from '@/components/boutique/TeteRayon';
+import { Trace } from '@/components/Trace';
+import { badgeCheck, car, handCoins, headphones } from '@/components/icones/traces';
 import { AVANTAGES, VIP } from '@/lib/boutique';
 import { metaPage } from '@/lib/site';
 
@@ -9,10 +11,17 @@ export const metadata = {
   robots: { index: false },
 };
 
+const COMMUNS = [
+  { trace: car, nom: 'Mode drift', texte: 'À activer quand tu veux.' },
+  { trace: headphones, nom: 'Musique partout', texte: 'En voiture, et avec la BoomBox à pied.' },
+  { trace: handCoins, nom: 'Revente en un clic', texte: 'Tout ton stock part d’un coup.' },
+  { trace: badgeCheck, nom: 'Voiture propre', texte: 'Lavée à chaque sortie de garage.' },
+];
+
 export default function PageVip() {
   return (
     <div data-camp="guides" className="rayon">
-      <TeteRayon titre="VIP" texte="Trente jours par achat, sans abonnement." camp="guides" />
+      <TeteRayon titre="VIP" texte="Trente jours par achat, sans abonnement." camp="guides" image="couronne3" />
       <section className="cadre rayon__corps">
         <h2 className="sr-only">Les trois VIP</h2>
         <ul className="vips">
@@ -35,7 +44,20 @@ export default function PageVip() {
             </li>
           ))}
         </ul>
-        <p className="vips__commun">Dans les trois&nbsp;: mode drift, musique en voiture et BoomBox partout, revente en un clic, voiture propre à chaque sortie de garage.</p>
+        <div className="communs">
+          <h2>Compris dans les trois</h2>
+          <ul>
+            {COMMUNS.map(({ trace, nom, texte }) => (
+              <li key={nom}>
+                <Trace trace={trace} taille={28} />
+                <div>
+                  <h3>{nom}</h3>
+                  <p>{texte}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </div>
       </section>
     </div>
   );

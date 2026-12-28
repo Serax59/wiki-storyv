@@ -10,6 +10,8 @@ const trouver = async (params: Props['params']) => {
   return RAYONS.find(({ id }) => id === rayon)!;
 };
 
+const IMAGES: Record<string, string> = { vehicules: 'vehicule', armes: 'arme-biais', objets: 'objets' };
+
 export const dynamicParams = false;
 export const generateStaticParams = () => RAYONS.map(({ id }) => ({ rayon: id }));
 export const generateMetadata = async ({ params }: Props) => {
@@ -18,10 +20,10 @@ export const generateMetadata = async ({ params }: Props) => {
 };
 
 export default async function PageRayon({ params }: Props) {
-  const { titre, texte, camp, livraison, articles } = await trouver(params);
+  const { id, titre, texte, camp, livraison, articles } = await trouver(params);
   return (
     <div data-camp={camp} className="rayon">
-      <TeteRayon titre={titre} texte={texte} camp={camp} />
+      <TeteRayon titre={titre} texte={texte} camp={camp} image={IMAGES[id]!} />
       <section className="cadre rayon__corps">
         <h2 className="sr-only">Articles</h2>
         <Etal articles={articles} livraison={livraison} complet />

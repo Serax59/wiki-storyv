@@ -13,7 +13,7 @@ Le staff se connecte avec Discord sur `/staff/`. Chaque publication est un commi
 
 - **Discord** : application « Story V - Support », OAuth2, redirection exacte `https://storyvrp.fr/api/callback`.
 - **GITHUB_TOKEN** : jeton « fine-grained » limité à ce dépôt, permission Contents en lecture et écriture.
-- **Grades** : la permission Administrateur sur le Discord staff donne le grade responsable, sans réglage. Sinon, `ROLES_ADMIN` crée, modifie et retire ; `ROLES_EDITEUR` crée et modifie ; `ROLES_REDACTEUR` modifie les pages des catégories de `REDACTEUR_CATEGORIES`.
+- **Grades** : seul le propriétaire du Discord staff a tous les droits sans réglage ; la permission Administrateur ne donne rien. `ROLES_ADMIN` crée, modifie et retire ; `ROLES_EDITEUR` crée et modifie ; `ROLES_REDACTEUR` modifie les pages des catégories de `REDACTEUR_CATEGORIES`.
 - **JOURNAL_STAFF** : journal privé, le dossier doit appartenir à l'utilisateur du service. Le pseudo Discord du staff et le résumé qu'il écrit sont publics : ils figurent dans le message du commit et dans l'historique affiché sur le site.
 
 Historique : `GET /api/historique`, `GET /api/version` (tout le staff), `PUT /api/restaurer` (éditeur ; page retirée : responsable), `GET /api/retirees` (responsable).

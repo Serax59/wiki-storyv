@@ -2,7 +2,7 @@ import { staffApi } from './api';
 
 const CLE = 'storyv-admin';
 
-export const retenirAdmin = (oui: boolean) => {
+export const retenirAcces = (oui: boolean) => {
   try {
     if (oui) localStorage.setItem(CLE, '1');
     else localStorage.removeItem(CLE);
@@ -21,11 +21,11 @@ const estRetenu = () => {
 
 let enCours: Promise<boolean> | null = null;
 
-export const verifierAdmin = () => {
+export const verifierAcces = () => {
   if (!estRetenu()) return Promise.resolve(false);
-  enCours ??= staffApi.etat().then(({ ouvert, admin }) => {
-    if (ouvert && !admin) retenirAdmin(false);
-    return admin;
+  enCours ??= staffApi.etat().then(({ ouvert, connecte }) => {
+    if (ouvert && !connecte) retenirAcces(false);
+    return connecte;
   });
   return enCours;
 };

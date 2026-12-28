@@ -21,8 +21,8 @@ const PORTES: { id: string; titre: string; texte: string; camp: Camp; image: str
   { id: 'vehicules', titre: 'Véhicules', texte: 'Introuvables au concessionnaire', camp: 'actualites', image: 'vehicule' },
   { id: 'vip', titre: 'VIP', texte: 'Trois niveaux, trente jours', camp: 'guides', image: 'couronne3' },
   { id: 'packs', titre: 'Packs', texte: 'De quoi bien démarrer', camp: 'staff', image: 'pack' },
-  { id: 'armes', titre: 'Armes', texte: 'Du poing au fusil', camp: 'illegal', image: 'arme' },
-  { id: 'objets', titre: 'Objets', texte: 'Boosts, nitros, slot personnage', camp: 'faq', image: 'boost3' },
+  { id: 'armes', titre: 'Armes', texte: 'Du poing au fusil', camp: 'illegal', image: 'arme-biais' },
+  { id: 'objets', titre: 'Objets', texte: 'Boosts, nitros, slot personnage', camp: 'faq', image: 'objets' },
 ];
 const ETAPES = [
   ['Remplis ton panier', 'Choisis tes articles, ils restent dans ton panier même si tu quittes la page.'],
@@ -38,7 +38,7 @@ export default function Boutique() {
         <Vague className="comptoir__vague" />
         <div className="cadre comptoir__cadre">
           <div className="comptoir__texte">
-            <h1>La boutique de Story&nbsp;V</h1>
+            <h1>Fais-toi remarquer en&nbsp;ville</h1>
             <p className="accroche">Des modèles introuvables au concessionnaire, et de quoi soutenir le serveur.</p>
             <div className="boutons">
               <Bouton href="/boutique/vehicules/">Voir les véhicules</Bouton>
@@ -51,11 +51,23 @@ export default function Boutique() {
         </div>
       </header>
 
-      <Section titre="Éditions limitées" texte="Dix exemplaires de chaque. Ensuite, c’est fini.">
+      <Section
+        titre="Bientôt introuvables"
+        action={
+          <p className="tirage">
+            <b>10</b>
+            <span>
+              exemplaires par modèle
+              <i aria-hidden="true" />
+              Jamais réédités
+            </span>
+          </p>
+        }
+      >
         <Etal articles={TOUS.filter(({ limite }) => limite)} />
       </Section>
 
-      <Section alterne vague titre="Les Catégories">
+      <Section alterne vague titre={<>Il te faut&nbsp;quoi&nbsp;?</>}>
         <ul className="portes">
           {PORTES.map(({ id, titre, texte, camp, image }) => (
             <li key={id} data-camp={camp}>

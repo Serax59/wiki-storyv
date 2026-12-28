@@ -1,6 +1,5 @@
-import { NAV, SITE } from '@/lib/site';
-import { Bouton } from './Bouton';
-import { BoutonAdmin } from './BoutonAdmin';
+import { NAV } from '@/lib/site';
+import { BoutonRejoindre } from './BoutonRejoindre';
 import { EtatEntete } from './EtatEntete';
 import { GriffesPage } from './GriffesPage';
 import { LienMenu } from './LienMenu';
@@ -28,10 +27,7 @@ export const Header = () => (
             ))}
           </ul>
         </nav>
-        <BoutonAdmin className="menu-mobile__admin" />
-        <Bouton taille="grand" href={SITE.discord} icone="discord">
-          Rejoindre le Discord
-        </Bouton>
+        <BoutonRejoindre taille="grand" />
         <GriffesPage className="menu-mobile__griffe" sizes="190px" />
       </MenuMobile>
       <nav className="onglets" aria-label="Navigation principale">
@@ -40,10 +36,7 @@ export const Header = () => (
         ))}
       </nav>
       <OuvrirRecherche />
-      <BoutonAdmin className="entete__admin" />
-      <Bouton className="entete__discord" taille="compact" variante="secondaire" href={SITE.discord} icone="discord">
-        Rejoindre le Discord
-      </Bouton>
+      <BoutonRejoindre className="entete__discord" taille="compact" variante="secondaire" />
     </div>
   </header>
 );

@@ -1,15 +1,9 @@
 import type { ReactNode } from 'react';
 import type { Camp } from '@/lib/camp';
-import { Fond } from '../Fond';
+import { Banniere } from '../Banniere';
 
-export const TeteRayon = ({ titre, texte, camp }: { titre: string; texte: ReactNode; camp: Camp }) => (
-  <header className="tete-rayon sous-entete" data-camp={camp}>
-    <Fond camp={camp} priorite className="tete-rayon__fond" />
-    <div className="cadre tete-rayon__cadre">
-      <div>
-        <h1>{titre}</h1>
-        <p className="accroche">{texte}</p>
-      </div>
-    </div>
-  </header>
+type Props = { titre: string; texte: ReactNode; camp: Camp; image: string };
+
+export const TeteRayon = ({ titre, texte, camp, image }: Props) => (
+  <Banniere camp={camp} photo={`boutique/rendus/${image}.avif`} titre={titre} accroche={texte} fil={[{ href: '/boutique/', label: 'Boutique' }, { label: titre }]} className="banniere--rayon" />
 );

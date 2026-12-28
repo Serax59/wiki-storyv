@@ -36,8 +36,6 @@ html:has(.staff--edition) { scroll-padding-block: calc(var(--tete, 73px) + 88px)
 .staff-login__card > p:not(.staff-alert) { font-size: 1.125rem; line-height: 1.5; }
 .staff-login__card .staff-alert { width: 100%; }
 .staff-login__btn { width: 100%; }
-.staff-login__code { display: grid; justify-items: start; gap: 14px; width: 100%; }
-.staff-login__code .etiquette { margin: 0; }
 @media (min-width: 900px) {
   .staff-login { --pli: clamp(80px, 9vw, 200px); display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); overflow-x: clip; }
   .staff-login__scene { position: sticky; top: 0; grid-row: 1; grid-column: 1 / -1; align-self: start; height: 100dvh; padding: 0 44.4% 0 0; }

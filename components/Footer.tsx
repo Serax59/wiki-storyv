@@ -1,41 +1,17 @@
 import { SITE } from '@/lib/site';
-import { Icone } from './Icone';
 import { Lien } from './Lien';
-import { Vague } from './Vague';
+import { Pied } from './Pied';
 
-const COLONNES = [
-  { titre: 'Serveur', liens: [['/wiki/', 'Wiki'], ['/actualites/', 'Actualités'], ['/recrutements/', 'Recrutements'], ['/faq/', 'FAQ'], ['/quiz/', 'Quiz']] },
-  { titre: 'Règlement', liens: [['/wiki/reglement/general/', 'Règlement général'], ['/wiki/reglement/rp/', 'Règles RP'], ['/wiki/reglement/discord/', 'Discord et streams'], ['/wiki/reglement/sanctions/', 'Sanctions et recours'], ['/historique/', 'Dernières modifications']] },
-  { titre: 'Bien démarrer', liens: [['/guides/installer-fivem/', 'Installer FiveM'], ['/guides/relier-discord/', 'Relier Discord'], ['/guides/vider-cache/', 'Vider le cache'], ['/guides/', 'Tous les guides']] },
+const GROUPES = [
+  { titre: 'Serveur', liens: [{ href: '/wiki/', label: 'Wiki' }, { href: '/actualites/', label: 'Actualités' }, { href: '/recrutements/', label: 'Recrutements' }, { href: '/quiz/', label: 'Quiz' }, { href: '/boutique/', label: 'Boutique' }] },
+  { titre: 'Besoin d’aide', liens: [{ href: SITE.discord, label: 'Discord' }, { href: '/faq/', label: 'FAQ' }, { href: '/guides/', label: 'Guides' }, { href: '/wiki/reglement/general/', label: 'Règlement' }] },
 ];
 
 export const Footer = () => (
-  <footer className="pied">
-    <Vague trace="b" ton="couche" />
-    <div className="cadre">
-      <div className="pied__plan">
-        {COLONNES.map(({ titre, liens }) => (
-          <nav key={titre} aria-label={titre}>
-            <h2>{titre}</h2>
-            <ul>
-              {liens.map(([href, label]) => (
-                <li key={href}>
-                  <Lien href={href}>{label}</Lien>
-                </li>
-              ))}
-            </ul>
-          </nav>
-        ))}
-      </div>
-      <div className="pied__bas">
-        <p>© 2026 {SITE.name}</p>
-        <Lien href={SITE.discord}>
-          <Icone nom="discord" /> Discord
-        </Lien>
-        <Lien href="/confidentialite/">Confidentialité</Lien>
-        <Lien href="/staff/">Espace staff</Lien>
-        <p>{SITE.name} n’est ni approuvé, ni sponsorisé, ni soutenu par <span className="insecable">Rockstar Games.</span></p>
-      </div>
-    </div>
-  </footer>
+  <Pied groupes={GROUPES} note={<>{SITE.name} n’est ni approuvé, ni sponsorisé, ni soutenu par Rockstar&nbsp;Games.</>}>
+    <p>© 2026 {SITE.name}</p>
+    <Lien href="/historique/">Modifications du règlement</Lien>
+    <Lien href="/confidentialite/">Confidentialité</Lien>
+    <Lien href="/staff/">Espace staff</Lien>
+  </Pied>
 );

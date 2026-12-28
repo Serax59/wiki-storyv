@@ -12,15 +12,15 @@ export const metadata = {
 export default function PagePacks() {
   return (
     <div data-camp="staff" className="rayon">
-      <TeteRayon titre="Packs" texte="Une voiture et de quoi tenir tes premières semaines." camp="staff" />
+      <TeteRayon titre="Packs" texte="Une voiture et de quoi tenir tes premières semaines." camp="staff" image="pack" />
       <section className="cadre rayon__corps">
         <h2 className="sr-only">Les quatre packs</h2>
         <ul className="packs">
           {PACKS.map((pack, i) => (
-            <li key={pack.nom}>
+            <li key={pack.nom} className={pack.photos.length > 1 ? 'packs__duo' : undefined}>
               <div className="packs__photos">
                 {pack.photos.map((photo) => (
-                  <Photo key={photo} src={photo} sizes="(min-width: 700px) 58vw, 100vw" priorite={i === 0} />
+                  <Photo key={photo} src={photo} sizes={pack.photos.length > 1 ? '(min-width: 700px) 60vw, 110vw' : '(min-width: 700px) 58vw, 100vw'} priorite={i === 0} />
                 ))}
               </div>
               <div className="packs__texte">

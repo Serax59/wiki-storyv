@@ -82,7 +82,10 @@ const lireImage = (data) => {
 };
 
 const routes = {
-  'GET /etat': async (env, { entetes }) => ({ ouvert: true, parCode: !env.DISCORD_CLIENT_SECRET, ...lireEtat(entetes) }),
+  'GET /etat': async (env, { entetes }) => {
+    await lireSession(env, entetes).catch(() => null);
+    return { ouvert: true, parCode: !env.DISCORD_CLIENT_SECRET, ...lireEtat(entetes) };
+  },
 
   'POST /code': async (env, demande) => envoyerCode(env, await demande.lireJson(CODE_MAX), demande.ip),
 

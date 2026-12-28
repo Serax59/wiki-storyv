@@ -1,13 +1,14 @@
 'use client';
 
-import { useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type FormEvent, type ReactNode } from 'react';
+import { useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { PANEL, withBase } from '@/lib/site';
-import { retenirAdmin } from '@/lib/staff/admin';
+import { retenirAcces } from '@/lib/staff/admin';
 import { loginUrl, StaffApiError, staffApi, type PageSummary, type StaffUser } from '@/lib/staff/api';
 import { preparerImage } from '@/lib/staff/image';
 import { cheminNouvellePage, htmlToMarkdown, markdownToHtml, pageHref, type Frontmatter } from '@/lib/staff/markdown';
 import { Fenetre } from '../Fenetre';
 import { Fond } from '../Fond';
+import { FormulaireCode } from '../FormulaireCode';
 import { arrowLeft, arrowRight, chevronDown, circleCheck, clock, discord, externalLink, globe, image, lock, logOut, pencil, plus, search, send, settings, trash2, triangleAlert, type Trace as Dessin } from '../icones/traces';
 import { Logo } from '../Logo';
 import { Trace } from '../Trace';
@@ -66,7 +67,7 @@ export const StaffApp = ({ scene }: { scene: ReactNode }) => {
         setOuvert(etat.ouvert);
         setParCode(etat.parCode ?? false);
         const connecte = etat.connecte ? await staffApi.me() : null;
-        if (etat.ouvert) retenirAdmin(connecte?.level === 'admin');
+        if (etat.ouvert) retenirAcces(connecte !== null);
         setUser(connecte);
       })
       .catch((e: Error) => setLoginError(e.message))
@@ -74,10 +75,22 @@ export const StaffApp = ({ scene }: { scene: ReactNode }) => {
   }, []);
 
   const leave = useCallback((message: string | null) => {
-    retenirAdmin(false);
+    retenirAcces(false);
     setLoginError(message);
     setUser(null);
   }, []);
+
+  const connecte = user !== null;
+  useEffect(() => {
+    if (!connecte) return;
+    const verifier = () =>
+      staffApi.me().then(
+        (frais) => setUser((actuel) => (actuel?.level === frais.level && actuel.titre === frais.titre ? actuel : frais)),
+        (e: StaffApiError) => e.status === 401 && leave(e.message),
+      );
+    const minuterie = setInterval(verifier, 15_000);
+    return () => clearInterval(minuterie);
+  }, [connecte, leave]);
 
   const logout = () => {
     staffApi
@@ -99,62 +112,6 @@ export const StaffApp = ({ scene }: { scene: ReactNode }) => {
   return <Workspace user={user} onLogout={logout} onExpired={leave} />;
 };
 
-const ConnexionParCode = () => {
-  const [demande, setDemande] = useState<string | null>(null);
-  const [erreur, setErreur] = useState<string | null>(null);
-  const [attente, setAttente] = useState(false);
-
-  const envoyer = async (event: FormEvent<HTMLFormElement>) => {
-    event.preventDefault();
-    if (attente) return;
-    const saisie = String(new FormData(event.currentTarget).get('saisie')).trim();
-    setAttente(true);
-    setErreur(null);
-    try {
-      if (demande) {
-        await staffApi.connexion(demande, saisie);
-        window.location.reload();
-        return;
-      }
-      setDemande((await staffApi.code(saisie)).demande);
-    } catch (e) {
-      setErreur((e as Error).message);
-      if (e instanceof StaffApiError && e.status === 410) setDemande(null);
-    }
-    setAttente(false);
-  };
-
-  return (
-    <form key={demande} className="staff-login__code" onSubmit={envoyer}>
-      <label className="etiquette" htmlFor="staff-saisie">
-        {demande ? 'Code à 6 chiffres reçu en message privé' : 'Ton nom d’utilisateur Discord'}
-      </label>
-      <input
-        id="staff-saisie"
-        name="saisie"
-        className="champ"
-        required
-        autoFocus={demande !== null}
-        autoCapitalize="none"
-        spellCheck={false}
-        maxLength={40}
-        autoComplete={demande ? 'one-time-code' : 'username'}
-        inputMode={demande ? 'numeric' : undefined}
-      />
-      {erreur && <Alerte urgente>{erreur}</Alerte>}
-      <button type="submit" className="bouton bouton--principal bouton--grand staff-login__btn" aria-disabled={attente}>
-        <Trace trace={discord} taille={22} />
-        {attente ? 'Un instant…' : demande ? 'Se connecter' : 'Recevoir mon code'}
-      </button>
-      {demande && (
-        <button type="button" className="lien" onClick={() => setDemande(null)}>
-          Changer de compte ou demander un autre code
-        </button>
-      )}
-    </form>
-  );
-};
-
 const Login = ({ error, ouvert, parCode, scene }: { error: string | null; ouvert: boolean; parCode: boolean; scene: ReactNode }) => (
   <div className="staff-login">
     {scene}
@@ -168,7 +125,7 @@ const Login = ({ error, ouvert, parCode, scene }: { error: string | null; ouvert
         <p>Connecte-toi avec ton compte Discord. Seuls les membres du staff Story&nbsp;V peuvent entrer.</p>
         {error && <Alerte urgente>{error}</Alerte>}
         {ouvert && parCode ? (
-          <ConnexionParCode />
+          <FormulaireCode onConnecte={() => window.location.reload()} />
         ) : ouvert ? (
           <a className="bouton bouton--principal bouton--grand staff-login__btn" href={loginUrl}>
             <Trace trace={discord} taille={22} />
@@ -227,7 +184,7 @@ const StaffBar = ({ user, onLogout, fil, statut, children }: BarProps) => {
         {user.avatar && <img src={user.avatar} alt="" width={36} height={36} />}
         <span>
           <b>{user.name}</b>
-          <small className="staff-grade">{LEVEL_LABEL[user.level] ?? user.level}</small>
+          <small className="staff-grade">{user.titre ?? LEVEL_LABEL[user.level]}</small>
         </span>
       </div>
       {isAdmin(user) && (

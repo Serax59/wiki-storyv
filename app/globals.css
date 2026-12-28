@@ -229,7 +229,7 @@
   .menu__lien:is(:hover, [aria-current]) { color: var(--blanc); }
   .menu__lien.menu__lien--bientot { gap: 7px; color: var(--discret); cursor: default; }
   .menu__lien--bientot small { color: var(--camp); font-size: 0.75rem; font-weight: 700; letter-spacing: 0; }
-  :is(.entete__discord, .entete__admin) { display: none; }
+  .entete__discord { display: none; }
   .entete__recherche { flex: none; display: grid; place-items: center; width: 44px; height: 44px; margin: 0 -11px 0 auto; border-radius: var(--rayon); color: var(--blanc); transition: color var(--survol), background-color var(--survol); }
   .entete__recherche .icone { transition: transform var(--ouverture); }
   .entete__recherche:hover { color: var(--camp); }
@@ -252,7 +252,6 @@
   .menu-mobile .menu__lien > .entailles { --taille: 34px; right: 0; left: auto; translate: 0 -50%; }
   .menu-mobile .menu__lien--bientot small { font-size: 0.9375rem; letter-spacing: 0; }
   .menu-mobile .bouton { flex: none; width: 100%; margin-top: 28px; }
-  .menu-mobile .menu-mobile__admin + .bouton { margin-top: 12px; }
   .menu-mobile__griffe { width: 190px; }
   html:has(.menu-mobile:popover-open) { overflow: hidden; }
   @media (max-height: 560px) {
@@ -267,10 +266,9 @@
     .entete:not(.entete--boutique) .onglet { padding: 0 clamp(20px, 4vw - 21px, 30px) 0 clamp(9px, 2.8vw - 20px, 16px); font-size: clamp(0.875rem, 1.2vw, 0.9375rem); }
     .entete:not(.entete--boutique) .onglet[href="/boutique/"] { margin-left: clamp(16px, 2.4vw - 8px, 32px); }
     .entete__recherche { margin-right: 0; }
-    :is(.entete__discord, .entete__admin) { display: inline-flex; }
+    .entete__discord { display: inline-flex; }
     .entete__burger, .menu-mobile { display: none !important; }
   }
-  @media (max-width: 87.49em) { .entete__admin + .entete__discord { display: none; } }
 
   .fil { display: flex; flex-wrap: wrap; column-gap: 10px; color: var(--gris); font-size: 0.875rem; font-weight: 700; line-height: 1.4; }
   .fil li { display: flex; align-items: center; gap: 10px; }
@@ -394,6 +392,12 @@
   .fenetre__tete--nue { justify-content: flex-end; }
   .fenetre__contenu { padding: 14px 28px 30px; overflow-y: auto; overscroll-behavior: contain; }
   .fenetre__griffe { width: 104px; }
+  .rejoindre .fenetre__contenu > .bouton { width: 100%; margin-top: 18px; }
+  .rejoindre h3 { margin-top: 30px; padding-top: 24px; border-top: 1px solid var(--trait); font-size: 1.1875rem; }
+  .rejoindre h3 + p { margin-block: 6px 18px; }
+  .code-acces { display: grid; justify-items: start; gap: 12px; width: 100%; }
+  .code-acces .etiquette, .code-acces .champ__erreur { margin: 0; }
+  .code-acces .bouton { width: 100%; }
   html:has(.fenetre[open]) { overflow: hidden; scrollbar-gutter: stable; }
   @media (max-width: 599px) { .fenetre__tete { padding-left: 20px; } .fenetre__contenu { padding-inline: 20px; } .fenetre__griffe { width: 76px; } }
 
@@ -449,12 +453,14 @@
   .pied h2 { font-size: 0.9375rem; font-weight: 800; line-height: 1.4; letter-spacing: 0; }
   .pied li a { display: inline-flex; align-items: center; min-height: 32px; color: var(--gris); transition: color var(--survol); }
   .pied li a:hover { color: var(--camp); }
+  .pied__note { margin-top: 10px; color: var(--discret); font-size: 0.875rem; line-height: 1.5; }
   .pied__bas { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 24px; margin-top: 14px; padding-top: 10px; border-top: 1px solid var(--trait); color: var(--discret); font-size: 0.875rem; }
   .pied__bas a { display: inline-flex; align-items: center; gap: 7px; min-height: 32px; transition: color var(--survol); }
   .pied__bas a:hover { color: var(--camp); }
-  @media (min-width: 768px) { .pied__plan { gap: 2px; } .pied nav { display: grid; grid-template-columns: 8.5rem 1fr; align-items: baseline; } }
   @media (min-width: 1024px) {
-    .pied__bas p:last-child { margin-left: auto; }
+    .pied__plan { display: flex; justify-content: space-between; gap: 40px; }
+    .pied nav { display: flex; align-items: baseline; gap: 22px; }
+    .pied__bas p { margin-right: auto; }
   }
 
   @supports (animation-timeline: view()) {

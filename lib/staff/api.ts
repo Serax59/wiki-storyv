@@ -4,7 +4,7 @@ import type { Frontmatter } from './markdown';
 const API = STAFF_API || '/api';
 
 export type StaffLevel = 'redacteur' | 'editeur' | 'admin';
-export type StaffUser = { id: string; name: string; avatar: string | null; level: StaffLevel; categories: string[] };
+export type StaffUser = { id: string; name: string; avatar: string | null; level: StaffLevel; titre: string | null; categories: string[] };
 export type StaffState = { ouvert: boolean; parCode?: boolean; connecte: boolean; admin: boolean };
 export type PageSummary = { path: string; title: string; category: string; editable: boolean };
 export type PageFile = { path: string; sha: string; data: Frontmatter; illisibles: (keyof Frontmatter)[]; body: string };
