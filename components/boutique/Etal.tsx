@@ -2,8 +2,8 @@
 
 import { useState } from 'react';
 import { flushSync } from 'react-dom';
-import { animationsLancees } from '@/lib/animations';
 import type { Article } from '@/lib/boutique';
+import { passageAnime, passer } from '@/lib/passage';
 import { Carte } from './Carte';
 import { Fiche } from './Fiche';
 
@@ -16,8 +16,8 @@ const TRIS = {
 };
 
 const adoucir = (changer: () => void) => {
-  if (!document.startViewTransition || !animationsLancees()) return changer();
-  document.startViewTransition(() => flushSync(changer)).ready.catch(() => {});
+  if (!passageAnime()) return changer();
+  passer(() => flushSync(changer));
 };
 
 export const Etal = ({ articles, livraison, complet = false }: Props) => {

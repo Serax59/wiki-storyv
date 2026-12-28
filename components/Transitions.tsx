@@ -2,8 +2,11 @@
 
 import { usePathname, useRouter } from 'next/navigation';
 import { useEffect, useLayoutEffect, useRef } from 'react';
-import { animationsLancees } from '@/lib/animations';
+import { couperPassage, passageAnime, passer } from '@/lib/passage';
 
+const ATTENTE_MENU = 800;
+const ATTENTE_PAGE = 500;
+const ATTENTE_IMAGES = 120;
 const HAUT = '.banniere img, .heros img, .impasse img, .comptoir__fond img, .tete-rayon img, [data-montre] img, .carte:nth-child(-n + 3) img, .vips img, .packs li:first-child img';
 
 const attendre = (ms: number) => new Promise<void>((suite) => { setTimeout(suite, ms); });
@@ -21,16 +24,17 @@ const lienInterne = (cible: EventTarget | null) => {
 export const Transitions = () => {
   const router = useRouter();
   const chemin = usePathname();
-  const arrivee = useRef<(() => void) | null>(null);
-  const enCours = useRef<ViewTransition | null>(null);
+  const arrivee = useRef<{ pathname: string; suite: () => void } | null>(null);
 
   useLayoutEffect(() => {
-    arrivee.current?.();
-    arrivee.current = null;
+    if (arrivee.current?.pathname === chemin) arrivee.current.suite();
   }, [chemin]);
 
   useEffect(() => {
-    router.prefetch(chemin.startsWith('/boutique/') ? '/' : '/boutique/');
+    const minuteur = setTimeout(() => {
+      document.querySelectorAll<HTMLAnchorElement>('.entete a[href]').forEach((lien) => lienInterne(lien) && router.prefetch(lien.pathname));
+    }, ATTENTE_MENU);
+    return () => clearTimeout(minuteur);
   }, [router, chemin]);
 
   useEffect(() => {
@@ -40,38 +44,34 @@ export const Transitions = () => {
     };
     const partir = (event: MouseEvent) => {
       if (event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.defaultPrevented) return;
-      if (enCours.current && event.target === document.documentElement) {
-        const { clientX, clientY } = event;
-        enCours.current.finished.finally(() => {
-          document.elementFromPoint(clientX, clientY)?.closest<HTMLElement>('.entete :is(a, button)')?.click();
-        });
+      if (event.target === document.documentElement) {
+        couperPassage();
+        document.elementFromPoint(event.clientX, event.clientY)?.closest<HTMLElement>('a, button, label, summary, input')?.click();
         return;
       }
       const lien = lienInterne(event.target);
-      if (!lien || !document.startViewTransition || !animationsLancees()) return;
+      if (!lien || !passageAnime()) return;
       event.preventDefault();
       const href = `${lien.pathname}${lien.search}${lien.hash}`;
-      const passage = document.startViewTransition(async () => {
-        const arrive = new Promise<void>((suite) => { arrivee.current = suite; });
+      const { pathname } = lien;
+      passer(async () => {
+        const arrive = new Promise<void>((suite) => { arrivee.current = { pathname, suite }; });
         router.push(href);
-        await Promise.race([arrive.then(contenuPret), attendre(1500)]);
+        await Promise.race([arrive.then(contenuPret), attendre(ATTENTE_PAGE)]);
         const images = [...document.querySelectorAll<HTMLImageElement>(HAUT)].filter((image) => image.getBoundingClientRect().top < innerHeight).map((image) => image.decode().catch(() => {}));
-        await Promise.race([Promise.all(images), attendre(350)]);
-      });
-      enCours.current = passage;
-      passage.ready.catch(() => {});
-      passage.finished.finally(() => {
-        if (enCours.current === passage) enCours.current = null;
+        await Promise.race([Promise.all(images), attendre(ATTENTE_IMAGES)]);
       });
     };
     document.addEventListener('pointerover', preparer, { passive: true });
     document.addEventListener('touchstart', preparer, { passive: true });
     document.addEventListener('focusin', preparer);
+    document.addEventListener('pointerdown', couperPassage, true);
     document.addEventListener('click', partir, true);
     return () => {
       document.removeEventListener('pointerover', preparer);
       document.removeEventListener('touchstart', preparer);
       document.removeEventListener('focusin', preparer);
+      document.removeEventListener('pointerdown', couperPassage, true);
       document.removeEventListener('click', partir, true);
     };
   }, [router]);
