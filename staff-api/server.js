@@ -14,7 +14,7 @@ const CONNEXIONS_PAR_MINUTE = 10;
 const sansBarre = (adresse) => adresse?.replace(/\/+$/, '');
 const env = { ...process.env, SITE_URL: sansBarre(process.env.SITE_URL), API_URL: sansBarre(process.env.API_URL) };
 const manquants = [
-  ...['DISCORD_CLIENT_ID', 'DISCORD_CLIENT_SECRET', 'STAFF_GUILD_ID', 'REPO'].filter((cle) => !env[cle]),
+  ...['DISCORD_CLIENT_ID', ...(process.env.BOT_URL ? [] : ['DISCORD_CLIENT_SECRET']), 'STAFF_GUILD_ID', 'REPO'].filter((cle) => !env[cle]),
   ...['SITE_URL', 'API_URL'].filter((cle) => !URL.canParse(env[cle])),
 ];
 const ouvert = manquants.length === 0;
@@ -76,6 +76,7 @@ const traiter = async (req) => {
     return connexion && URL.canParse(env.SITE_URL) ? versSite('ferme') : refuser(503, 'L’Espace staff n’est pas encore ouvert.');
   }
   if (connexion && tropDeDemandes(`connexion ${ip}`, CONNEXIONS_PAR_MINUTE)) return versSite('attente');
+  if (['/code', '/connexion'].includes(chemin) && tropDeDemandes(`connexion ${ip}`, CONNEXIONS_PAR_MINUTE)) return refuser(429, 'Trop de connexions d’un coup. Attends une minute, puis réessaie.');
   return repondre(env, { methode: req.method, chemin, parametres: url.searchParams, entetes: req.headers, ip, lireJson: (max) => lireJson(req, max) });
 };
 

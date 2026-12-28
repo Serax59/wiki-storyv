@@ -4,9 +4,10 @@ import { ajouterImage, enregistrerPage, listerPages, listerRetirees, listerVersi
 import { noter } from './journal.js';
 import { tropDeDemandes } from './limites.js';
 import { ecrirePage, lirePage, verifierChemin } from './page.js';
-import { auMoins, demarrerConnexion, lireEtat, fermerSession, lireSession, liste, terminerConnexion } from './session.js';
+import { auMoins, demarrerConnexion, envoyerCode, lireEtat, fermerSession, lireSession, liste, terminerConnexion, verifierCode } from './session.js';
 
 const PAGE_MAX = 1024 * 1024;
+const CODE_MAX = 1024;
 const IMAGE_MAX = 5 * 1024 * 1024;
 const PUBLICATIONS_PAR_MINUTE = 10;
 const SHA = /^[0-9a-f]{40,64}$/;
@@ -81,9 +82,18 @@ const lireImage = (data) => {
 };
 
 const routes = {
-  'GET /etat': async (env, { entetes }) => ({ ouvert: true, ...lireEtat(entetes) }),
+  'GET /etat': async (env, { entetes }) => ({ ouvert: true, parCode: !env.DISCORD_CLIENT_SECRET, ...lireEtat(entetes) }),
+
+  'POST /code': async (env, demande) => envoyerCode(env, await demande.lireJson(CODE_MAX), demande.ip),
+
+  'POST /connexion': async (env, demande) => {
+    const { user, cookies } = await verifierCode(env, await demande.lireJson(CODE_MAX));
+    noter(env.JOURNAL_STAFF, user, 'connexion');
+    return { corps: { ok: true }, cookies };
+  },
 
   'GET /login': async (env) => {
+    if (!env.DISCORD_CLIENT_SECRET) return retour(env);
     const { adresse, cookies } = demarrerConnexion(env);
     return { status: 302, location: adresse, cookies };
   },

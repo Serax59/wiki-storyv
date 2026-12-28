@@ -1,6 +1,6 @@
 'use client';
 
-import { useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import { useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type FormEvent, type ReactNode } from 'react';
 import { PANEL, withBase } from '@/lib/site';
 import { retenirAdmin } from '@/lib/staff/admin';
 import { loginUrl, StaffApiError, staffApi, type PageSummary, type StaffUser } from '@/lib/staff/api';
@@ -51,6 +51,7 @@ export const StaffApp = ({ scene }: { scene: ReactNode }) => {
   const [user, setUser] = useState<StaffUser | null>(null);
   const [booting, setBooting] = useState(true);
   const [ouvert, setOuvert] = useState(false);
+  const [parCode, setParCode] = useState(false);
   const [loginError, setLoginError] = useState<string | null>(null);
 
   useEffect(() => {
@@ -63,6 +64,7 @@ export const StaffApp = ({ scene }: { scene: ReactNode }) => {
       .etat()
       .then(async (etat) => {
         setOuvert(etat.ouvert);
+        setParCode(etat.parCode ?? false);
         const connecte = etat.connecte ? await staffApi.me() : null;
         if (etat.ouvert) retenirAdmin(connecte?.level === 'admin');
         setUser(connecte);
@@ -93,11 +95,67 @@ export const StaffApp = ({ scene }: { scene: ReactNode }) => {
         <Attente />
       </div>
     );
-  if (!user) return <Login error={loginError} ouvert={ouvert} scene={scene} />;
+  if (!user) return <Login error={loginError} ouvert={ouvert} parCode={parCode} scene={scene} />;
   return <Workspace user={user} onLogout={logout} onExpired={leave} />;
 };
 
-const Login = ({ error, ouvert, scene }: { error: string | null; ouvert: boolean; scene: ReactNode }) => (
+const ConnexionParCode = () => {
+  const [demande, setDemande] = useState<string | null>(null);
+  const [erreur, setErreur] = useState<string | null>(null);
+  const [attente, setAttente] = useState(false);
+
+  const envoyer = async (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    if (attente) return;
+    const saisie = String(new FormData(event.currentTarget).get('saisie')).trim();
+    setAttente(true);
+    setErreur(null);
+    try {
+      if (demande) {
+        await staffApi.connexion(demande, saisie);
+        window.location.reload();
+        return;
+      }
+      setDemande((await staffApi.code(saisie)).demande);
+    } catch (e) {
+      setErreur((e as Error).message);
+      if (e instanceof StaffApiError && e.status === 410) setDemande(null);
+    }
+    setAttente(false);
+  };
+
+  return (
+    <form key={demande} className="staff-login__code" onSubmit={envoyer}>
+      <label className="etiquette" htmlFor="staff-saisie">
+        {demande ? 'Code à 6 chiffres reçu en message privé' : 'Ton nom d’utilisateur Discord'}
+      </label>
+      <input
+        id="staff-saisie"
+        name="saisie"
+        className="champ"
+        required
+        autoFocus={demande !== null}
+        autoCapitalize="none"
+        spellCheck={false}
+        maxLength={40}
+        autoComplete={demande ? 'one-time-code' : 'username'}
+        inputMode={demande ? 'numeric' : undefined}
+      />
+      {erreur && <Alerte urgente>{erreur}</Alerte>}
+      <button type="submit" className="bouton bouton--principal bouton--grand staff-login__btn" aria-disabled={attente}>
+        <Trace trace={discord} taille={22} />
+        {attente ? 'Un instant…' : demande ? 'Se connecter' : 'Recevoir mon code'}
+      </button>
+      {demande && (
+        <button type="button" className="lien" onClick={() => setDemande(null)}>
+          Changer de compte ou demander un autre code
+        </button>
+      )}
+    </form>
+  );
+};
+
+const Login = ({ error, ouvert, parCode, scene }: { error: string | null; ouvert: boolean; parCode: boolean; scene: ReactNode }) => (
   <div className="staff-login">
     {scene}
     <div className="staff-login__volet">
@@ -109,7 +167,9 @@ const Login = ({ error, ouvert, scene }: { error: string | null; ouvert: boolean
         <h1>Espace staff</h1>
         <p>Connecte-toi avec ton compte Discord. Seuls les membres du staff Story&nbsp;V peuvent entrer.</p>
         {error && <Alerte urgente>{error}</Alerte>}
-        {ouvert ? (
+        {ouvert && parCode ? (
+          <ConnexionParCode />
+        ) : ouvert ? (
           <a className="bouton bouton--principal bouton--grand staff-login__btn" href={loginUrl}>
             <Trace trace={discord} taille={22} />
             Se connecter avec Discord

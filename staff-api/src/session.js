@@ -46,6 +46,30 @@ const lireMembre = async (env, acces) => {
   return { statut: 200, membre: { ...membre, administrateur } };
 };
 
+const demanderBot = async (env, chemin, corps) => {
+  const reponse = await fetch(`${env.BOT_URL}/interne/staff/${chemin}`, {
+    method: 'POST',
+    headers: { 'content-type': 'application/json' },
+    body: JSON.stringify(corps),
+    signal: AbortSignal.timeout(15_000),
+  }).catch((error) => {
+    console.error(`Bot injoignable (${error.name})`);
+    return null;
+  });
+  return { statut: reponse?.status ?? null, donnees: (await reponse?.json().catch(() => null)) ?? null };
+};
+const exigerBot = async (env, chemin, corps) => {
+  if (!env.BOT_URL) throw new HttpError(404, 'Introuvable.');
+  const { statut, donnees } = await demanderBot(env, chemin, corps);
+  if (statut === 200 && donnees) return donnees;
+  throw new HttpError(statut >= 400 && statut < 500 ? statut : 503, (statut < 500 && donnees?.erreur) || 'Le bot ne répond pas. Réessaie dans un instant.');
+};
+const relireMembre = async (env, { acces, user }) => {
+  if (acces) return lireMembre(env, acces);
+  const { statut, donnees } = await demanderBot(env, 'membre', { id: user.id });
+  return { statut, membre: statut === 200 ? donnees : null };
+};
+
 const trouverSession = (entetes) => {
   const id = lireBiscuit(entetes, SESSION);
   const session = sessions.get(id);
@@ -61,7 +85,7 @@ export const lireEtat = (entetes) => {
 
 const verifierGrade = async (env, id, session) => {
   session.prochaine = Date.now() + REESSAI_MS;
-  const { statut, membre } = await lireMembre(env, session.acces);
+  const { statut, membre } = await relireMembre(env, session);
   const level = membre && gradeDe(env, membre);
   if (level) Object.assign(session, { verifie: Date.now(), prochaine: Date.now() + VERIFICATION_MS, user: { ...session.user, level } });
   else if (membre || [401, 403, 404].includes(statut)) sessions.delete(id);
@@ -83,6 +107,33 @@ export const fermerSession = (entetes) => {
   const trouvee = trouverSession(entetes);
   if (trouvee) sessions.delete(trouvee.id);
   return { user: trouvee?.session.user ?? null, cookies: [biscuit(SESSION, '', 0, 'Strict')] };
+};
+
+const ouvrirSession = (membre, level, acces) => {
+  const { id, username, global_name: affiche, avatar } = membre.user;
+  const user = {
+    id,
+    name: membre.nick || affiche || username,
+    avatar: /^\w+$/.test(avatar ?? '') ? `https://cdn.discordapp.com/avatars/${id}/${avatar}.png?size=64` : null,
+    level,
+  };
+  const maintenant = Date.now();
+  for (const [cle, { fin }] of sessions) if (fin < maintenant) sessions.delete(cle);
+  const nouvelle = jeton();
+  sessions.set(nouvelle, { acces, user, controle: null, verifie: maintenant, prochaine: maintenant + VERIFICATION_MS, fin: maintenant + SESSION_S * 1000 });
+  return { user, cookies: [biscuit(SESSION, nouvelle, SESSION_S, 'Strict')] };
+};
+
+export const envoyerCode = async (env, { pseudo }, ip) => {
+  const { demande } = await exigerBot(env, 'code', { pseudo, ip });
+  return { demande };
+};
+
+export const verifierCode = async (env, { demande, code }) => {
+  const membre = await exigerBot(env, 'connexion', { demande, code });
+  const level = gradeDe(env, membre);
+  if (!level) throw new HttpError(403, 'Ton compte n’a pas le rôle staff : l’Espace staff t’est fermé.');
+  return ouvrirSession(membre, level, null);
 };
 
 export const demarrerConnexion = (env) => {
@@ -138,16 +189,6 @@ export const terminerConnexion = async (env, { entetes, parametres, ip }) => {
   const level = gradeDe(env, membre);
   if (!level) return echec('pas-staff');
   reseauxStaff.add(ip);
-  const { id, username, global_name: affiche, avatar } = membre.user;
-  const user = {
-    id,
-    name: membre.nick || affiche || username,
-    avatar: /^\w+$/.test(avatar ?? '') ? `https://cdn.discordapp.com/avatars/${id}/${avatar}.png?size=64` : null,
-    level,
-  };
-  const maintenant = Date.now();
-  for (const [cle, { fin }] of sessions) if (fin < maintenant) sessions.delete(cle);
-  const nouvelle = jeton();
-  sessions.set(nouvelle, { acces, user, controle: null, verifie: maintenant, prochaine: maintenant + VERIFICATION_MS, fin: maintenant + SESSION_S * 1000 });
-  return { user, cookies: [effacer, biscuit(SESSION, nouvelle, SESSION_S, 'Strict')] };
+  const { user, cookies } = ouvrirSession(membre, level, acces);
+  return { user, cookies: [effacer, ...cookies] };
 };

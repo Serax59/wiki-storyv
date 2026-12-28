@@ -5,7 +5,7 @@ const API = STAFF_API || '/api';
 
 export type StaffLevel = 'redacteur' | 'editeur' | 'admin';
 export type StaffUser = { id: string; name: string; avatar: string | null; level: StaffLevel; categories: string[] };
-export type StaffState = { ouvert: boolean; connecte: boolean; admin: boolean };
+export type StaffState = { ouvert: boolean; parCode?: boolean; connecte: boolean; admin: boolean };
 export type PageSummary = { path: string; title: string; category: string; editable: boolean };
 export type PageFile = { path: string; sha: string; data: Frontmatter; illisibles: (keyof Frontmatter)[]; body: string };
 export type PageDraft = { path: string; sha: string | null; data: Frontmatter; body: string; resume?: string };
@@ -42,6 +42,8 @@ const call = async <T,>(method: string, path: string, body?: unknown): Promise<T
 export const staffApi = {
   etat: () => call<StaffState>('GET', '/etat').catch((): StaffState => ({ ouvert: false, connecte: false, admin: false })),
   me: () => call<StaffUser>('GET', '/me'),
+  code: (pseudo: string) => call<{ demande: string }>('POST', '/code', { pseudo }),
+  connexion: (demande: string, code: string) => call<{ ok: true }>('POST', '/connexion', { demande, code }),
   logout: () => call<{ ok: true }>('POST', '/logout', {}),
   pages: () => call<PageSummary[]>('GET', '/pages'),
   page: (path: string) => call<PageFile>('GET', `/page?path=${encodeURIComponent(path)}`),
