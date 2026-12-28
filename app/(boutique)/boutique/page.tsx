@@ -3,12 +3,13 @@ import { Etal } from '@/components/boutique/Etal';
 import { Photo } from '@/components/boutique/Photo';
 import { Vitrine } from '@/components/boutique/Vitrine';
 import { Fond } from '@/components/Fond';
+import { Griffes } from '@/components/Griffes';
 import { Lien } from '@/components/Lien';
 import { Section } from '@/components/Section';
 import { Vague } from '@/components/Vague';
 import { RAYONS, rendu } from '@/lib/boutique';
 import type { Camp } from '@/lib/camp';
-import { metaPage } from '@/lib/site';
+import { metaPage, SITE } from '@/lib/site';
 
 export const metadata = {
   ...metaPage({ titre: 'Boutique', description: 'La boutique de Story\u00a0V\u00a0: VIP, packs, véhicules, armes et objets.', photo: 'accueil' }),
@@ -50,7 +51,11 @@ export default function Boutique() {
         </div>
       </header>
 
-      <Section titre="Les Catégories">
+      <Section titre="Éditions limitées" texte="Dix exemplaires de chaque. Ensuite, c’est fini.">
+        <Etal articles={TOUS.filter(({ limite }) => limite)} />
+      </Section>
+
+      <Section alterne vague titre="Les Catégories">
         <ul className="portes">
           {PORTES.map(({ id, titre, texte, camp, image }) => (
             <li key={id} data-camp={camp}>
@@ -67,11 +72,15 @@ export default function Boutique() {
         </ul>
       </Section>
 
-      <Section alterne vague titre="Éditions limitées" texte="Dix exemplaires de chaque. Ensuite, c’est fini.">
-        <Etal articles={TOUS.filter(({ limite }) => limite)} />
-      </Section>
-
-      <Section vague="b" titre="Comment ça se passe">
+      <Section
+        vague="b"
+        titre="Comment ça se passe"
+        action={
+          <Bouton href="/boutique/panier/" variante="secondaire">
+            Voir mon panier
+          </Bouton>
+        }
+      >
         <ol className="demarche">
           {ETAPES.map(([nom, texte]) => (
             <li key={nom}>
@@ -80,6 +89,16 @@ export default function Boutique() {
             </li>
           ))}
         </ol>
+        <div className="secours">
+          <Griffes coin="bas" sizes="260px" />
+          <div>
+            <h3>Un souci avec un achat&nbsp;?</h3>
+            <p>Ouvre un ticket sur le Discord. Le staff te répond en privé.</p>
+          </div>
+          <Bouton href={SITE.discord} icone="discord">
+            Demander de l’aide
+          </Bouton>
+        </div>
       </Section>
     </>
   );

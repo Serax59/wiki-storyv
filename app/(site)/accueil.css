@@ -2,8 +2,12 @@
 .heros { flex: 1; display: grid; }
 .heros > picture > .fond__vagues { scale: 1.05; }
 .heros .griffe--bas { right: -10px; bottom: calc(var(--vague) * 0.34); }
-.heros__lumiere { position: absolute; top: 34%; left: 50%; z-index: -3; width: min(150vw, 84rem); aspect-ratio: 1.6; background: radial-gradient(closest-side, rgb(var(--camp-rvb) / 0.5), rgb(var(--camp-rvb) / 0.2) 46%, rgb(var(--camp-rvb) / 0)); mix-blend-mode: soft-light; transform: translate(-50%, -50%); pointer-events: none; }
+.heros__lumiere { position: absolute; top: 34%; left: 50%; z-index: -3; width: min(150vw, 84rem); aspect-ratio: 1.6; background: radial-gradient(closest-side, rgb(var(--camp-rvb) / 0.22), rgb(var(--camp-rvb) / 0.08) 46%, rgb(var(--camp-rvb) / 0)); mix-blend-mode: soft-light; transform: translate(-50%, -50%); pointer-events: none; }
 .heros__centre { display: flex; flex-direction: column; align-items: center; justify-content: center; padding-top: calc(var(--entete) + 4px); padding-bottom: calc(var(--vague) * 0.36 + 96px); text-align: center; }
+.heros::after { content: ''; position: absolute; inset: 0; z-index: -3; background: rgb(11 13 12 / 0.5); }
+.heros .etincelles { opacity: 0.5; }
+.heros .griffe { opacity: 0.75; }
+:is(.manifeste, .final) .griffe { opacity: 0.45; }
 .heros__logo { display: grid; justify-items: center; }
 .heros .logo-anime { width: min(28.75rem, 74vw, max(15rem, 56svh - 7.5rem)); }
 .heros .roleplay { width: clamp(7rem, 5rem + 3vw, 9.5rem); margin-top: 2px; }
