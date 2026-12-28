@@ -172,13 +172,23 @@
 
 .lectures__tete { display: grid; gap: 24px; margin-bottom: 32px; }
 .lectures__suites { display: flex; flex-wrap: wrap; gap: 12px; }
-.regles .liste__lien.liste__lien { --axe: 50%; --taille: min(24px, var(--marge) - 12px); grid-template-columns: minmax(0, 1fr); align-items: center; min-height: 100%; padding-block: 14px; }
-.regles .liste__titre { font-size: 1.1875rem; font-weight: 800; line-height: 1.2; letter-spacing: -0.016em; }
-.regles .liste__photo { display: none; }
-@media (min-width: 768px) {
-  .regles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: var(--gouttiere); }
-  .regles .liste__lien.liste__lien { grid-template-columns: 64px minmax(0, 1fr); column-gap: 18px; padding-block: 16px; }
-  .regles .liste__photo { display: block; height: 60px; }
+.code { display: grid; gap: 12px; }
+.code__volet { --griffe: 92px; position: relative; isolation: isolate; display: flex; flex-direction: column; padding: 24px 24px 8px; overflow: hidden; border-radius: var(--rayon); background: var(--noir); }
+.code__volet > picture .griffe { opacity: 0.32; }
+.code__volet h3 { font-size: 1.375rem; font-weight: 800; line-height: 1.2; letter-spacing: -0.02em; }
+.code__regle { max-width: 24em; margin-bottom: 28px; color: var(--blanc); font-size: clamp(1.375rem, 1.1rem + 0.9vw, 1.875rem); font-weight: 800; line-height: 1.22; letter-spacing: -0.022em; text-wrap: pretty; }
+.code .liste { margin-top: 18px; }
+.code .liste > li:last-child { border-bottom: 0; }
+.code .liste__lien.liste__lien { --axe: calc(16px + 0.7rem); --taille: 14px; --ecart: 6px; padding-block: 16px; }
+.code .liste__titre { font-size: 1.0625rem; transition: color var(--survol); }
+.code .liste__texte { margin-top: 3px; color: var(--discret); font-size: 0.9063rem; line-height: 1.45; }
+@media (hover: hover) { .code .liste__lien:hover .liste__titre { color: var(--camp); } }
+@media (min-width: 1024px) {
+  .code { grid-template: 'tous illegal' auto 'tous suites' 1fr / minmax(0, 1.2fr) minmax(0, 1fr); }
+  .code__volet { --griffe: 150px; padding: 32px 36px 12px; }
+  .code__volet--tous { --griffe: 260px; grid-area: tous; }
+  .code__volet--tous h3 { margin-top: auto; }
+  .code__volet--tous .code__regle { margin-bottom: 40px; }
 }
 @media (min-width: 1024px) { .lectures__tete { grid-template-columns: minmax(0, 1fr) auto; align-items: end; } .lectures__tete h2 { max-width: 15em; } }
 

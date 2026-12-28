@@ -265,6 +265,7 @@
     .entete__cadre { gap: 12px; width: auto; margin-left: max(var(--marge), (100% - var(--largeur)) / 2); margin-right: 24px; }
     .onglets { display: flex; margin-left: -16px; }
     .entete:not(.entete--boutique) .onglet { padding: 0 clamp(20px, 4vw - 21px, 30px) 0 clamp(9px, 2.8vw - 20px, 16px); font-size: clamp(0.875rem, 1.2vw, 0.9375rem); }
+    .entete:not(.entete--boutique) .onglet[href="/boutique/"] { margin-left: clamp(16px, 2.4vw - 8px, 32px); }
     .entete__recherche { margin-right: 0; }
     :is(.entete__discord, .entete__admin) { display: inline-flex; }
     .entete__burger, .menu-mobile { display: none !important; }

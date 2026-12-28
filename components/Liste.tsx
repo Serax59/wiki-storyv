@@ -5,7 +5,7 @@ import { Visuel } from './Visuel';
 
 export type Ligne = { href: string; titre: ReactNode; texte?: ReactNode; meta?: ReactNode; numero?: number; photo?: string | null; camp?: Camp };
 
-type Props = { lignes: Ligne[]; niveau?: 'h2' | 'h3'; colonnes?: 1 | 2; className?: string };
+type Props = { lignes: Ligne[]; niveau?: 'h2' | 'h3' | 'h4'; colonnes?: 1 | 2; className?: string };
 
 export const Liste = ({ lignes, niveau: Titre = 'h3', colonnes = 1, className = '' }: Props) => (
   <ul className={`liste ${colonnes === 2 ? 'liste--deux' : ''} ${className}`.replace(/\s+/g, ' ').trim()}>

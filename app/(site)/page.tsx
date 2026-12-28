@@ -10,9 +10,9 @@ import { Visuel } from '@/components/Visuel';
 import { Commencer } from '@/components/accueil/Commencer';
 import { Heros } from '@/components/accueil/Heros';
 import { Manifeste } from '@/components/accueil/Manifeste';
+import { Reglement } from '@/components/accueil/Reglement';
 import { Roles } from '@/components/accueil/Roles';
 import { Voies } from '@/components/accueil/Voies';
-import { campDe } from '@/lib/camp';
 import { formatDate, getDocs } from '@/lib/content';
 import { DonneesStructurees, ORGANISATION, SITE_WEB } from '@/lib/seo';
 import { FAQ, metaPage, photoDe, SITE } from '@/lib/site';
@@ -33,7 +33,6 @@ const SuiteVers = ({ href, children }: { href: string; children: string }) => (
 
 export default function Accueil() {
   const [derniere, ...precedentes] = getDocs('actualites').slice(0, 3);
-  const chapitres = getDocs('wiki').filter((d) => d.href.startsWith(REGLEMENT) && d.href !== REGLEMENT);
 
   return (
     <>
@@ -56,10 +55,7 @@ export default function Accueil() {
             <SuiteVers href="/quiz/">Faire le quiz</SuiteVers>
           </div>
         </div>
-        <Liste
-          className="regles"
-          lignes={chapitres.map((d) => ({ href: d.href, titre: d.title, photo: photoDe(d), camp: campDe(d.href) }))}
-        />
+        <Reglement />
       </Section>
 
       <Section vague="a" titre="Les dernières nouvelles" action={<SuiteVers href="/actualites/">Voir toutes les actualités</SuiteVers>} className="nouvelles">
