@@ -21,7 +21,7 @@ const PARCOURS: { cle: string; nom: string; camp: Camp; etapes: Etape[] }[] = [
     nom: 'Groupe',
     camp: 'illegal',
     etapes: [
-      { titre: 'Monte ton projet', texte: 'Une histoire, au moins 4 membres et un territoire visé. Pas de groupe tout fait.', href: '/wiki/illegal/', lien: 'Découvrir l’illégal', objet: 'cagoule' },
+      { titre: 'Monte ton projet', texte: 'Une histoire, au moins 6 membres et un territoire visé. Pas de groupe tout fait.', href: '/wiki/illegal/', lien: 'Découvrir l’illégal', objet: 'cagoule' },
       { titre: 'Ouvre un ticket', texte: 'Dépose ton dossier sur le Discord\u00a0: le staff étudie chaque demande.', href: '/guides/tickets/', lien: 'Ouvrir un ticket', objet: 'telephone' },
       { titre: 'Fais tes preuves', texte: 'Une fois validé, ton groupe part de zéro et grandit par paliers.', href: '/wiki/reglement/gangs/', lien: 'Voir les paliers', objet: 'billets' },
     ],

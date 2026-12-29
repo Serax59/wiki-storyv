@@ -63,7 +63,7 @@ const ROLES: Role[] = [
     objet: 'cagoule',
     camp: 'illegal',
     phrase: 'Prépare ton coup, assume la suite.',
-    detail: 'Un groupe se crée sur dossier, à 4\u00a0membres minimum, et part de zéro.',
+    detail: 'Un groupe se crée sur dossier, à 6\u00a0membres minimum, et part de zéro.',
     href: '/wiki/illegal/',
     lien: 'Découvrir l’illégal',
   },
