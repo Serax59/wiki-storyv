@@ -18,7 +18,7 @@ Joue pour que la scène soit belle pour tout le monde, pas seulement pour toi. U
 
 ## Par où commencer
 
-1. **Tu arrives** : lis le [règlement général](/wiki/reglement/general/), les [règles RP](/wiki/reglement/rp/) et les [zones et lieux publics](/wiki/reglement/zones/).
+1. **Tu arrives** : lis les [règles de base](/wiki/reglement/general/), les [règles RP](/wiki/reglement/rp/) et les [zones et lieux publics](/wiki/reglement/zones/).
 2. **Tu choisis ta voie** : lis ensuite les pages de ton côté, illégal, entreprise ou service public.
 3. **Tu doutes en pleine scène** : choisis le plus fair-play, puis demande au staff après.
 

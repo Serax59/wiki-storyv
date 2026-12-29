@@ -576,7 +576,7 @@ export const SITUATIONS: Situation[] = [
     choix: ["Deux groupes contre un, jamais plus.", "Tu acceptes les deux, plus on est, mieux c'est.", "Tu acceptes les deux, à tour de rôle."],
     page: '/wiki/reglement/gangs/',
     ancre: 'alliances',
-    regle: "Deux groupes contre un : c'est le maximum.",
+    regle: "Deux contre un : c'est le maximum.",
     objet: 'radio',
   },
   {
@@ -640,7 +640,7 @@ export const SITUATIONS: Situation[] = [
     choix: ["Un patron ne peut pas avoir deux métiers.", "Tu acceptes, avec des horaires différents.", "Tu acceptes, si ton équipe est d'accord."],
     page: '/wiki/reglement/entreprises/',
     ancre: 'recruter-et-travailler',
-    regle: "Deux métiers : possible pour un employé. Pas pour un patron, un policier, un EMS ou un membre du gouvernement.",
+    regle: "Deux métiers : possible pour un employé, si ses deux patrons le savent et s'il reste actif des deux côtés. Pas pour un patron, un co-patron, un responsable, un policier, un EMS ou un membre du gouvernement.",
     objet: 'carte',
   },
   {

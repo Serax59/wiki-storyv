@@ -24,20 +24,23 @@ essentiel:
 - **Effectif** : guetteurs, chauffeur et complices dehors comptent dans le maximum.
 - **Redémarrage** : pas de braquage dans l'heure qui précède un redémarrage du serveur.
 - **Un seul coup** : un même lieu ne se braque pas deux fois de suite, et un groupe n'enchaîne pas plusieurs cibles dans la même soirée.
+- **Cible fermée** : elle ne peut pas être braquée pour l'instant ? Vous partez au bout de 5 minutes.
 
 ## Préparer son coup
 
-- **Assez de monde** : une bijouterie ou une banque se prend en équipe, avec de vraies armes. Pas seul avec un couteau.
-- **Véhicule crédible** : ni moto, ni quad, ni hélicoptère. Pas de supercar pour une supérette.
+- **Assez de monde** : deux braqueurs au moins pour une bijouterie, quatre pour une banque, avec de vraies armes. Une banque en demande deux longues au minimum.
+- **Véhicule crédible** : ni moto, ni quad, ni hélicoptère. Pas de supercar ni de voiture de la boutique pour une supérette.
 - **Pas de guet-apens** : appeler un taxi, un dépanneur ou un EMS pour le dépouiller est interdit.
 - **Chacun son coup** : on ne dépouille pas d'autres braqueurs, ni pendant leur braquage ni à la sortie.
+- **Une raison** : une dette, une vengeance, un gros projet. Un braquage n'est pas un distributeur de billets.
 
 ## Négociation
 
 - **Se parler** : les braqueurs doivent discuter avec le négociateur dès qu'il arrive.
-- **Demandes acceptables** : un passage libre au départ, un peu d'avance pour la fuite, des soins pour un blessé.
+- **Demandes permises** : un passage libre au départ, un peu d'avance pour la fuite, des soins pour un blessé.
 - **Demandes refusées** : des sommes énormes, un hélicoptère, des conditions qui rendent toute poursuite impossible.
 - **Assaut** : la police ne le lance que si un otage est en danger immédiat, si les braqueurs refusent tout dialogue, ou s'ils tirent les premiers.
+- **Police dehors** : hors assaut, elle n'entre pas dans la banque. La poursuite commence à la sortie.
 
 ## Otages
 
@@ -46,8 +49,15 @@ essentiel:
 - **Nombre** : un otage pour une supérette, deux pour une bijouterie, quatre pour une banque, au maximum.
 - **Durée** : un otage attend 15 minutes au maximum avant le braquage, et une heure en tout.
 - **Son rôle** : l'otage coopère et joue la peur. L'exécuter sans raison est un freekill.
+- **Otage sans peur** : s'il provoque une arme pointée, il peut être touché. Le tireur assume : police, prison et saisie.
 
 ## Après le braquage
 
 - **Fuite** : elle se joue, sans déconnexion ni garage « magique ». Les règles sont dans [Courses-poursuites](/wiki/reglement/poursuites/).
 - **Arrestation** : la scène continue au commissariat.
+
+## Ce qu'on ne braque pas
+
+- **Commerçant** : on ne l'enlève pas pendant son service, sauf pour braquer sa propre boutique.
+- **Services publics** : hôpital, dépanneurs et police ne se braquent pas pour des soins, des réparations ou des armes.
+- **Convoi de police** : l'attaquer est réservé aux groupes validés.

@@ -18,6 +18,9 @@ essentiel:
 - **À deux** : deux secouristes au maximum par intervention, pour que les autres restent disponibles.
 - **Jouer le soin** : un examen, un diagnostic, puis les gestes. Une réanimation prend au moins 2 minutes.
 - **Ensuite** : 15 minutes de repos, et l'hôpital si la blessure est grave.
+- **Garde** : à l'hôpital, deux soignants et un responsable suffisent. Les autres patrouillent.
+- **Suivi** : après une blessure grave, prévois un rendez-vous, du repos et un arrêt de travail si besoin.
+- **Addiction** : elle se soigne en plusieurs rendez-vous, comme une vraie histoire.
 
 Exemple, devant un blessé par balle :
 
@@ -29,9 +32,11 @@ Exemple, devant un blessé par balle :
 - **Secret médical** : rien ne sort sans le mandat d'un juge.
 - **Aucun camp** : pas d'arme illégale, pas de coup de main à un groupe, pas d'info sur une fusillade.
 - **Corruption** : seulement sur dossier accepté par le staff.
+- **Arme personnelle** : une arme légale est tolérée avec un permis. Une arme illégale, jamais, même dans ton coffre.
 
 ## Face à un EMS
 
 - **Le laisser travailler** : on ne le bloque pas, on ne le menace pas, on ne le dépouille pas.
 - **Otage** : un EMS en service ne peut jamais l'être.
 - **Coopérer** : [blessé](/wiki/reglement/mort-rp/), tu réponds et tu suis ses consignes.
+- **À l'hôpital** : c'est l'EMS qui décide. Tout le monde l'écoute, police comprise.

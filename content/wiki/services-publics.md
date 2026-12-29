@@ -22,7 +22,7 @@ Chaque métier a ses règles : [police](/wiki/reglement/police/), [EMS](/wiki/re
 
 ## Rejoindre un service
 
-Les services qui recrutent publient leurs annonces dans le salon Offres-Emploi du Discord : c'est là que tu postules.
+Les services qui recrutent publient leurs annonces dans le salon Offres-Emploi du Discord : c'est là que tu postules. Il faut avoir **16 ans minimum**.
 
 [Voir les offres d'emploi](https://discord.gg/TZwAuqecZ5)
 

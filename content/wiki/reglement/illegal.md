@@ -24,27 +24,28 @@ L'illégal crée de la tension et de belles scènes pour tout le monde : crimine
 
 - **Cohérence** : une tenue qui va avec ton personnage ou ton groupe.
 - **Gilet pare-balles** : pas de faux gilet pour le style. S'il se voit, c'est que tu en portes un vrai.
-- **Masque** : il sert le temps d'une action. Être masqué en ville sans raison t'expose à un contrôle de police, et les abus sont sanctionnés.
+- **Masque** : il sert le temps d'une action, pas pour faire ses courses, réparer sa voiture ou se promener. Être masqué en ville sans raison t'expose à un contrôle de police, et les abus sont sanctionnés.
 
 ## Armes
 
 - **Sur soi** : deux armes maximum, une arme lourde ou automatique et une arme de poing.
 - **Munitions** : trois chargeurs maximum par arme.
 - **Fusils d'assaut** : trois au maximum par groupe sur une même scène.
-- **Armes blanches courantes** : batte, couteau, clé ou pied de biche sont tolérés tant qu'ils ne servent pas.
+- **Armes blanches** : batte, couteau, clé ou pied de biche sont tolérés tant qu'ils ne servent pas.
 - **Saisie** : machette, hache, matraque et armes de guerre sont saisissables même sans usage.
 
 ## Retenir quelqu'un
 
 - **Une raison** : une dette, une trahison, une information. On n'enlève pas un passant pour s'occuper.
 - **De la compagnie** : quelqu'un reste avec la personne retenue et la fait jouer.
-- **Durée** : 30 minutes au maximum, une heure si l'histoire le demande vraiment.
+- **Durée** : 30 minutes au maximum, une heure si l'histoire le demande vraiment. Un otage de braquage suit [ses propres règles](/wiki/reglement/braquages/).
 - **Coffre de voiture** : on n'y abandonne jamais un joueur, menotté, inconscient ou mort.
 - **Policier enlevé** : une seule demande, une seule négociation.
+- **Laisser une issue** : chacun fait un pas vers l'autre. Si personne ne cède rien, la scène est morte.
 
 ## Entre criminels
 
 - **Des mots d'abord** : un avertissement clair passe toujours avant les armes.
-- **Amendes** : une somme raisonnable, payée à un rendez-vous. Elle règle une histoire, elle ne ruine pas un joueur.
+- **Amendes** : une somme raisonnable, payée à un rendez-vous. 50 000 $ au maximum, et une raison grave à partir de 25 000 $. Elle règle une histoire, elle ne ruine pas un joueur.
 - **Périmètre de police** : on n'y entre pas en force. Une fois quelqu'un au commissariat, sa libération ne se négocie plus.
 - **Personnes calmes** : on ne tire pas sur quelqu'un qui ne menace personne.

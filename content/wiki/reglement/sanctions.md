@@ -26,6 +26,8 @@ essentiel:
 - **Sur des faits** : logs du serveur, vidéos, témoignages.
 - **Récidive** : refaire la même erreur alourdit toujours la sanction.
 - **Bonne foi** : reconnaître son erreur tout de suite compte aussi.
+- **Compte prêté** : un proche l'a fait bannir ? Le ban reste.
+- **Biens mal acquis** : arnaque ou triche pendant une mission, tout est retiré. Dans un cas grave, le personnage est effacé.
 
 ## Contester une sanction
 

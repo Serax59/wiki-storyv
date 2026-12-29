@@ -51,4 +51,20 @@ En jeu, ton personnage ne connaît ni les touches, ni le serveur, ni le règleme
 | « C'est quoi ton ID ? » | « Comment tu t'appelles ? » |
 | « J'ai plus de vie. » | « Je perds beaucoup de sang. » |
 | « Le serveur redémarre. » | « Une tempête arrive, je rentre. » |
+| « On est un gang officiel. » | « Ce quartier est à nous. » |
+| « Qui lead ? » | « Qui commande ici ? » |
+| « T'as drop quoi ? » | « Tu as trouvé quoi sur lui ? » |
+| « On a win le 8v8. » | « On s'en est sortis de justesse. » |
 | « T'as fait du powergaming. » | Rien : finis la scène, puis ouvre un ticket. |
+
+## Présenter son groupe
+
+Ta réputation suit ton palier. Avant d'être reconnu, reste modeste.
+
+| Où tu en es | Ce que tu peux dire |
+|---|---|
+| **Seul** | « Je travaille pour moi. » |
+| **Entre amis** | « On est une petite équipe. » |
+| **Projet** | « On monte quelque chose dans le coin. » |
+| **Gang ou organisation** | Ton nom et ton quartier. |
+| **Cartel ou syndicat** | Ton nom suffit : la ville le connaît. |
