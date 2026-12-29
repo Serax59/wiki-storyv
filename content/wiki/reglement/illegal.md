@@ -15,7 +15,7 @@ L'illégal crée de la tension et de belles scènes pour tout le monde : crimine
 
 ## Groupes et effectifs
 
-- **Validation** : tout gang, organisation ou mafia doit être validé par le staff (dossier en ticket **Entreprise / Gang**) avant de revendiquer un statut ou un territoire.
+- **Validation** : tout gang, organisation ou mafia doit être validé par le staff (dossier en ticket **Gang/Organisation**) avant de revendiquer un statut ou un territoire.
 - **Effectif** : 8 personnes maximum par groupe sur une même scène armée.
 - **Renforts** : pas d'alliance de circonstance pour dépasser cette limite pendant une fusillade.
 - **Couleurs** : un groupe officiel porte ses couleurs ou ses signes distinctifs pendant ses actions.
