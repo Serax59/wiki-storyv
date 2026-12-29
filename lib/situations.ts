@@ -412,7 +412,7 @@ export const SITUATIONS: Situation[] = [
     objet: 'cles',
   },
   {
-    situation: "Ton groupe débute au statut Projet. Combien de membres au maximum ?",
+    situation: "Ton groupe débute au statut Projet. Combien de membres au minimum ?",
     choix: ["6", "10", "12"],
     page: '/wiki/reglement/gangs/',
     ancre: 'les-paliers',

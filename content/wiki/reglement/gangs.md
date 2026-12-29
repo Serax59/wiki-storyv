@@ -14,7 +14,7 @@ essentiel:
 
 La force d'un groupe se mesure à la qualité de son RP, pas au nombre d'armes dans son coffre.
 
-| Statut | C'est quoi | Membres max |
+| Statut | C'est quoi | Membres min |
 |---|---|---|
 | **Projet** | Groupe qui fait ses preuves dans la rue. Pas de territoire officiel. | 6 |
 | **Gang / organisation** | Groupe reconnu avec une histoire validée et un quartier. | 10 |
