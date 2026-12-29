@@ -51,7 +51,7 @@
     "l": 891,
     "h": 739,
     "largeurs": [320, 640, 891],
-    "camps": ["vert", "orange", "rose"]
+    "camps": ["vert", "orange", "rose", "rouge"]
   },
   "contrat": {
     "l": 713,
@@ -111,7 +111,7 @@
     "l": 891,
     "h": 515,
     "largeurs": [320, 640, 891],
-    "camps": ["vert", "rouge", "rose"]
+    "camps": ["vert", "rouge", "rose", "bleu"]
   },
   "micro": {
     "l": 525,
@@ -147,7 +147,7 @@
     "l": 435,
     "h": 970,
     "largeurs": [144, 287, 431],
-    "camps": ["vert", "jaune", "rose"]
+    "camps": ["vert", "jaune", "rose", "rouge"]
   },
   "stetho": {
     "l": 617,

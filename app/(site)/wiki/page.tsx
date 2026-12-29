@@ -1,15 +1,16 @@
 import { Bouton } from '@/components/Bouton';
 import { Banniere } from '@/components/Banniere';
 import { Lien } from '@/components/Lien';
+import { Vague } from '@/components/Vague';
 import { Visuel } from '@/components/Visuel';
 import { ChampRecherche, Explorer, Pages } from '@/components/wiki/Explorer';
 import { Monde } from '@/components/wiki/Monde';
 import { ancreDe } from '@/lib/ancre';
 import { campDe } from '@/lib/camp';
 import { getDocs, toEntry, type Doc } from '@/lib/content';
-import { typographie } from '@/lib/rendu';
 import { DonneesStructurees, filAriane } from '@/lib/seo';
 import { FAQ, metaPage, photoDe } from '@/lib/site';
+import { getVolets } from '@/lib/volets';
 import './hub.css';
 
 export const metadata = metaPage({
@@ -19,11 +20,6 @@ export const metadata = metaPage({
 });
 
 const FIL = [{ href: '/', label: 'Accueil' }, { label: 'Wiki' }];
-
-const REGLEMENT = '/wiki/reglement/';
-const MONDES = ['Légal', 'Illégal', 'Services publics'];
-
-const premierePhrase = (texte: string) => typographie(/^.*?[.!?](?=\s|$)/.exec(texte)?.[0] ?? texte);
 
 const Depart = ({ pages }: { pages: Doc[] }) => (
   <section className="depart" aria-labelledby="titre-depart">
@@ -47,56 +43,43 @@ const Depart = ({ pages }: { pages: Doc[] }) => (
   </section>
 );
 
-const Reglement = ({ pages }: { pages: Doc[] }) => {
-  const accueil = pages.find(({ href }) => href === REGLEMENT);
-  const regle = accueil?.sections[0];
-  return (
-    <section className="reglement" aria-labelledby="titre-reglement">
+const Reglement = ({ pages }: { pages: Doc[] }) => (
+  <section className="catalogue" aria-labelledby="titre-reglement">
+    <Vague ton="couche" className="catalogue__vague" />
+    <div className="cadre reglement">
       <div className="reglement__tete">
         <h2 id="titre-reglement">Règlement</h2>
-        {accueil && regle && (
-          <>
-            <p>{premierePhrase(regle.text)}</p>
-            <div className="reglement__liens">
-              <Bouton href={accueil.href}>Lire le règlement</Bouton>
-              <Bouton variante="secondaire" href="/historique/" icone="clock">
-                Voir les dernières modifications
-              </Bouton>
-            </div>
-          </>
-        )}
+        <p>Une scène perdue mais bien jouée vaut mieux qu’une victoire gagnée en trichant.</p>
+        <div className="reglement__liens">
+          <Bouton href="/wiki/reglement/#en-bref">L’essentiel en 3 minutes</Bouton>
+          <Bouton variante="secondaire" href="/historique/" icone="clock">
+            Dernières modifications
+          </Bouton>
+        </div>
       </div>
-      <ol className="chapitres">
-        {pages
-          .filter((page) => page !== accueil)
-          .map((page, i) => {
-            const camp = campDe(page.href);
-            return (
-              <li key={page.href} data-camp={camp}>
-                <Lien className="chapitres__lien" href={page.href}>
-                  <span className="chapitres__numero">{i + 1}</span>
-                  <span className="entailles" aria-hidden="true" />
-                  <div>
-                    <h3>{page.title}</h3>
-                    <p>{page.description}</p>
-                  </div>
-                  <span className="chapitres__objet">
-                    <Visuel nom={photoDe(page)} camp={camp} sizes="170px" />
-                  </span>
-                </Lien>
-              </li>
-            );
-          })}
-      </ol>
-    </section>
-  );
-};
+      <ul className="chapitres">
+        {pages.map((page) => (
+          <li key={page.href}>
+            <Lien className="chapitres__lien" href={page.href}>
+              <span className="chapitres__objet">
+                <Visuel nom={photoDe(page)} camp={campDe(page.href)} sizes="84px" />
+              </span>
+              <div>
+                <h3>{page.card}</h3>
+                <p>{page.description}</p>
+              </div>
+            </Lien>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+);
 
 export default function Wiki() {
   const pages = getDocs('wiki');
   const premieres = pages.filter((d) => d.starter).sort((a, b) => a.starter! - b.starter!);
-  const de = (nom: string) => pages.filter((d) => d.category === nom);
-  const reglement = de('Règlement');
+  const [communes, ...mondes] = getVolets();
 
   return (
     <Explorer
@@ -118,11 +101,16 @@ export default function Wiki() {
       <div className="cadre portail">
         <ChampRecherche />
       </div>
-      <Pages
-        depart={<Depart pages={premieres} />}
-        reglement={{ nom: 'Règlement', nombre: reglement.length, contenu: <Reglement pages={reglement} /> }}
-        mondes={MONDES.map((nom) => ({ nom, nombre: de(nom).length, contenu: <Monde pages={de(nom)} /> }))}
-      />
+      <Pages>
+        <Depart pages={premieres} />
+        <Reglement pages={communes!.pages.slice(1)} />
+        <div className="mondes">
+          <Vague ton="couche" className="mondes__vague" />
+          {mondes.map((volet) => (
+            <Monde key={volet.titre} pages={volet.pages} />
+          ))}
+        </div>
+      </Pages>
     </Explorer>
   );
 }

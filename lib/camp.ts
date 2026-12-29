@@ -13,8 +13,9 @@ export const TEINTES: Record<Camp, string> = {
 };
 
 const ZONES: [RegExp, Camp][] = [
-  [/^\/wiki\/(?:reglement\/)?illegal\/|^\/wiki\/reglement\/(?:braquages|gangs)\//, 'illegal'],
-  [/^\/wiki\/(?:services-publics|reglement\/lois-justice)\//, 'services'],
+  [/^\/wiki\/(?:reglement\/)?illegal\/|^\/wiki\/reglement\/(?:braquages|gangs|poursuites|fusillades|trafics)\//, 'illegal'],
+  [/^\/wiki\/(?:services-publics|reglement\/(?:lois-justice|police))\//, 'services'],
+  [/^\/wiki\/reglement\/ems\//, 'secours'],
   [/^\/guides\//, 'guides'],
   [/^\/actualites\//, 'actualites'],
   [/^\/(?:recrutements|staff)\//, 'staff'],

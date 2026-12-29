@@ -80,7 +80,7 @@
   :is([data-camp='services'], html:has(main > [data-camp='services'])) { --camp: var(--services); --camp-rvb: 66 156 255; --dos: #1e232a; }
   :is([data-camp='guides'], html:has(main > [data-camp='guides'])) { --camp: var(--guides); --camp-rvb: 255 200 56; --dos: #25231a; }
   :is([data-camp='actualites'], html:has(main > [data-camp='actualites'])) { --camp: var(--actualites); --camp-rvb: 255 138 60; --dos: #28211c; }
-  :is([data-camp='staff'], [data-camp='secours'], html:has(main > [data-camp='staff'])) { --camp: var(--staff); --camp-rvb: 51 214 194; --dos: #1b2423; }
+  :is([data-camp='staff'], [data-camp='secours'], html:has(main > :is([data-camp='staff'], [data-camp='secours']))) { --camp: var(--staff); --camp-rvb: 51 214 194; --dos: #1b2423; }
   :is([data-camp='faq'], html:has(main > [data-camp='faq'])) { --camp: var(--faq); --camp-rvb: 169 139 255; --dos: #22212a; }
   :is([data-camp='quiz'], html:has(main > [data-camp='quiz'])) { --camp: var(--quiz); --camp-rvb: 255 111 168; --dos: #282024; }
 
@@ -137,9 +137,9 @@
 
   .entailles, .barre { display: block; flex: none; width: 1.375rem; aspect-ratio: 442 / 356; background: var(--camp); mask: url('./images/entailles.svg') center / contain no-repeat; }
   .barre { width: 2.5rem; }
-  :is(.menu__lien, .liste__lien, .chapitres__lien, .filtres button, .sommaire__liste a, .trouvaille, .roles__noms label, .griffable) > .entailles { position: absolute; top: var(--axe, 50%); left: var(--texte, 0px); width: var(--taille, 22px); aspect-ratio: 26 / 24; mask-image: url('./images/griffe.svg'); translate: calc(-100% - var(--ecart, 9px)) -50%; clip-path: polygon(0 0, 0 0, 0 0); transition: clip-path 300ms var(--courbe); pointer-events: none; }
-  :is(.menu__lien, .sommaire__liste a)[aria-current] > .entailles, .menu__lien:is(:hover, :focus-visible) > .entailles, .filtres button:is(:hover, [aria-pressed='true']) > .entailles, .trouvaille[aria-selected='true'] > .entailles, .roles__noms label:has(:checked) > .entailles, :is(.liste__lien, .chapitres__lien):focus-visible > .entailles { clip-path: polygon(0 0, 200% 0, 0 200%); }
-  @media (hover: hover) { :is(.liste__lien, .chapitres__lien, .sommaire__liste a):hover > .entailles, a:hover .griffable > .entailles { clip-path: polygon(0 0, 200% 0, 0 200%); } }
+  :is(.menu__lien, .liste__lien, .filtres button, .sommaire__liste a, .trouvaille, .roles__noms label, .griffable) > .entailles { position: absolute; top: var(--axe, 50%); left: var(--texte, 0px); width: var(--taille, 22px); aspect-ratio: 26 / 24; mask-image: url('./images/griffe.svg'); translate: calc(-100% - var(--ecart, 9px)) -50%; clip-path: polygon(0 0, 0 0, 0 0); transition: clip-path 300ms var(--courbe); pointer-events: none; }
+  :is(.menu__lien, .sommaire__liste a)[aria-current] > .entailles, .menu__lien:is(:hover, :focus-visible) > .entailles, .filtres button:is(:hover, [aria-pressed='true']) > .entailles, .trouvaille[aria-selected='true'] > .entailles, .roles__noms label:has(:checked) > .entailles, .liste__lien:focus-visible > .entailles { clip-path: polygon(0 0, 200% 0, 0 200%); }
+  @media (hover: hover) { :is(.liste__lien, .sommaire__liste a):hover > .entailles, a:hover .griffable > .entailles { clip-path: polygon(0 0, 200% 0, 0 200%); } }
   .griffable { --axe: 0.55em; --taille: min(0.62em, var(--place, 24px)); --ecart: 10px; position: relative; }
   a:focus-visible .griffable > .entailles { clip-path: polygon(0 0, 200% 0, 0 200%); }
   .section__tete .entailles { width: clamp(2.25rem, 1.8rem + 1.4vw, 3.25rem); margin-bottom: 1.25rem; }
@@ -445,7 +445,7 @@
   .pied { --vague: clamp(28px, 4.2vw, 72px); position: relative; flex: none; margin-top: calc(var(--vague) * 0.9); padding-block: 14px 18px; background: var(--couche); font-size: 0.9688rem; }
   .pied > .vague { position: absolute; bottom: calc(100% - 1px); left: 0; height: round(calc(var(--vague) * 0.9), 1px); }
   .section--alterne:is(main > :last-child, main > [data-camp] > :last-child) { padding-bottom: calc(var(--espace-section) + var(--vague) * 0.7); }
-  main:has(> .section--alterne:last-child, > [data-camp] > .section--alterne:last-child, > .catalogue:last-child) + .pied { margin-top: 0; background: var(--noir);
+  main:has(> .section--alterne:last-child, > [data-camp] > .section--alterne:last-child) + .pied { margin-top: 0; background: var(--noir);
     & .vague__face { fill: var(--noir); }
   }
   .pied__plan { display: grid; gap: 14px; }

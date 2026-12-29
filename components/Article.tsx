@@ -16,7 +16,8 @@ import { CopierLien } from './wiki/CopierLien';
 import { Sommaire, SommaireRepliable } from './wiki/Sommaire';
 import '@/app/(site)/wiki/wiki.css';
 
-type Props = { doc: Doc; fil: Etape[]; precedent?: Doc; suivant?: Doc; aussi?: Doc[]; children?: ReactNode };
+type Partie = { id: string; title: string; contenu: ReactNode };
+type Props = { doc: Doc; fil: Etape[]; precedent?: Doc; suivant?: Doc; aussi?: Doc[]; annexe?: Partie; plan?: ReactNode };
 
 const Voisins = ({ precedent, suivant }: Pick<Props, 'precedent' | 'suivant'>) => (
   <nav className="voisins" aria-label="Autres chapitres">
@@ -48,8 +49,12 @@ const Voisins = ({ precedent, suivant }: Pick<Props, 'precedent' | 'suivant'>) =
   </nav>
 );
 
-export const Article = ({ doc, fil, precedent, suivant, aussi = [], children }: Props) => {
-  const ancres = doc.sections.map(({ id, title }) => ({ id, title }));
+export const Article = ({ doc, fil, precedent, suivant, aussi = [], annexe, plan }: Props) => {
+  const parties: Partie[] = [
+    ...doc.sections.map(({ id, title, html }) => ({ id, title, contenu: <div className="prose" dangerouslySetInnerHTML={{ __html: html }} /> })),
+    ...(annexe ? [annexe] : []),
+  ];
+  const ancres = parties.map(({ id, title }) => ({ id, title }));
   const sommaire = ancres.length > 1;
   const [version] = historiqueDe(doc.href);
   const moment = version && momentDe(version.date);
@@ -89,8 +94,7 @@ export const Article = ({ doc, fil, precedent, suivant, aussi = [], children }: 
             </div>
           )}
           {doc.intro && <div className="prose" dangerouslySetInnerHTML={{ __html: doc.intro }} />}
-          {children}
-          {doc.sections.map(({ id, title, html }, i) => (
+          {parties.map(({ id, title, contenu }, i) => (
             <section key={id} id={id} className="chapitre" aria-labelledby={`titre-${id}`}>
               <div className="chapitre__tete">
                 <span className="chapitre__numero" aria-hidden="true">
@@ -99,7 +103,7 @@ export const Article = ({ doc, fil, precedent, suivant, aussi = [], children }: 
                 <h2 id={`titre-${id}`}>{title}</h2>
                 <CopierLien ancre={id} titre={title} />
               </div>
-              <div className="prose" dangerouslySetInnerHTML={{ __html: html }} />
+              {contenu}
             </section>
           ))}
         </div>
@@ -118,6 +122,7 @@ export const Article = ({ doc, fil, precedent, suivant, aussi = [], children }: 
           </div>
         </aside>
         {(precedent || suivant) && <Voisins precedent={precedent} suivant={suivant} />}
+        {plan}
         {aussi.length > 0 && (
           <aside className="aussi" aria-labelledby="titre-aussi">
             <h2 id="titre-aussi">À lire aussi</h2>

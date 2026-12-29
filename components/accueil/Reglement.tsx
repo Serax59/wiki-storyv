@@ -12,7 +12,7 @@ const VOLETS: Volet[] = [
     camp: 'vert',
     chapitres: {
       general: 'Respect, comptes, triche et micro',
-      rp: 'Fear RP, Pain RP, mort et zones safe',
+      rp: 'Fear RP, Pain RP et metagaming',
       lexique: 'Tous les mots du RP à connaître',
       discord: 'Salons, vocaux et créateurs de contenu',
     },
@@ -22,9 +22,9 @@ const VOLETS: Volet[] = [
     titre: 'Côté illégal',
     camp: 'illegal',
     chapitres: {
-      illegal: 'Groupes, tenue et armes',
+      illegal: 'Groupes, armes et enlèvements',
       braquages: 'Conditions, négociation et otages',
-      gangs: 'Paliers, quartiers et guerres',
+      gangs: 'Paliers, quartiers, alliances et guerres',
     },
   },
   {

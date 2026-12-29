@@ -74,6 +74,10 @@ const SYNONYMS = new Map(
     cellule: 'prison',
     deban: 'unban',
     debuter: 'commencer',
+    vol: 'voler voleur',
+    fusillade: 'gunfight',
+    enlevement: 'kidnapping kidnapper',
+    renvoyer: 'virer licencier',
   }).flatMap(([written, typed]) => typed.split(' ').map((word) => [word, written.split(' ').map((plain) => toWord(plain))] as const)),
 );
 

@@ -28,9 +28,7 @@ export const Monde = ({ pages }: { pages: Doc[] }) => {
           <ul className="monde__acces">
             {acces.map(({ href, titre }) => (
               <li key={href}>
-                <Lien className="lien" href={href}>
-                  {titre}
-                </Lien>
+                <Lien href={href}>{titre}</Lien>
               </li>
             ))}
           </ul>

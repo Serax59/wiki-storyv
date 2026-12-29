@@ -83,11 +83,48 @@ function text(this: Renderer, token: Tokens.Text | Tokens.Escape) {
   return 'tokens' in token && token.tokens ? this.parser.parseInline(token.tokens) : echapper(token.text);
 }
 
-const pourSite = (libelle: string): RendererObject => {
+const icone = (trace: string) =>
+  `<svg class="icone" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="${trace}"/></svg>`;
+
+const EXEMPLES: [RegExp, string, string][] = [
+  [/^interdit\s*:?$/i, 'non', icone('M18 6 6 18M6 6l12 12')],
+  [/^bien joué\s*:?$/i, 'oui', icone('M20 6 9 17l-5-5')],
+];
+
+const lireLigne = (ligne: Tokens.ListItem) => {
+  const [premier, ...blocs] = ligne.tokens;
+  const mots = premier && (premier.type === 'text' || premier.type === 'paragraph') ? (premier.tokens ?? []) : [];
+  const debut = mots[0]?.type === 'strong' ? (mots[0] as Tokens.Strong) : undefined;
+  const nom = debut && (/:\s*$/.test(debut.text) || /^\s*:/.test(mots[1]?.raw ?? '')) ? debut : undefined;
+  return { nom, suite: nom ? mots.slice(1) : mots, blocs: mots.length ? blocs : ligne.tokens, exemple: nom && EXEMPLES.find(([mot]) => mot.test(nom.text.trim())) };
+};
+
+const NUMERO = /<a class="regle__numero"[^>]*>[^<]*<\/a>/g;
+export const sansNumeros = (html: string) => html.replace(NUMERO, '');
+
+const pourSite = (libelle: string, chapitre?: number): RendererObject => {
   let tableaux = 0;
+  let regles = 0;
   return {
     html,
     text,
+    list({ ordered, items }) {
+      if (ordered) return false;
+      const lignes = items.map(lireLigne);
+      if (lignes.every(({ exemple }) => exemple)) {
+        const rendues = lignes.map(({ nom, suite, blocs, exemple }) => `<li class="exemple exemple--${exemple![1]}">${exemple![2]}<div><strong>${this.parser.parseInline(nom!.tokens)}</strong> <span>${this.parser.parseInline(suite).trim()}</span>${this.parser.parse(blocs)}</div></li>`);
+        return `<ul class="exemples">${rendues.join('')}</ul>`;
+      }
+      if (chapitre === undefined) return false;
+      const rendues = lignes.map(({ nom, suite, blocs }) => {
+        regles += 1;
+        const numero = `${chapitre}.${regles}`;
+        const [, lien = '', texte = ''] = /^(\s*:\s*)?([\s\S]*)$/.exec(this.parser.parseInline(suite))!;
+        const titre = nom ? `<strong class="regle__nom">${this.parser.parseInline(nom.tokens)}</strong>${lien && '<span class="regle__lien"> : </span>'}` : '';
+        return `<li class="regle" id="${numero}"><a class="regle__numero" href="#${numero}" aria-label="Règle ${numero}, copier le lien">${numero}</a>${titre}<div class="regle__texte">${texte}${this.parser.parse(blocs)}</div></li>`;
+      });
+      return `<ul class="regles">${rendues.join('')}</ul>`;
+    },
     link({ href, tokens }) {
       const contenu = this.parser.parseInline(tokens);
       if (LIEN_INTERNE.test(href)) return `<a href="${href.startsWith('/') ? BASE_PATH : ''}${echapper(href)}">${contenu}</a>`;
@@ -128,7 +165,7 @@ const rendre = (markdown: string, renderer: RendererObject) => {
   }
 };
 
-export const rendreSite = (markdown: string, libelle: string) => rendre(markdown, pourSite(libelle));
+export const rendreSite = (markdown: string, libelle: string, chapitre?: number) => rendre(markdown, pourSite(libelle, chapitre));
 export const rendreEditeur = (markdown: string) => rendre(markdown, pourEditeur);
 export const titreBrut = (markdown: string) => {
   try {

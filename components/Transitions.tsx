@@ -31,6 +31,15 @@ export const Transitions = () => {
   }, [chemin]);
 
   useEffect(() => {
+    const etatDePage = history.state;
+    const garderEtat = () => {
+      if (!history.state) history.replaceState(etatDePage, '');
+    };
+    window.addEventListener('hashchange', garderEtat);
+    return () => window.removeEventListener('hashchange', garderEtat);
+  }, [chemin]);
+
+  useEffect(() => {
     const minuteur = setTimeout(() => {
       document.querySelectorAll<HTMLAnchorElement>('.entete a[href]').forEach((lien) => lienInterne(lien) && router.prefetch(lien.pathname));
     }, ATTENTE_MENU);

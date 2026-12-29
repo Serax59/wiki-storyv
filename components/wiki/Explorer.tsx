@@ -1,6 +1,6 @@
 'use client';
 
-import { createContext, Fragment, useContext, useDeferredValue, useEffect, useMemo, useRef, useState, type ReactNode, type RefObject } from 'react';
+import { createContext, useContext, useDeferredValue, useEffect, useMemo, useRef, useState, type ReactNode, type RefObject } from 'react';
 import { campDe } from '@/lib/camp';
 import { searchEntries, snippet, type SearchEntry } from '@/lib/search';
 import { search, x } from '../icones/traces';
@@ -8,13 +8,10 @@ import { Lien } from '../Lien';
 import { viser } from '../recherche/Repere';
 import { soigner } from '../recherche/soigner';
 import { Trace } from '../Trace';
-import { Vague } from '../Vague';
 
 const FREQUENTES = ['Braquage', 'Otage', 'Sanction', 'Ticket', 'Permis', 'Gang'];
-const TOUT = 'Tout';
 
 type Recherche = { requete: string; cherchee: string; enRecherche: boolean; entrees: SearchEntry[]; chercher: (valeur: string) => void; champ: RefObject<HTMLInputElement | null> };
-type Rubrique = { nom: string; nombre: number; contenu: ReactNode };
 
 const Contexte = createContext<Recherche | null>(null);
 
@@ -124,14 +121,8 @@ const Resultats = ({ resultats, requete }: { resultats: SearchEntry[]; requete: 
     </p>
   );
 
-export const Pages = ({ depart, reglement, mondes }: { depart: ReactNode; reglement: Rubrique; mondes: Rubrique[] }) => {
+export const Pages = ({ children }: { children: ReactNode }) => {
   const { enRecherche, entrees, cherchee } = useRecherche();
-  const [filtre, setFiltre] = useState(TOUT);
-  const filtreAffiche = useDeferredValue(filtre);
-  const rubriques = [reglement, ...mondes].filter(({ nombre }) => nombre > 0);
-  const total = rubriques.reduce((somme, { nombre }) => somme + nombre, 0);
-  const visibles = mondes.filter(({ nom, nombre }) => nombre > 0 && (filtreAffiche === TOUT || filtreAffiche === nom));
-
   const resultats = useMemo(() => (enRecherche ? searchEntries(entrees, cherchee) : []), [enRecherche, entrees, cherchee]);
   const bilan = resultats.length ? `${resultats.length} résultat${resultats.length > 1 ? 's' : ''}` : 'Aucun résultat';
 
@@ -143,33 +134,7 @@ export const Pages = ({ depart, reglement, mondes }: { depart: ReactNode; reglem
         </p>
         {enRecherche && <Resultats resultats={resultats} requete={cherchee} />}
       </div>
-      {!enRecherche && (
-        <>
-          {depart}
-          <section className="catalogue" aria-label="Toutes les pages">
-            <Vague ton="couche" className="catalogue__vague" />
-            <div className="cadre">
-              <div className="filtres" role="group" aria-label="Filtrer par catégorie">
-                {[{ nom: TOUT, nombre: total }, ...rubriques].map(({ nom, nombre }) => (
-                  <button key={nom} type="button" aria-pressed={filtre === nom} onClick={() => setFiltre(nom)}>
-                    {nom} <small>{nombre}</small>
-                    <span className="entailles" aria-hidden="true" />
-                  </button>
-                ))}
-              </div>
-              {(filtreAffiche === TOUT || filtreAffiche === reglement.nom) && reglement.contenu}
-            </div>
-          </section>
-          {visibles.length > 0 && (
-            <div className={`mondes ${visibles.length > 2 ? 'mondes--face' : ''}`.trim()}>
-              <Vague ton="couche" className="mondes__vague" />
-              {visibles.map(({ nom, contenu }) => (
-                <Fragment key={nom}>{contenu}</Fragment>
-              ))}
-            </div>
-          )}
-        </>
-      )}
+      {!enRecherche && children}
     </>
   );
 };

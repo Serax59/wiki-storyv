@@ -2,7 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { load } from 'js-yaml';
 import { ancreDe } from './ancre';
-import { rendreSite, texteBrut, titreBrut, typographie, typographieHtml } from './rendu';
+import { rendreSite, sansNumeros, texteBrut, titreBrut, typographie, typographieHtml } from './rendu';
 
 const ROOT = path.join(process.cwd(), 'content');
 const HEADER = /^\ufeff?---[ \t]*\r?\n(?:([\s\S]*?)\r?\n)?---[ \t]*(?:\r?\n|$)/;
@@ -71,7 +71,7 @@ const readPage = (file: string) => {
 
 const tableauEnPhrases = (html: string) => html.replace(/([.!?]?)((?:<\/\w+>)*)<\/t[hd]>(<\/tr>)?/g, (_, fin, balises, ligne) => `${fin || (ligne ? '.' : ',')}${balises} `);
 
-const splitSections = (body: string, title: string) => {
+const splitSections = (body: string, title: string, numerotee: boolean) => {
   const parts = body.split(/^## +(.+)$/m);
   const intro = rendreSite(parts[0]!.trim(), title);
   const used = new Set<string>();
@@ -83,8 +83,8 @@ const splitSections = (body: string, title: string) => {
     let id = base;
     for (let copy = 2; used.has(id); copy += 1) id = `${base}-${copy}`;
     used.add(id);
-    const html = rendreSite(parts[i + 1]!.trim(), plainTitle);
-    sections.push({ id, title: typographie(plainTitle), plainTitle, html: typographieHtml(html), text: texteBrut(tableauEnPhrases(html)) });
+    const html = rendreSite(parts[i + 1]!.trim(), plainTitle, numerotee ? sections.length + 1 : undefined);
+    sections.push({ id, title: typographie(plainTitle), plainTitle, html: typographieHtml(html), text: texteBrut(tableauEnPhrases(sansNumeros(html))) });
   }
   return { intro, sections };
 };
@@ -102,7 +102,7 @@ const loadDoc = (collection: Collection, file: string): Doc => {
   const { data, body } = readPage(file);
   const name = (slug.at(-1) ?? collection).replace(/-/g, ' ');
   const plainTitle = toText(data.title).replace(/’/g, "'") || `${name.charAt(0).toUpperCase()}${name.slice(1)}`;
-  const { intro, sections } = splitSections(body, plainTitle);
+  const { intro, sections } = splitSections(body, plainTitle, collection === 'wiki' && slug[0] === 'reglement' && slug.length > 1);
   const text = [texteBrut(tableauEnPhrases(intro)), ...sections.map((s) => `${s.plainTitle}. ${s.text}`)].join(' ').trim();
   const image = toText(data.image);
   return {

@@ -1,8 +1,12 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { Article } from '@/components/Article';
+import { Chapitres } from '@/components/wiki/Chapitres';
+import { CopierRegle } from '@/components/wiki/CopierRegle';
+import { EnBref } from '@/components/wiki/EnBref';
 import { getDoc, getDocs } from '@/lib/content';
 import { DonneesStructurees, filAriane, metaDoc } from '@/lib/seo';
+import { getVolets } from '@/lib/volets';
 
 type Params = { params: Promise<{ slug: string[] }> };
 
@@ -19,11 +23,8 @@ export default async function PageWiki({ params }: Params) {
   const { slug } = await params;
   const doc = getDoc('wiki', slug);
   if (!doc) notFound();
-  const pages = getDocs('wiki');
-  const chapitres = pages.filter((d) => d.category === 'Règlement');
-  const rang = chapitres.indexOf(doc);
-  const suivant = rang < 0 ? undefined : chapitres[rang + 1];
-  const mondes = pages.filter((d) => d.category !== 'Règlement' && d !== doc);
+  const pages = getVolets().flatMap((volet) => volet.pages);
+  const rang = pages.indexOf(doc);
   const fil = [
     { href: '/', label: 'Accueil' },
     { href: '/wiki/', label: 'Wiki' },
@@ -33,7 +34,15 @@ export default async function PageWiki({ params }: Params) {
   return (
     <>
       <DonneesStructurees donnees={[filAriane(fil, doc.href)]} />
-      <Article doc={doc} fil={fil} precedent={chapitres[rang - 1]} suivant={suivant} aussi={suivant ? [] : mondes} />
+      <Article
+        doc={doc}
+        fil={fil}
+        precedent={pages[rang - 1]}
+        suivant={pages[rang + 1]}
+        annexe={doc.href === '/wiki/reglement/' ? { id: 'en-bref', title: 'Le règlement en 3 minutes', contenu: <EnBref /> } : undefined}
+        plan={<Chapitres page={doc} />}
+      />
+      <CopierRegle />
     </>
   );
 }
