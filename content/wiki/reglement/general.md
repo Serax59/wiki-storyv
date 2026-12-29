@@ -1,12 +1,12 @@
 ---
 title: Règlement général
-description: "Respect, comptes, triche et micro : les règles de base pour tout le monde."
+description: "Respect, comptes, triche, micro et staff : les règles de base pour tout le monde."
 category: Règlement
 order: 1
 starter: 2
 image: regle-general.jpg
 essentiel:
-  - "Aucune insulte ni discrimination : tolérance zéro, ban définitif."
+  - "Racisme, sexisme, homophobie, haine : tolérance zéro, ban définitif."
   - Un seul compte FiveM et Discord par joueur.
   - Triche, mod menu ou bug exploité = ban définitif.
   - Un désaccord avec le staff se règle en ticket, calmement, avec une preuve vidéo.
@@ -16,22 +16,35 @@ essentiel:
 
 - **Tolérance zéro** : tout propos raciste, sexiste, homophobe, haineux ou discriminatoire entraîne un bannissement définitif, en jeu comme sur Discord.
 - **Toxicité** : provocations, moqueries et règlements de compte HRP sont sanctionnés, y compris sur les réseaux (TikTok, streams).
-- **Le staff** : ses décisions s'appliquent. Si tu n'es pas d'accord, ouvre un ticket avec une preuve vidéo, sans t'énerver.
+- **Insultes en jeu** : une dispute entre personnages peut monter. La famille et le joueur derrière l'écran restent en dehors.
+- **Thèmes refusés** : le sexe, les violences sexuelles et les groupes extrémistes n'ont pas leur place ici, même « pour le RP ».
 
 ## Comptes
 
-- Un seul compte FiveM et un seul compte Discord par joueur.
-- Un double compte pour contourner une sanction ou doubler ses biens = ban définitif des deux comptes.
-- Tu es responsable de ton compte : si un proche joue dessus, c'est toi qui es sanctionné.
+- **Un compte** : un seul compte FiveM et un seul compte Discord par joueur.
+- **Double compte** : en créer un pour contourner une sanction ou doubler ses biens = ban définitif des deux comptes.
+- **Prêt de compte** : tu es responsable du tien. Si un proche joue dessus, c'est toi qui es sanctionné.
+- **Argent réel** : un compte, un objet ou de l'argent du jeu ne se vend jamais entre joueurs contre de l'argent réel. C'est un ban définitif.
 
 ## Triche et bugs
 
-- Mod menu, injecteur, macro, viseur externe ou tout logiciel qui donne un avantage : **ban définitif**.
-- Un bug qui donne de l'argent, des objets ou un avantage se signale en ticket, jamais dans le forum. Les autres bugs vont dans le forum Bugs : un tag obligatoire, un post par bug.
-- Exploiter un bug (duplication d'argent ou d'objets, passer à travers les murs…) est puni comme de la triche.
+- **Logiciels** : mod menu, injecteur, macro, viseur externe ou tout logiciel qui donne un avantage, c'est un **ban définitif**.
+- **Bug exploité** : dupliquer de l'argent, traverser un mur ou profiter d'une faille est puni comme de la triche.
+- **Bug à signaler** : s'il donne de l'argent, des objets ou un avantage, c'est en ticket. Les autres vont dans le forum Bugs.
+- **Mods graphiques** : oui pour un jeu plus beau. Non s'ils aident à voir ou à viser : nuit effacée, buissons retirés, personnages lumineux, effets de tir modifiés.
+- **Image** : étirer l'écran pour grossir les cibles est interdit.
 
-## Micro et matériel
+## Micro et personnage
 
-- Un micro correct est obligatoire en ville : pas de grésillements, pas de bruit de fond permanent.
-- Le changeur de voix est interdit, sauf accord du staff pour un personnage précis.
-- Ton nom de personnage doit être réaliste : pas de pseudo, pas de célébrité, pas de blague.
+- **Micro** : un micro correct est obligatoire en ville, sans grésillement ni bruit de fond permanent. Un handicap t'empêche de parler ? Demande un aménagement en ticket.
+- **Voix** : le changeur de voix est interdit, sauf accord du staff pour un personnage précis.
+- **Nom** : il doit être réaliste. Pas de pseudo, pas de célébrité, pas de blague.
+- **Allure** : ton personnage doit être crédible. Un visage ou une tenue faits pour faire rire cassent la scène des autres.
+- **Vocal à côté** : pas d'appel ni de vocal Discord avec d'autres joueurs pendant que tu joues, même micro coupé.
+
+## Avec le staff
+
+- **Décisions** : elles s'appliquent tout de suite. Pas d'accord ? Ouvre un ticket avec une preuve vidéo, sans t'énerver.
+- **Honnêteté** : mentir ou cacher un bout de la vidéo coûte plus cher que l'erreur de départ.
+- **Commande /report** : elle signale un problème grave pendant une scène. Elle ne sert pas à être soigné, réanimé, téléporté ou à récupérer une voiture.
+- **Boutique** : un achat ne donne aucun passe-droit. Les règles sont les mêmes pour tous.

@@ -19,7 +19,8 @@ Garages, restaurants, concessionnaires, taxis, transport… Chaque entreprise a 
 
 - Pour être embauché : contacte le patron en jeu ou regarde les annonces sur le Discord.
 - Pour **créer** une entreprise : dépose un dossier (projet, nom, membres) en ticket **Entreprise / Gang**. Le staff étudie chaque demande.
+- Pour diriger ou travailler dans les règles : lis les [règles des entreprises](/wiki/reglement/entreprises/).
 
 ## Immobilier
 
-Appartements, maisons et locaux s'achètent ou se louent auprès de l'agence immobilière.
+Appartements, maisons et locaux s'achètent ou se louent auprès de l'agence immobilière. Une seule villa par personnage : chacun doit pouvoir se loger.

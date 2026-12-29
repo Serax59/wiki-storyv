@@ -1,8 +1,8 @@
 ---
 title: Règlement illégal
-description: "Groupes, effectifs, tenue et armes : les règles de base de l'illégal sur Story V."
+description: "Effectifs, tenue, armes, enlèvements et conflits : les règles de base de l'illégal."
 category: Règlement
-order: 5
+order: 10
 image: regle-illegal.jpg
 essentiel:
   - Tout groupe officiel est validé par le staff, sur dossier.
@@ -11,26 +11,40 @@ essentiel:
   - L'illégal sert à créer du jeu pour tout le monde, police comprise.
 ---
 
-## L'esprit
-
-L'illégal sur Story V sert à créer de la tension et de belles scènes pour tout le monde : criminels, civils et forces de l'ordre. On ne joue pas pour « gagner », on joue pour l'histoire.
+L'illégal crée de la tension et de belles scènes pour tout le monde : criminels, civils et forces de l'ordre. On ne joue pas pour « gagner », on joue pour l'histoire.
 
 ## Groupes et effectifs
 
-- Tout gang, organisation ou mafia doit être **validé par le staff** (dossier en ticket **Entreprise / Gang**) avant de revendiquer un statut ou un territoire.
-- **8 personnes maximum** par groupe sur une même scène armée.
-- Pas d'alliance de circonstance pour dépasser cette limite pendant une fusillade.
-- Un groupe officiel porte ses couleurs ou signes distinctifs lors de ses actions.
+- **Validation** : tout gang, organisation ou mafia doit être validé par le staff (dossier en ticket **Entreprise / Gang**) avant de revendiquer un statut ou un territoire.
+- **Effectif** : 8 personnes maximum par groupe sur une même scène armée.
+- **Renforts** : pas d'alliance de circonstance pour dépasser cette limite pendant une fusillade.
+- **Couleurs** : un groupe officiel porte ses couleurs ou ses signes distinctifs pendant ses actions.
 
 ## Tenue
 
-- Une tenue cohérente avec ton personnage ou ton groupe.
-- Pas de gilet pare-balles « décoratif » : si tu le portes, il compte.
-- Être masqué en ville sans raison t'expose à un contrôle de police. Les abus sont sanctionnés.
+- **Cohérence** : une tenue qui va avec ton personnage ou ton groupe.
+- **Gilet pare-balles** : pas de faux gilet pour le style. S'il se voit, c'est que tu en portes un vrai.
+- **Masque** : il sert le temps d'une action. Être masqué en ville sans raison t'expose à un contrôle de police, et les abus sont sanctionnés.
 
 ## Armes
 
-- **Deux armes maximum** sur soi : une arme lourde ou automatique et une arme de poing.
-- **Trois chargeurs maximum** par arme.
-- Armes blanches courantes (batte, couteau, clé, pied de biche…) : tolérées tant qu'elles ne servent pas.
-- Machette, hache, matraque et armes de guerre : saisissables même sans usage.
+- **Sur soi** : deux armes maximum, une arme lourde ou automatique et une arme de poing.
+- **Munitions** : trois chargeurs maximum par arme.
+- **Fusils d'assaut** : trois au maximum par groupe sur une même scène.
+- **Armes blanches courantes** : batte, couteau, clé ou pied de biche sont tolérés tant qu'ils ne servent pas.
+- **Saisie** : machette, hache, matraque et armes de guerre sont saisissables même sans usage.
+
+## Retenir quelqu'un
+
+- **Une raison** : une dette, une trahison, une information. On n'enlève pas un passant pour s'occuper.
+- **De la compagnie** : quelqu'un reste avec la personne retenue et la fait jouer.
+- **Durée** : 30 minutes au maximum, une heure si l'histoire le demande vraiment.
+- **Coffre de voiture** : on n'y abandonne jamais un joueur, menotté, inconscient ou mort.
+- **Policier enlevé** : une seule demande, une seule négociation.
+
+## Entre criminels
+
+- **Des mots d'abord** : un avertissement clair passe toujours avant les armes.
+- **Amendes** : une somme raisonnable, payée à un rendez-vous. Elle règle une histoire, elle ne ruine pas un joueur.
+- **Périmètre de police** : on n'y entre pas en force. Une fois quelqu'un au commissariat, sa libération ne se négocie plus.
+- **Personnes calmes** : on ne tire pas sur quelqu'un qui ne menace personne.

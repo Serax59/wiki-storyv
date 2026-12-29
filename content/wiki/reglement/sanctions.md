@@ -2,7 +2,7 @@
 title: Sanctions et recours
 description: "L'échelle des sanctions, du rappel au ban définitif, et comment contester."
 category: Règlement
-order: 9
+order: 8
 image: regle-sanctions.jpg
 essentiel:
   - Les sanctions vont du simple rappel au ban définitif.
@@ -16,14 +16,16 @@ essentiel:
 |---|---|---|
 | **Rappel** | Petite erreur de bonne foi, souvent d'un nouveau joueur. | Une explication avec le staff. |
 | **Avertissement** | Règle ignorée volontairement, sans grosse conséquence. | Un avertissement inscrit à ton dossier. |
-| **Ban temporaire** | Freekill, metagaming, déco-RP, manque de respect, récidive. | De 24 heures à 30 jours. |
-| **Ban définitif** | Triche, propos haineux, bug exploité, double compte. | Exclusion du serveur et du Discord. |
+| **Ban temporaire** | Freekill, metagaming, déco-RP, manque de respect, mensonge au staff, récidive. | De 24 heures à 30 jours. |
+| **Ban définitif** | Triche, propos haineux, bug exploité, double compte, vente contre de l'argent réel. | Exclusion du serveur et du Discord. |
 
 **3 avertissements actifs** entraînent automatiquement un ban temporaire ou définitif, selon ton historique.
 
 ## Comment le staff décide
 
-Chaque sanction s'appuie sur des faits : logs du serveur, vidéos, témoignages. La récidive alourdit toujours la sanction.
+- **Sur des faits** : logs du serveur, vidéos, témoignages.
+- **Récidive** : refaire la même erreur alourdit toujours la sanction.
+- **Bonne foi** : reconnaître son erreur tout de suite compte aussi.
 
 ## Contester une sanction
 

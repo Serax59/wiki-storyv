@@ -9,6 +9,8 @@ essentiel:
   - Les recrutements ouverts sont annoncés dans le salon Offres-Emploi du Discord.
 ---
 
+Chaque métier a ses règles : [police](/wiki/reglement/police/), [EMS](/wiki/reglement/ems/), [lois et justice](/wiki/reglement/lois-justice/).
+
 ## Les services
 
 | Service | Rôle | Comment entrer |

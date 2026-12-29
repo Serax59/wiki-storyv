@@ -1,8 +1,9 @@
 ---
 title: Braquages et prises d'otage
+card: Braquages et otages
 description: "Policiers requis par cible, négociation, otages et fuite : ce qu'il faut respecter."
 category: Règlement
-order: 6
+order: 12
 image: regle-braquages.jpg
 essentiel:
   - Chaque braquage demande un minimum de policiers en ville.
@@ -13,29 +14,40 @@ essentiel:
 
 ## Conditions
 
-| Cible | Policiers en ville minimum | Braqueurs max |
-|---|---|---|
-| Supérette | 2 | 3 |
-| Bijouterie | 4 | 5 |
-| Banque | 6 | 6 |
+| Cible | Policiers min | Braqueurs max | Attente |
+|---|---|---|---|
+| Supérette | 2 | 3 | 5 min |
+| Bijouterie | 4 | 5 | 10 min |
+| Banque | 6 | 6 | 15 min |
 
-- Pas de braquage dans l'heure qui précède un redémarrage du serveur.
-- Un même lieu ne se braque pas deux fois de suite.
+- **Attente** : c'est le temps laissé à la police pour arriver. Si personne ne vient, les braqueurs peuvent partir. Sinon, on négocie.
+- **Effectif** : guetteurs, chauffeur et complices dehors comptent dans le maximum.
+- **Redémarrage** : pas de braquage dans l'heure qui précède un redémarrage du serveur.
+- **Un seul coup** : un même lieu ne se braque pas deux fois de suite, et un groupe n'enchaîne pas plusieurs cibles dans la même soirée.
+
+## Préparer son coup
+
+- **Assez de monde** : une bijouterie ou une banque se prend en équipe, avec de vraies armes. Pas seul avec un couteau.
+- **Véhicule crédible** : ni moto, ni quad, ni hélicoptère. Pas de supercar pour une supérette.
+- **Pas de guet-apens** : appeler un taxi, un dépanneur ou un EMS pour le dépouiller est interdit.
+- **Chacun son coup** : on ne dépouille pas d'autres braqueurs, ni pendant leur braquage ni à la sortie.
 
 ## Négociation
 
-- Les braqueurs **doivent discuter** avec le négociateur dès qu'il arrive.
-- Demandes acceptables : un passage libre au départ, un peu d'avance pour la fuite, des soins pour un blessé.
-- Demandes refusées : des sommes énormes, un hélicoptère, des conditions qui rendent toute poursuite impossible.
-- La police ne lance l'assaut que si un otage est en danger immédiat, si les braqueurs refusent tout dialogue, ou s'ils tirent les premiers.
+- **Se parler** : les braqueurs doivent discuter avec le négociateur dès qu'il arrive.
+- **Demandes acceptables** : un passage libre au départ, un peu d'avance pour la fuite, des soins pour un blessé.
+- **Demandes refusées** : des sommes énormes, un hélicoptère, des conditions qui rendent toute poursuite impossible.
+- **Assaut** : la police ne le lance que si un otage est en danger immédiat, si les braqueurs refusent tout dialogue, ou s'ils tirent les premiers.
 
 ## Otages
 
 - **Pas de faux otages** : un ami, un membre du groupe ou un complice ne peut pas jouer l'otage.
-- Les **EMS en service** ne peuvent jamais être pris en otage.
-- L'otage coopère et joue la peur. Il ne doit pas être tué pour rien : un otage exécuté sans raison est un freekill.
+- **EMS** : les EMS en service ne peuvent jamais être pris en otage.
+- **Nombre** : un otage pour une supérette, deux pour une bijouterie, quatre pour une banque, au maximum.
+- **Durée** : un otage attend 15 minutes au maximum avant le braquage, et une heure en tout.
+- **Son rôle** : l'otage coopère et joue la peur. L'exécuter sans raison est un freekill.
 
 ## Après le braquage
 
-- La fuite se joue : pas de déconnexion, pas de garage « magique » en pleine course-poursuite.
-- Si tu es arrêté, la scène continue au commissariat.
+- **Fuite** : elle se joue, sans déconnexion ni garage « magique ». Les règles sont dans [Courses-poursuites](/wiki/reglement/poursuites/).
+- **Arrestation** : la scène continue au commissariat.

@@ -9,17 +9,15 @@ essentiel:
   - Un groupe qui ne cherche que le combat peut être dissous.
 ---
 
-## Groupes illégaux
+Chaque activité a ses règles. Commence par le [règlement illégal](/wiki/reglement/illegal/), puis lis la page de ce que tu prépares : [gangs](/wiki/reglement/gangs/), [braquages](/wiki/reglement/braquages/), [courses-poursuites](/wiki/reglement/poursuites/), [fusillades](/wiki/reglement/fusillades/) ou [trafics](/wiki/reglement/trafics/).
+
+## Créer ton groupe
 
 Gangs, mafias, organisations : ils se créent **sur dossier**. Chaque groupe part de zéro, pas de groupe tout fait.
 
 1. Prépare ton histoire, tes membres (6 minimum) et le territoire visé.
 2. Ouvre un ticket **Entreprise / Gang** : envoie un message privé au bot Story V.
 3. Le staff valide, puis ton groupe fait ses preuves en ville.
-
-## Activités
-
-Drogue, vols, braquages, trafics… Chaque activité a ses règles : lis bien le [règlement de l'illégal](/wiki/reglement/illegal/) avant de te lancer.
 
 ## L'esprit
 

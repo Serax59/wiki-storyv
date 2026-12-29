@@ -16,18 +16,12 @@ essentiel:
 
 Joue pour que la scène soit belle pour tout le monde, pas seulement pour toi. Une scène perdue mais bien jouée vaut mieux qu'une victoire gagnée en trichant avec les règles.
 
-## Les pages du règlement
+## Par où commencer
 
-- [Règlement général](/wiki/reglement/general/) : respect, comptes, triche, micro.
-- [Règles RP](/wiki/reglement/rp/) : Fear RP, Pain RP, metagaming, powergaming, NLR…
-- [Lexique du RP](/wiki/reglement/lexique/) : tous les mots à connaître.
-- [Lois et justice](/wiki/reglement/lois-justice/) : tes droits face à la police et les amendes.
-- [Règlement illégal](/wiki/reglement/illegal/) : groupes, tenue, armes.
-- [Braquages et prises d'otage](/wiki/reglement/braquages/) : conditions et négociation.
-- [Gangs et territoires](/wiki/reglement/gangs/) : statuts, quartiers, guerres.
-- [Discord et streams](/wiki/reglement/discord/) : salons, vocaux, créateurs de contenu.
-- [Sanctions et recours](/wiki/reglement/sanctions/) : ce que tu risques et comment contester.
+1. **Tu arrives** : lis le [règlement général](/wiki/reglement/general/), les [règles RP](/wiki/reglement/rp/) et les [zones et lieux publics](/wiki/reglement/zones/).
+2. **Tu choisis ta voie** : lis ensuite les pages de ton côté, illégal, entreprise ou service public.
+3. **Tu doutes en pleine scène** : choisis le plus fair-play, puis demande au staff après.
 
-## Mises à jour
+Chaque règle a son numéro. En ticket, donne la page et le numéro, par exemple « Règles RP, 2.3 ».
 
-Le règlement évolue avec le serveur. Les changements sont annoncés sur le Discord.
+Les changements sont annoncés sur le Discord et gardés dans l'[historique](/historique/).
