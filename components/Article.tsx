@@ -22,7 +22,7 @@ type Props = { doc: Doc; fil: Etape[]; precedent?: Doc; suivant?: Doc; aussi?: D
 const Voisins = ({ precedent, suivant }: Pick<Props, 'precedent' | 'suivant'>) => (
   <nav className="voisins" aria-label="Autres chapitres">
     {precedent && (
-      <Lien href={precedent.href} rel="prev" className="voisins__precedent" data-camp={campDe(precedent.href)}>
+      <Lien href={precedent.href} scroll={false} rel="prev" className="voisins__precedent" data-camp={campDe(precedent.href)}>
         <Icone nom="arrow-left" />
         <span>
           <small>Précédent</small>
@@ -31,7 +31,7 @@ const Voisins = ({ precedent, suivant }: Pick<Props, 'precedent' | 'suivant'>) =
       </Lien>
     )}
     {suivant && (
-      <Lien href={suivant.href} rel="next" className="voisins__suivant contour" data-camp={campDe(suivant.href)}>
+      <Lien href={suivant.href} scroll={false} rel="next" className="voisins__suivant contour" data-camp={campDe(suivant.href)}>
         <span className="voisins__texte">
           <small>Suivant</small>
           <b className="griffable">

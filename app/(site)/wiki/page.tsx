@@ -48,7 +48,7 @@ const Reglement = ({ pages }: { pages: Doc[] }) => (
     <Vague ton="couche" className="catalogue__vague" />
     <div className="cadre reglement">
       <div className="reglement__tete">
-        <h2 id="titre-reglement">Règlement</h2>
+        <h2 id="titre-reglement">Règlement général</h2>
         <p>Une scène perdue mais bien jouée vaut mieux qu’une victoire gagnée en trichant.</p>
         <div className="reglement__liens">
           <Bouton href="/wiki/reglement/#en-bref">L’essentiel en 3 minutes</Bouton>

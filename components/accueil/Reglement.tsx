@@ -8,7 +8,7 @@ type Volet = { cle: string; titre: string; camp: Camp; chapitres: Record<string,
 const VOLETS: Volet[] = [
   {
     cle: 'tous',
-    titre: 'Pour tout le monde',
+    titre: 'Règlement général',
     camp: 'vert',
     chapitres: {
       general: 'Respect, comptes, triche et micro',

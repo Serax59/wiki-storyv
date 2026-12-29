@@ -65,7 +65,7 @@ export const Transitions = () => {
       const { pathname } = lien;
       passer(async () => {
         const arrive = new Promise<void>((suite) => { arrivee.current = { pathname, suite }; });
-        router.push(href);
+        router.push(href, { scroll: !lien.closest('.plan, .voisins') });
         await Promise.race([arrive.then(contenuPret), attendre(ATTENTE_PAGE)]);
         const images = [...document.querySelectorAll<HTMLImageElement>(HAUT)].filter((image) => image.getBoundingClientRect().top < innerHeight).map((image) => image.decode().catch(() => {}));
         await Promise.race([Promise.all(images), attendre(ATTENTE_IMAGES)]);

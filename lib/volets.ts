@@ -3,7 +3,7 @@ import { getDocs, type Doc } from './content';
 export type Volet = { titre: string; pages: Doc[] };
 
 const RANGEMENT = [
-  { titre: 'Pour tout le monde', categorie: 'Règlement', chemins: ['reglement', 'reglement/general', 'reglement/rp', 'reglement/zones', 'reglement/mort-rp', 'reglement/argent', 'reglement/lexique', 'reglement/discord', 'reglement/sanctions'] },
+  { titre: 'Règlement général', categorie: 'Règlement', chemins: ['reglement', 'reglement/general', 'reglement/rp', 'reglement/zones', 'reglement/mort-rp', 'reglement/argent', 'reglement/lexique', 'reglement/discord', 'reglement/sanctions'] },
   { titre: 'Côté légal', categorie: 'Légal', chemins: ['legal', 'reglement/entreprises'] },
   { titre: 'Côté illégal', categorie: 'Illégal', chemins: ['illegal', 'reglement/illegal', 'reglement/gangs', 'reglement/braquages', 'reglement/poursuites', 'reglement/fusillades', 'reglement/trafics'] },
   { titre: 'Services publics', categorie: 'Services publics', chemins: ['services-publics', 'reglement/police', 'reglement/ems', 'reglement/lois-justice'] },

@@ -2,7 +2,7 @@ import Link from 'next/link';
 import type { ComponentProps } from 'react';
 import { withBase } from '@/lib/site';
 
-type Props = Omit<ComponentProps<'a'>, 'href' | 'ref'> & { href: string };
+type Props = Omit<ComponentProps<'a'>, 'href' | 'ref'> & { href: string; scroll?: boolean };
 
 export const Lien = ({ href, children, ...reste }: Props) =>
   /^https?:/.test(href) ? (

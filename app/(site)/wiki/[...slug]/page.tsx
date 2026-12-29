@@ -4,6 +4,7 @@ import { Article } from '@/components/Article';
 import { Chapitres } from '@/components/wiki/Chapitres';
 import { CopierRegle } from '@/components/wiki/CopierRegle';
 import { EnBref } from '@/components/wiki/EnBref';
+import { GarderPlace } from '@/components/wiki/GarderPlace';
 import { getDoc, getDocs } from '@/lib/content';
 import { DonneesStructurees, filAriane, metaDoc } from '@/lib/seo';
 import { getVolets } from '@/lib/volets';
@@ -43,6 +44,7 @@ export default async function PageWiki({ params }: Params) {
         plan={<Chapitres page={doc} />}
       />
       <CopierRegle />
+      <GarderPlace />
     </>
   );
 }

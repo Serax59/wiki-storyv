@@ -8,7 +8,7 @@ import './confidentialite.css';
 
 export const metadata = metaPage({
   titre: 'Confidentialité',
-  description: 'Le wiki Story\u00a0V ne dépose aucun cookie et ne mesure pas ton passage. Ce qu’on garde quand tu postules ou ouvres un ticket, et comment nous joindre.',
+  description: 'Le site Story\u00a0V ne dépose aucun cookie. Ce qu’on compte quand tu le visites, ce qu’on garde quand tu postules ou ouvres un ticket, et comment nous joindre.',
   photo: 'defaut',
 });
 
@@ -27,7 +27,11 @@ export default function Confidentialite() {
       <div className="discretion__texte">
         <section>
           <h2>Quand tu visites le site</h2>
-          <p className="discretion__fort">Aucun cookie, aucune mesure d’audience, aucun compte à créer.</p>
+          <p className="discretion__fort">Aucun cookie, aucun compte à créer.</p>
+          <p>
+            On compte les visites pour savoir quelles pages servent&nbsp;: la page ouverte, le temps passé et le pays, d’après l’heure réglée sur ton appareil. Ton adresse IP sert seulement à ne te compter
+            qu’une fois par jour&nbsp;; elle n’est pas enregistrée. Ces chiffres sont effacés après 13&nbsp;mois. Pour ne pas être compté, active «&nbsp;Ne pas me pister&nbsp;» dans ton navigateur.
+          </p>
         </section>
         <section>
           <h2>Quand tu postules au staff</h2>

@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from 'next';
 import localFont from 'next/font/local';
+import { Compteur } from '@/components/Compteur';
 import { Transitions } from '@/components/Transitions';
 import depart from '@/lib/depart.json';
 import { SITE, withBase } from '@/lib/site';
@@ -36,6 +37,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         </a>
         {children}
         <Transitions />
+        <Compteur />
       </body>
     </html>
   );

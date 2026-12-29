@@ -16,7 +16,7 @@ export const Chapitres = ({ page }: { page: Doc }) => (
           <ul className="sommaire__liste">
             {pages.map((autre) => (
               <li key={autre.href} data-camp={campDe(autre.href)}>
-                <Lien href={autre.href} aria-current={autre === page ? 'page' : undefined}>
+                <Lien href={autre.href} scroll={false} aria-current={autre === page ? 'page' : undefined}>
                   <span className="entailles" aria-hidden="true" />
                   {nomCourt(autre)}
                 </Lien>

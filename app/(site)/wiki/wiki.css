@@ -1,5 +1,6 @@
 .article { padding-block: clamp(2.25rem, 1.4rem + 3vw, 4.5rem) var(--espace-section); }
-.article__corps { display: grid; grid-template-columns: minmax(0, 1fr); gap: 52px; }
+.article__corps { display: grid; grid-template-columns: minmax(0, 1fr); gap: 52px; scroll-margin-top: calc(var(--entete) + 40px); }
+.banniere h1 { scroll-margin-top: calc(var(--entete) + 20px); }
 .article__corps > .prose { font-size: 1.125rem; }
 .article__cote { margin-top: 64px; }
 
@@ -9,7 +10,7 @@
 .essentiel__liste li { padding-block: 14px; color: var(--blanc); font-size: 1.0625rem; line-height: 1.45; }
 .essentiel__liste li + li { border-top: 1px solid var(--trait-fort); }
 
-.chapitre { padding-top: 36px; border-top: 1px solid var(--trait); }
+.chapitre { container: chapitre / inline-size; padding-top: 36px; border-top: 1px solid var(--trait); }
 .chapitre__tete { display: flex; align-items: baseline; gap: 14px; margin-bottom: 20px; }
 .chapitre__numero { flex: none; color: var(--discret); font-size: var(--titre-article); font-weight: 800; line-height: 1.12; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; transition: color 180ms linear; }
 .chapitre[data-lu] .chapitre__numero { color: var(--camp); }
@@ -31,7 +32,7 @@
 .regle + .regle { border-top: 1px solid var(--trait); }
 .regle:first-child { padding-top: 0; }
 .regle__numero, .prose .regle__numero { align-self: baseline; min-width: 1.9rem; margin: -12px 0; padding: 12px 0; color: var(--discret); font-size: 0.9375rem; font-weight: 700; font-variant-numeric: tabular-nums; text-decoration: none; }
-.regle__nom { align-self: baseline; font-weight: 800; line-height: 1.4; }
+.regle__nom { align-self: baseline; font-weight: 800; line-height: 1.4; text-wrap: balance; }
 .regle__lien { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .regle__texte { grid-column: 1 / -1; margin-top: 4px; line-height: 1.6; }
 .regle__texte::first-letter { text-transform: uppercase; }
@@ -49,7 +50,7 @@
 
 .bref + .bref { margin-top: 44px; }
 .bref h3 { font-size: 1.25rem; font-weight: 800; }
-.bref__page { padding-block: 18px; border-bottom: 1px solid var(--trait); }
+.bref__page { display: grid; grid-template-columns: minmax(0, 1fr); padding-block: 18px; border-bottom: 1px solid var(--trait); }
 .bref__page:last-child { padding-bottom: 0; border-bottom: 0; }
 .bref h4 { font-size: 1.0625rem; line-height: 1.4; }
 .bref h4 a { display: inline-block; margin-block: -6px; padding-block: 6px; }
@@ -108,19 +109,22 @@
   .chapitre__numero { font-size: 2.5rem; line-height: 0.9; }
   .copier { margin-left: 8px; }
   .chapitre > :not(.chapitre__tete) { padding-left: 4.5rem; }
-  .regle { grid-template-columns: minmax(0, 10.5rem) minmax(0, 1fr); column-gap: 24px; }
   .regle__numero, .prose .regle__numero { position: absolute; top: 17px; left: -4.5rem; line-height: 1.7rem; }
   .regle:first-child .regle__numero { top: 1px; }
-  .regle__texte { grid-column: 2; align-self: baseline; margin-top: 0; }
   .prose .regle:target::before { left: calc(-4.5rem - 12px); }
-  .bref__page { display: grid; grid-template-columns: minmax(0, 10.5rem) minmax(0, 1fr); column-gap: 24px; }
-  .bref__points { margin-top: 0; }
   .voisins { grid-template-columns: minmax(0, 1fr); margin-top: 96px; }
   .voisins__suivant { --place: 28px; grid-template-columns: minmax(0, 1fr) 260px 28px; column-gap: 32px; padding: 40px 40px 40px 48px; }
   .voisins__texte > span { display: block; max-width: 30em; margin-top: 12px; line-height: 1.5; }
   .voisins__objet { height: 230px; margin-block: -72px -22px; }
   .voisins__fleche { display: block; color: var(--camp); transition: transform var(--survol); }
   .voisins__suivant:hover .voisins__fleche { transform: translateX(6px); }
+}
+@media (min-width: 768px) {
+  @container chapitre (min-width: 43rem) {
+    .regle, .bref__page { grid-template-columns: minmax(0, 11.5em) minmax(0, 1fr); column-gap: 24px; }
+    .regle__texte { grid-column: 2; align-self: baseline; margin-top: 0; }
+    .bref__points { margin-top: 0; }
+  }
 }
 @media (min-width: 1024px) {
   .article { display: grid; grid-template-columns: minmax(0, 47rem) 17rem; justify-content: space-between; column-gap: 56px; align-items: start; }
