@@ -77,7 +77,7 @@ export const FAQ: Question[] = [
   },
   {
     q: 'Comment créer un groupe illégal\u00a0?',
-    a: 'Sur dossier, en ticket Entreprise / Gang\u00a0: histoire, 6 membres minimum, territoire visé. Chaque groupe part de zéro.',
+    a: 'Sur dossier, en ticket Gang/Organisation\u00a0: histoire, 6 membres minimum, territoire visé. Chaque groupe part de zéro.',
     lien: { href: '/wiki/illegal/', texte: 'Découvrir l’illégal' },
   },
   {

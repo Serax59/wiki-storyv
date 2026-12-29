@@ -16,7 +16,7 @@ Chaque activité a ses règles. Commence par le [règlement illégal](/wiki/regl
 Gangs, mafias, organisations : ils se créent **sur dossier**. Chaque groupe part de zéro, pas de groupe tout fait.
 
 1. Prépare ton histoire, tes membres (6 minimum) et le territoire visé.
-2. Ouvre un ticket **Entreprise / Gang** : envoie un message privé au bot Story V.
+2. Ouvre un ticket **Gang/Organisation** : envoie un message privé au bot Story V.
 3. Le staff valide, puis ton groupe fait ses preuves en ville.
 
 ## L'esprit

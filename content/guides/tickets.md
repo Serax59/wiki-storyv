@@ -16,7 +16,8 @@ Envoie un message privé au bot **Story V**, puis choisis la raison dans le menu
 - **Remboursement** : perte due à un bug, avec preuve vidéo.
 - **Demande de déban** : contester un ban.
 - **Plainte contre un staff** : un souci avec un membre du staff.
-- **Entreprise / Gang** : déposer ou suivre ton dossier.
+- **Entreprise** : déposer ou suivre le dossier de ton entreprise.
+- **Gang/Organisation** : déposer ou suivre le dossier de ton groupe.
 
 Continue ensuite dans la même conversation. Un seul ticket ouvert à la fois.
 
