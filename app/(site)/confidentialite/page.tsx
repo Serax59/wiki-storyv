@@ -53,6 +53,13 @@ export default function Confidentialite() {
           </p>
         </section>
         <section>
+          <h2>Quand tu poses une question sur le Discord</h2>
+          <p>
+            Dans le salon Questions, le bot peut te répondre avec une IA. Ton message et tes captures d’écran sont alors envoyés à Anthropic, l’entreprise qui fournit cette IA, sans ton pseudo. On garde les
+            200&nbsp;dernières questions avec l’identifiant Discord et la réponse du bot, pour améliorer l’aide.
+          </p>
+        </section>
+        <section>
           <h2>L’espace staff</h2>
           <p>
             Il est réservé à l’équipe et passe par une connexion Discord. Il utilise l’identifiant, le pseudo, l’avatar et les rôles du compte connecté, ainsi que ses permissions sur le Discord staff,
