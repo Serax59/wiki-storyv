@@ -21,7 +21,7 @@ export default function Confidentialite() {
       <header>
         <Fil etapes={FIL} />
         <h1>Confidentialité</h1>
-        <p className="accroche">Tu lis le wiki, on ne te suit pas.</p>
+        <p className="accroche">Ce qu’on garde, et pourquoi.</p>
         <Visuel nom="cadenas" priorite sizes="(min-width: 1024px) 200px, 110px" />
       </header>
       <div className="discretion__texte">
@@ -29,9 +29,14 @@ export default function Confidentialite() {
           <h2>Quand tu visites le site</h2>
           <p className="discretion__fort">Aucun cookie, aucun compte à créer.</p>
           <p>
-            On compte les visites pour savoir quelles pages servent&nbsp;: la page ouverte, le temps passé et le pays, d’après l’heure réglée sur ton appareil. Ton adresse IP sert seulement à ne te compter
-            qu’une fois par jour&nbsp;; elle n’est pas enregistrée. Ces chiffres sont effacés après 13&nbsp;mois. Pour ne pas être compté, active «&nbsp;Ne pas me pister&nbsp;» dans ton navigateur.
+            On compte les visites pour savoir quelles pages servent. On garde la page ouverte, le temps passé, l’heure, le type d’appareil, le site d’où tu viens, tes clics sur le Discord et sur les articles, et
+            ton pays, d’après l’heure et la langue de ton appareil.
           </p>
+          <p>
+            Ton adresse IP sert à ne pas te compter deux fois et à repérer les robots et les VPN. On ne la garde pas&nbsp;: on enregistre un code à la place. Ces chiffres et ce code sont effacés après
+            13&nbsp;mois.
+          </p>
+          <p>Pour ne pas être compté, active «&nbsp;Ne pas me pister&nbsp;» dans ton navigateur.</p>
         </section>
         <section>
           <h2>Quand tu postules au staff</h2>

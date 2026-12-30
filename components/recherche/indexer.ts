@@ -26,7 +26,7 @@ const HORS_INDEX: (PageConnue & { titre: string; texte: string })[] = [
     objet: 'cadenas',
     rubrique: 'Site',
     titre: 'Confidentialité',
-    texte: 'Aucun cookie, aucune mesure d’audience, aucun compte à créer.',
+    texte: 'Aucun cookie, aucun compte à créer. Ce qu’on compte quand tu visites le site, et comment ne pas être compté.',
   },
 ];
 

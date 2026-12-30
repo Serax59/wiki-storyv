@@ -37,7 +37,7 @@ export const Ajouter = ({ article: { nom, bientot }, fort = false }: Props) => {
     );
   }
   return (
-    <Bouton variante={fort ? 'principal' : 'secondaire'} taille={taille} className="ajouter" aria-label={`Ajouter ${nom} au panier`} onClick={() => changerQuantite(nom, 1)}>
+    <Bouton variante={fort ? 'principal' : 'secondaire'} taille={taille} className="ajouter" aria-label={`Ajouter ${nom} au panier`} data-article={nom} onClick={() => changerQuantite(nom, 1)}>
       Ajouter
     </Bouton>
   );

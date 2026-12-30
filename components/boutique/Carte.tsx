@@ -18,7 +18,7 @@ export const Carte = ({ article, onVoir, priorite }: Props) => {
       <div className="carte__texte">
         <h3>
           {photos.length ? (
-            <button type="button" className="carte__lien" aria-haspopup="dialog" onClick={onVoir}>
+            <button type="button" className="carte__lien" aria-haspopup="dialog" data-article={nom} onClick={onVoir}>
               {nom}
             </button>
           ) : (
