@@ -6,11 +6,13 @@ order: 8
 image: regle-sanctions.jpg
 essentiel:
   - Les sanctions vont du simple rappel au ban définitif.
-  - 3 avertissements actifs entraînent un ban.
+  - Au bout de 3 avertissements actifs, c'est le ban.
   - Une sanction se conteste en ticket, avec une preuve vidéo, jamais en public.
 ---
 
-## L'échelle
+## L'échelle des sanctions
+
+Ce que tu risques, de la petite erreur à la faute la plus grave.
 
 | Niveau | Quand | Ce que tu risques |
 |---|---|---|
@@ -23,15 +25,19 @@ essentiel:
 
 ## Comment le staff décide
 
-- **Sur des faits** : logs du serveur, vidéos, témoignages.
+Ce que le staff regarde avant de choisir une sanction.
+
+- **Sur des faits** : le staff s'appuie sur les logs du serveur, les vidéos et les témoignages.
 - **Récidive** : refaire la même erreur alourdit toujours la sanction.
 - **Bonne foi** : reconnaître son erreur tout de suite compte aussi.
-- **Compte prêté** : un proche l'a fait bannir ? Le ban reste.
-- **Biens mal acquis** : arnaque ou triche pendant une mission, tout est retiré. Dans un cas grave, le personnage est effacé.
+- **Compte prêté** : si un proche a fait bannir ton compte, le ban reste.
+- **Biens mal acquis** : en cas d'arnaque ou de triche pendant une mission, tout est retiré. Dans un cas grave, le personnage est effacé.
 
 ## Contester une sanction
 
-1. Envoie un message privé au bot Story V. Pour un ban, choisis **Demande de déban** ; pour un avertissement, **Aide générale**.
+Pour contester une sanction, tu suis ces trois étapes.
+
+1. Envoie un message privé au bot Story V. Pour un ban, choisis **Demande de déban**. Pour un avertissement, choisis **Aide générale**.
 2. Donne ton ID, la date et ta version des faits.
 3. Joins une **preuve vidéo** (Medal, OBS, ShadowPlay…). Une capture d'écran seule ne suffit pas.
 

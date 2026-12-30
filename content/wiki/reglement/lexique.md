@@ -9,7 +9,7 @@ essentiel:
   - En jeu, on parle comme son personnage, pas comme un joueur.
 ---
 
-## Les bases
+## Les mots de base
 
 | Terme | Ce que ça veut dire |
 |---|---|
@@ -18,7 +18,7 @@ essentiel:
 | **IG** | In game : ce qui se passe sur le serveur. |
 | **Casser son RP** | Parler comme un joueur en pleine scène au lieu de jouer son personnage. |
 
-## Jouer son personnage
+## Les mots pour jouer ton personnage
 
 | Terme | Ce que ça veut dire |
 |---|---|
@@ -30,7 +30,7 @@ essentiel:
 | **Mass RP** | La ville est pleine de témoins et de passants invisibles. |
 | **Zone safe** | Lieu où toute agression est interdite. |
 
-## Les interdits
+## Les mots des interdits
 
 | Terme | Ce que ça veut dire |
 |---|---|
@@ -41,7 +41,7 @@ essentiel:
 | **Déco-RP** | Se déconnecter pour fuir une scène. |
 | **Stream-snipe** | Regarder le live de quelqu'un pour le retrouver en jeu. |
 
-## Dis-le autrement
+## Comment le dire en jeu
 
 En jeu, ton personnage ne connaît ni les touches, ni le serveur, ni le règlement.
 
@@ -57,7 +57,7 @@ En jeu, ton personnage ne connaît ni les touches, ni le serveur, ni le règleme
 | « On a win le 8v8. » | « On s'en est sortis de justesse. » |
 | « T'as fait du powergaming. » | Rien : finis la scène, puis ouvre un ticket. |
 
-## Présenter son groupe
+## Comment présenter ton groupe
 
 Ta réputation suit ton palier. Avant d'être reconnu, reste modeste.
 

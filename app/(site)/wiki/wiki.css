@@ -20,6 +20,7 @@
 }
 .chapitre h2 { font-size: var(--titre-article); line-height: 1.12; }
 .chapitre .prose { line-height: 1.7; }
+.chapitre__tete + .prose > p:first-child:not(:last-child) { margin-bottom: 26px; padding-bottom: 20px; border-bottom: 1px solid var(--trait); color: var(--blanc); font-weight: 600; line-height: 1.5; }
 .copier { position: relative; flex: none; align-self: baseline; display: grid; place-items: center; width: 44px; height: 44px; margin: -14px 0 -14px -8px; padding: 0; border: 0; border-radius: var(--rayon); background: none; color: var(--discret); transition: color var(--survol), opacity var(--survol); }
 .copier:is(:hover, [data-copie]) { color: var(--camp); }
 .copier__bulle { position: absolute; right: 0; bottom: calc(100% + 2px); padding: 5px 10px; border-radius: var(--rayon); background: var(--panneau-haut); color: var(--blanc); font-size: 0.875rem; font-weight: 700; line-height: 1.4; white-space: nowrap; pointer-events: none; }

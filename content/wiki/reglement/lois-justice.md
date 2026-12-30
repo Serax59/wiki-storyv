@@ -12,22 +12,26 @@ essentiel:
 
 ## Tes droits en garde à vue
 
-Dès que tu es menotté et retenu, la police doit t'annoncer tes droits :
+Dès que tu es menotté et retenu, la police doit t'annoncer tes droits.
 
 - **Droit au silence** : tu peux ne rien dire en attendant ton avocat.
 - **Droit aux soins** : si tu es blessé, l'EMS est appelé avant ou pendant la procédure.
-- **Droit à un avocat** : choisi ou commis d'office. Sans avocat disponible au bout de 10 à 15 minutes, la procédure continue.
-- **Droit à un appel** : court et surveillé, sauf urgence d'enquête.
-- **Durée limitée** : une heure au maximum, procédure comprise.
+- **Droit à un avocat** : tu le choisis, ou il est commis d'office. Si aucun avocat n'est disponible au bout de 10 à 15 minutes, la procédure continue.
+- **Droit à un appel** : tu as droit à un appel court et surveillé, sauf urgence d'enquête.
+- **Durée limitée** : tu es retenu une heure au maximum, procédure comprise.
 
 ## Fouilles et perquisitions
 
-- **Fouille au corps** : en cas de flagrant délit ou de forts soupçons (arme, drogue).
-- **Fouille de véhicule** : si le véhicule a servi à un délit, après un refus d'obtempérer, ou avec un mandat.
-- **Perquisition** : uniquement avec l'accord d'un juge ou du commandement, sur un dossier d'enquête solide.
-- **Dossier médical** : uniquement avec le mandat d'un juge.
+Quand la police a le droit de te fouiller, toi, ta voiture ou ton logement.
 
-## Barème indicatif
+- **Fouille au corps** : elle est permise en cas de flagrant délit ou de forts soupçons (arme, drogue).
+- **Fouille de véhicule** : elle est permise si le véhicule a servi à un délit, après un refus d'obtempérer, ou avec un mandat.
+- **Perquisition** : elle demande l'accord d'un juge ou du commandement, sur un dossier d'enquête solide.
+- **Dossier médical** : il se consulte uniquement avec le mandat d'un juge.
+
+## Le prix des infractions
+
+Ces montants servent de repère à la police et à la justice.
 
 | Infraction | Peine indicative |
 |---|---|

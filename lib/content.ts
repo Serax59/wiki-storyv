@@ -69,7 +69,13 @@ const readPage = (file: string) => {
   }
 };
 
-const tableauEnPhrases = (html: string) => html.replace(/([.!?]?)((?:<\/\w+>)*)<\/t[hd]>(<\/tr>)?/g, (_, fin, balises, ligne) => `${fin || (ligne ? '.' : ',')}${balises} `);
+const cellulesDe = (ligne: string) => [...ligne.matchAll(/<t[hd]\b[^>]*>(.*?)<\/t[hd]>/gs)].map(([, cellule]) => cellule!.replace(/\.$/, ''));
+
+const tableauEnPhrases = (html: string) =>
+  html.replace(/<table>.*?<\/table>/gs, (tableau) => {
+    const [titres = [], ...lignes] = [...tableau.matchAll(/<tr>(.*?)<\/tr>/gs)].map(([, ligne]) => cellulesDe(ligne!));
+    return lignes.map(([nom, ...reste]) => (reste.length === 1 ? `${nom} : ${reste[0]}. ` : `${[nom, ...reste.map((cellule, i) => `${titres[i + 1]} : ${cellule}`)].join('. ')}. `)).join('');
+  });
 
 const splitSections = (body: string, title: string, numerotee: boolean) => {
   const parts = body.split(/^## +(.+)$/m);

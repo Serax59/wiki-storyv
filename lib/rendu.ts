@@ -38,6 +38,7 @@ export const typographie = (texte: string) =>
     .replace(/(^|[\s(«])'(?=[\p{L}\p{N}])/gu, '$1‘')
     .replace(/'/g, '’')
     .replace(/(?<![ \u00a0\u202f])[ \u00a0\u202f]+(?=\ue000*[:;?!»])/g, INSECABLE)
+    .replace(/(\d) (?=[\d\p{L}$%])/gu, `$1${INSECABLE}`)
     .replace(/([^\s\ue000]\ue000*)(?=»)/g, `$1${INSECABLE}`)
     .replace(/«[ \u00a0\u202f]*/g, `«${INSECABLE}`);
 
