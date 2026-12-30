@@ -5,10 +5,7 @@ import { TeteRayon } from '@/components/boutique/TeteRayon';
 import { PACKS } from '@/lib/boutique';
 import { metaPage } from '@/lib/site';
 
-export const metadata = {
-  ...metaPage({ titre: 'Packs, boutique', description: 'Quatre packs pour démarrer sur Story\u00a0V\u00a0: véhicule, arme et équipement.', photo: 'accueil' }),
-  robots: { index: false },
-};
+export const metadata = metaPage({ titre: 'Packs, boutique', description: 'Quatre packs pour démarrer sur Story\u00a0V\u00a0: véhicule, arme et équipement.', photo: 'accueil' });
 
 export default function PagePacks() {
   return (

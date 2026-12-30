@@ -1,6 +1,7 @@
 import { execFileSync } from 'node:child_process';
 import { readdirSync } from 'node:fs';
 import type { MetadataRoute } from 'next';
+import { RAYONS } from '@/lib/boutique';
 import { getDocs, type Collection } from '@/lib/content';
 import { SITE } from '@/lib/site';
 
@@ -47,5 +48,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       return { href, date: plusRecente([...sources, ...articles.filter((article) => article.href.startsWith(href)).map(({ date }) => date)]) };
     })
     .sort((a, b) => a.href.localeCompare(b.href));
-  return [...pages, ...articles].map(({ href, date }) => ({ url: `${SITE.url}${href}`, ...(date ? { lastModified: date } : {}) }));
+  const boutique = ['', 'vip/', 'packs/', ...RAYONS.map(({ id }) => `${id}/`)].map((page) => ({ href: `/boutique/${page}`, date: undefined }));
+  return [...pages, ...boutique, ...articles].map(({ href, date }) => ({ url: `${SITE.url}${href}`, ...(date ? { lastModified: date } : {}) }));
 }

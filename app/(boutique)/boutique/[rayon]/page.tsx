@@ -16,7 +16,7 @@ export const dynamicParams = false;
 export const generateStaticParams = () => RAYONS.map(({ id }) => ({ rayon: id }));
 export const generateMetadata = async ({ params }: Props) => {
   const { titre, texte } = await trouver(params);
-  return { ...metaPage({ titre: `${titre}, boutique`, description: texte, photo: 'accueil' }), robots: { index: false } };
+  return metaPage({ titre: `${titre}, boutique`, description: texte, photo: 'accueil' });
 };
 
 export default async function PageRayon({ params }: Props) {

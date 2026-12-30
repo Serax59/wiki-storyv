@@ -7,10 +7,7 @@ import { badgeCheck, car, handCoins, headphones } from '@/components/icones/trac
 import { AVANTAGES, VIP } from '@/lib/boutique';
 import { metaPage } from '@/lib/site';
 
-export const metadata = {
-  ...metaPage({ titre: 'VIP, boutique', description: 'VIP, VIP+ et MVP\u00a0: les trois grades de Story\u00a0V et tous leurs avantages.', photo: 'accueil' }),
-  robots: { index: false },
-};
+export const metadata = metaPage({ titre: 'VIP, boutique', description: 'VIP, VIP+ et MVP\u00a0: les trois grades de Story\u00a0V et tous leurs avantages.', photo: 'accueil' });
 
 const COMMUNS = [
   { trace: car, nom: 'Mode drift', texte: 'À activer quand tu veux.' },

@@ -11,10 +11,7 @@ import { RAYONS, rendu } from '@/lib/boutique';
 import type { Camp } from '@/lib/camp';
 import { metaPage, SITE } from '@/lib/site';
 
-export const metadata = {
-  ...metaPage({ titre: 'Boutique', description: 'La boutique de Story\u00a0V\u00a0: VIP, packs, véhicules, armes et objets.', photo: 'accueil' }),
-  robots: { index: false },
-};
+export const metadata = metaPage({ titre: 'Boutique', description: 'La boutique de Story\u00a0V\u00a0: VIP, packs, véhicules, armes et objets.', photo: 'accueil' });
 
 const TOUS = RAYONS.flatMap(({ articles, livraison }) => articles.map((article) => ({ ...article, livraison })));
 const PORTES: { id: string; titre: string; texte: string; camp: Camp; image: string }[] = [
