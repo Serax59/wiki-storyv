@@ -56,6 +56,10 @@
 }
 @keyframes allumer { from { opacity: 0.4; } }
 
+@media (min-width: 1024px) {
+  .voies .section__tete { grid-template-columns: minmax(0, 1fr) auto; }
+  .voies .section__texte { max-width: none; white-space: nowrap; }
+}
 .voies__bande { --pente: 0px; display: grid; gap: 10px; }
 .voie { position: relative; isolation: isolate; display: flex; align-items: flex-end; min-height: 23.5rem; overflow: hidden; border-radius: var(--rayon); }
 .voie picture { display: block; position: absolute; inset: 0; z-index: -1; background: var(--couche); }
