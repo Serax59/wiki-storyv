@@ -2,7 +2,7 @@ import { SITE } from '@/lib/site';
 import { Bouton } from '../Bouton';
 import { BoutonAnimations } from '../BoutonAnimations';
 import { Fond } from '../Fond';
-import { LogoAnime } from '../LogoAnime';
+import { LogoAccueil } from '../LogoAccueil';
 import { Vague } from '../Vague';
 import { Roleplay } from '../marque/Roleplay';
 
@@ -19,7 +19,7 @@ export const Heros = () => (
       <div className="heros__lumiere" />
       <div className="cadre heros__centre">
         <div className="heros__logo">
-          <LogoAnime alt="Story V" />
+          <LogoAccueil alt="Story V" />
           <Roleplay />
         </div>
         <h1>

@@ -9,7 +9,7 @@
 .heros .griffe { opacity: 0.75; }
 :is(.manifeste, .final) .griffe { opacity: 0.45; }
 .heros__logo { display: grid; justify-items: center; }
-.heros .logo-anime { width: min(28.75rem, 74vw, max(15rem, 56svh - 7.5rem)); }
+.heros .logo-accueil { width: min(28.75rem, 74vw, max(15rem, 56svh - 7.5rem)); }
 .heros .roleplay { width: clamp(7rem, 5rem + 3vw, 9.5rem); margin-top: 2px; }
 .heros h1 { margin-top: clamp(14px, 2.8svh, 30px); font-size: clamp(2.125rem, 1.35rem + 2.35vw, 4.75rem); line-height: 1.04; text-shadow: 0 2px 3px rgb(0 0 0 / 0.55), 0 12px 26px rgb(0 0 0 / 0.5); }
 .heros h1 span { display: inline-block; }
@@ -24,7 +24,7 @@
 .faits dd { margin-top: 4px; font-size: 0.875rem; line-height: 1.45; }
 @media (max-width: 479px) { .heros .boutons { align-self: stretch; } }
 @media (min-width: 768px) { .heros__centre { padding-bottom: calc(var(--vague) * 0.62 + 20px); } }
-@media (min-width: 1920px) { .heros .logo-anime { width: min(36rem, 56svh - 7.5rem); } }
+@media (min-width: 1920px) { .heros .logo-accueil { width: min(36rem, 56svh - 7.5rem); } }
 @media (max-width: 1023px) { .heros { --griffe: clamp(104px, 14vw, 140px); } }
 @media (min-width: 900px) {
   .faits dl { grid-template-columns: repeat(4, auto); justify-content: space-between; gap: 32px; }
