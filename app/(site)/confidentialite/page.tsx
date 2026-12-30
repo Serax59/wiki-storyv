@@ -49,7 +49,7 @@ export default function Confidentialite() {
           <h2>Quand tu ouvres un ticket</h2>
           <p>
             À la fermeture, on garde une copie de la conversation&nbsp;: ton identifiant et ton pseudo Discord, les messages et les fichiers envoyés. Elle sert à revenir sur une décision ou une plainte. Seuls
-            les responsables du serveur y ont accès&nbsp;; tu peux demander sa suppression.
+            les responsables du serveur y ont accès&nbsp;; tu peux demander sa suppression. Si tu donnes une note à la fermeture, on garde la note et le ticket concerné, pour calculer la moyenne de chaque staff.
           </p>
         </section>
         <section>
