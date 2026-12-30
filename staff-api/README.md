@@ -20,7 +20,7 @@ Le staff se connecte avec Discord sur `/staff/`. Chaque publication est un commi
 Historique : `GET /api/historique`, `GET /api/version` (tout le staff), `PUT /api/restaurer` (éditeur ; page retirée : responsable), `GET /api/retirees` (responsable).
 Un commit dont le message contient la ligne `Historique : non` n'est pas affiché.
 
-Une session dure 12 heures. Un redémarrage du service déconnecte tout le monde.
+Une session dure 30 jours et repart pour 30 jours à chaque jour d'utilisation. Elle est gardée à côté de `JOURNAL_STAFF` (`sessions.json`, empreintes seulement) et survit à un redémarrage. Avec la connexion Discord, rien n'est écrit sur le disque. Le rôle reste revérifié à chaque demande : le perdre coupe la session.
 
 Le grade est revérifié sur Discord toutes les 5 minutes : un grade retiré peut donc encore servir pendant 5 minutes. Si Discord est en panne ou limite les demandes, le dernier grade connu reste valable jusqu'à 30 minutes après sa dernière vérification, puis tout est bloqué jusqu'au retour de Discord. Pour couper un accès tout de suite : `systemctl restart storyv-wiki-staff`.
 

@@ -63,7 +63,7 @@ export default function Confidentialite() {
           <h2>L’espace staff</h2>
           <p>
             Il est réservé à l’équipe et passe par une connexion Discord. Il utilise l’identifiant, le pseudo, l’avatar et les rôles du compte connecté, ainsi que ses permissions sur le Discord staff,
-            pour vérifier que la personne fait partie du staff. Un cookie de session garde la connexion ouverte pendant 12&nbsp;heures.
+            pour vérifier que la personne fait partie du staff. Un cookie de session garde la connexion ouverte pendant 30&nbsp;jours après la dernière visite.
           </p>
         </section>
         <section>

@@ -4,7 +4,7 @@ import { ajouterImage, enregistrerPage, listerPages, listerRetirees, listerVersi
 import { noter } from './journal.js';
 import { tropDeDemandes } from './limites.js';
 import { ecrirePage, lirePage, verifierChemin } from './page.js';
-import { auMoins, demarrerConnexion, envoyerCode, lireEtat, fermerSession, lireSession, ouvrirPanel, terminerConnexion, verifierCode } from './session.js';
+import { auMoins, demarrerConnexion, envoyerCode, lireEtat, fermerSession, lireSession, ouvrirPanel, prolonger, terminerConnexion, verifierCode } from './session.js';
 
 const PAGE_MAX = 1024 * 1024;
 const CODE_MAX = 1024;
@@ -235,7 +235,8 @@ export const repondre = async (env, demande) => {
   try {
     verifierOrigine(env, demande);
     const resultat = await routes[cle](env, demande);
-    return resultat.status || resultat.cookies ? { status: 200, ...resultat } : { status: 200, corps: resultat };
+    const reponse = resultat.status || resultat.cookies ? { status: 200, ...resultat } : { status: 200, corps: resultat };
+    return reponse.cookies ? reponse : { ...reponse, cookies: prolonger(demande.entetes) };
   } catch (error) {
     if (error instanceof HttpError) return { status: error.status, corps: { error: error.message } };
     console.error(error);

@@ -1,9 +1,12 @@
 import { createHash, randomBytes } from 'node:crypto';
+import { readFileSync, renameSync, writeFileSync } from 'node:fs';
+import { dirname, join } from 'node:path';
 import { HttpError } from './erreurs.js';
 import { tropDeDemandes } from './limites.js';
 
 const DISCORD = 'https://discord.com/api/v10';
-const SESSION_S = 12 * 3600;
+const JOUR_S = 86_400;
+const SESSION_S = 30 * JOUR_S;
 const CONNEXION_S = 600;
 const VERIFICATION_MS = 5 * 60_000;
 const REESSAI_MS = 30_000;
@@ -16,11 +19,29 @@ const SESSION = '__Host-storyv_staff';
 const CONNEXION = '__Host-storyv_oauth';
 const GRADES = ['lecteur', 'redacteur', 'editeur', 'admin'];
 
-const sessions = new Map();
+const FICHIER = process.env.JOURNAL_STAFF && join(dirname(process.env.JOURNAL_STAFF), 'sessions.json');
+const lireSessions = () => {
+  try {
+    return JSON.parse(readFileSync(FICHIER, 'utf8')).filter(([, { fin }]) => fin > Date.now()).map(([cle, session]) => [cle, { ...session, acces: null, controle: null, verifie: 0, prochaine: 0 }]);
+  } catch {
+    return [];
+  }
+};
+const sessions = new Map(lireSessions());
+const garderSessions = () => {
+  if (!FICHIER) return;
+  try {
+    writeFileSync(`${FICHIER}.tmp`, JSON.stringify([...sessions].flatMap(([cle, { acces, user, fin }]) => (acces ? [] : [[cle, { user, fin }]]))), { mode: 0o600 });
+    renameSync(`${FICHIER}.tmp`, FICHIER);
+  } catch (error) {
+    console.error(`Connexions du staff non enregistrées (${error.code})`);
+  }
+};
 const connexions = new Map();
 const reseauxStaff = new Set();
 
 const jeton = () => randomBytes(32).toString('base64url');
+const empreinte = (valeur) => createHash('sha256').update(valeur).digest('base64url');
 const biscuit = (nom, valeur, duree, sameSite) => `${nom}=${valeur}; Path=/; Max-Age=${duree}; HttpOnly; Secure; SameSite=${sameSite}`;
 const lireBiscuit = (entetes, nom) =>
   (entetes.cookie ?? '').split(/;\s*/).find((partie) => partie.startsWith(`${nom}=`))?.slice(nom.length + 1) ?? '';
@@ -78,7 +99,7 @@ const relireMembre = async (env, { acces, user }) => {
 };
 
 const trouverSession = (entetes) => {
-  const id = lireBiscuit(entetes, SESSION);
+  const id = empreinte(lireBiscuit(entetes, SESSION));
   const session = sessions.get(id);
   if (session && session.fin > Date.now()) return { id, session };
   sessions.delete(id);
@@ -102,7 +123,10 @@ const verifierGrade = async (env, id, session) => {
   const { statut, membre } = await relireMembre(env, session);
   const droits = membre && droitsDe(env, membre);
   if (droits) Object.assign(session, { verifie: Date.now(), prochaine: session.acces ? Date.now() + VERIFICATION_MS : 0, user: { ...profil(membre), ...droits } });
-  else if (membre || [401, 403, 404].includes(statut)) sessions.delete(id);
+  else if (membre || [401, 403, 404].includes(statut)) {
+    sessions.delete(id);
+    garderSessions();
+  }
   session.controle = null;
 };
 
@@ -117,9 +141,20 @@ export const lireSession = async (env, entetes) => {
   return session.user;
 };
 
+export const prolonger = (entetes) => {
+  const session = trouverSession(entetes)?.session;
+  if (!session || session.fin - Date.now() > (SESSION_S - JOUR_S) * 1000) return [];
+  session.fin = Date.now() + SESSION_S * 1000;
+  garderSessions();
+  return [biscuit(SESSION, lireBiscuit(entetes, SESSION), SESSION_S, 'Strict')];
+};
+
 export const fermerSession = (entetes) => {
   const trouvee = trouverSession(entetes);
-  if (trouvee) sessions.delete(trouvee.id);
+  if (trouvee) {
+    sessions.delete(trouvee.id);
+    garderSessions();
+  }
   return { user: trouvee?.session.user ?? null, cookies: [biscuit(SESSION, '', 0, 'Strict')] };
 };
 
@@ -128,7 +163,8 @@ const ouvrirSession = (membre, droits, acces) => {
   const maintenant = Date.now();
   for (const [cle, { fin }] of sessions) if (fin < maintenant) sessions.delete(cle);
   const nouvelle = jeton();
-  sessions.set(nouvelle, { acces, user, controle: null, verifie: maintenant, prochaine: acces ? maintenant + VERIFICATION_MS : 0, fin: maintenant + SESSION_S * 1000 });
+  sessions.set(empreinte(nouvelle), { acces, user, controle: null, verifie: maintenant, prochaine: acces ? maintenant + VERIFICATION_MS : 0, fin: maintenant + SESSION_S * 1000 });
+  garderSessions();
   return { user, cookies: [biscuit(SESSION, nouvelle, SESSION_S, 'Strict')] };
 };
 
