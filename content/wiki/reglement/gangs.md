@@ -44,7 +44,7 @@ Monter ton groupe, le faire vivre et rester joignable.
 
 Ce que ton groupe peut faire dans son quartier, et ce qu'il risque chez les autres.
 
-- **Identité** : un groupe affiche ses couleurs, ses tenues et ses tags quand il agit dans son quartier.
+- **Identité** : un groupe officiel affiche ses couleurs, ses tenues et ses tags pendant ses actions et dans son quartier.
 - **Chez un rival** : entrer armé ou en couleurs dans le quartier d'un rival est un acte hostile. Il peut te sommer de partir ou riposter.
 - **Chez soi** : on ne répète pas les fusillades sans raison dans son propre quartier. Les habitants, la police et le Mass RP comptent aussi.
 - **Nombre** : un groupe tient deux quartiers au maximum.

@@ -44,3 +44,4 @@ Quand la police te perd, te coince ou te suit à pied.
 - **Perdu de vue** : quand la police ne te voit plus, elle te cherche. Elle ne devine pas où tu es.
 - **Coincé** : si ta voiture est bloquée, que des armes sont pointées sur toi et qu'il n'y a plus de sortie, tu te rends.
 - **À pied** : la fuite peut continuer en courant, avec tes blessures et ta fatigue.
+- **Périmètre de police** : on n'y entre pas en force. Une fois que quelqu'un est au commissariat, sa libération ne se négocie plus.

@@ -21,6 +21,7 @@ Comment te comporter, en service et en dehors.
 - **Écrire** : tu rédiges un compte rendu pour chaque arrestation et chaque plainte.
 - **Hors service** : en civil, tu n'as aucun pouvoir. Le gilet et le matériel restent au poste.
 - **Rien d'illégal** : un policier ne fait rien d'illégal, qu'il soit agent ou gradé, hors corruption acceptée par le staff. Pour changer de camp, il faut un nouveau personnage.
+- **Corruption** : elle se joue seulement sur dossier accepté par le staff.
 
 ## Intervenir sur une scène
 
@@ -57,8 +58,7 @@ Surveiller un groupe, protéger ses sources et entrer au bon moment.
 
 - **Points de trafic** : on n'y campe pas. Tu restes 10 minutes sur place, puis tu ne reviens pas pendant 30 minutes.
 - **Descente** : une descente chez un groupe est préparée à l'avance, avec au moins 6 policiers et un gradé qui dirige.
-- **Indic** : seul le commandement connaît son nom, et la police le protège.
-- **Corruption** : elle se joue seulement sur dossier accepté par le staff.
 - **Heures de descente** : une descente a lieu entre 20 h et minuit, pour une raison très grave et avec l'accord du commandement. La scène dure au moins 30 minutes.
 - **Blanchiment** : saisir une machine à blanchir se prépare comme une descente.
+- **Indic** : seul le commandement connaît son nom, et la police le protège.
 - **Quartiers chauds** : tu y entres pour une poursuite ou un flagrant délit, pas pour provoquer.

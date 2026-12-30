@@ -15,10 +15,10 @@ Chaque métier a ses règles : [police](/wiki/reglement/police/), [EMS](/wiki/re
 
 | Service | Rôle | Comment entrer |
 |---|---|---|
-| **Police (LSPD)** | Faire respecter la loi, enquêter, patrouiller. | [Postule sur le Discord](https://discord.gg/TZwAuqecZ5), puis formation. |
-| **EMS** | Soigner, réanimer, transporter les blessés. | [Postule sur le Discord](https://discord.gg/TZwAuqecZ5), puis formation. |
+| **Police (LSPD)** | Faire respecter la loi, enquêter, patrouiller. | Tu postules, puis tu suis une formation. |
+| **EMS** | Soigner, réanimer, transporter les blessés. | Tu postules, puis tu suis une formation. |
 | **Gouvernement** | Lois, taxes, justice, mairie. | Postes nommés ou élus en RP. |
-| **Weazel News** | Informer la ville : reportages, interviews, annonces. | [Postule](https://discord.gg/TZwAuqecZ5) auprès de la direction. |
+| **Weazel News** | Informer la ville : reportages, interviews, annonces. | Tu postules auprès de la direction. |
 
 ## Rejoindre un service
 

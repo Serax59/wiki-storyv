@@ -17,10 +17,9 @@ L'illégal crée de la tension et de belles scènes pour tout le monde : crimine
 
 Qui peut former un groupe officiel, et à combien vous venez sur une scène.
 
-- **Validation** : tout gang, organisation ou mafia doit être validé par le staff avant de revendiquer un statut ou un territoire. Le dossier se dépose en ticket **Gang/Organisation**.
+- **Validation** : tout gang, organisation ou mafia doit être validé par le staff avant de revendiquer un statut ou un territoire. Le dossier se dépose dans le salon **Offres-illégal** du Discord.
 - **Effectif** : un groupe vient à 8 personnes au maximum sur une même scène armée.
 - **Renforts** : pendant une fusillade, on ne s'allie pas à un autre groupe pour dépasser cette limite.
-- **Couleurs** : un groupe officiel porte ses couleurs ou ses signes distinctifs pendant ses actions.
 
 ## Ta tenue et ton masque
 
@@ -57,5 +56,3 @@ On parle d'abord, une amende peut régler l'affaire, et les armes viennent en de
 
 - **Des mots d'abord** : tu donnes toujours un avertissement clair avant de sortir les armes.
 - **Amendes** : tu peux faire payer quelqu'un pour régler un conflit. La somme reste raisonnable et se paie à un rendez-vous. Elle ne dépasse jamais 50 000 $, et il faut une raison grave à partir de 25 000 $. Le but est de régler une histoire, pas de ruiner un joueur.
-- **Périmètre de police** : on n'y entre pas en force. Une fois que quelqu'un est au commissariat, sa libération ne se négocie plus.
-- **Personnes calmes** : on ne tire pas sur quelqu'un qui ne menace personne.

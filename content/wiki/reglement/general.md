@@ -32,6 +32,7 @@ Un joueur, un compte, et rien ne se vend entre joueurs contre de l'argent réel.
 - **Prêt de compte** : tu es responsable du tien. Si un proche joue dessus, c'est toi qui es sanctionné.
 - **Argent réel** : un compte, un objet ou de l'argent du jeu ne se vend jamais entre joueurs contre de l'argent réel. C'est un ban définitif.
 - **Services payants** : il est aussi interdit de faire payer un service en argent réel. Seule la boutique officielle vend quelque chose.
+- **Boutique** : un achat ne donne aucun passe-droit. Les règles sont les mêmes pour tous.
 - **Pseudo** : ton pseudo FiveM et Steam reste correct. Il ne contient ni insulte, ni provocation, ni troll.
 
 ## Triche et bugs
@@ -61,4 +62,3 @@ Comment contester, signaler et demander de l'aide.
 - **Décisions** : elles s'appliquent tout de suite. Si tu n'es pas d'accord, tu ouvres un ticket avec une preuve vidéo, sans t'énerver.
 - **Honnêteté** : mentir ou cacher un bout de la vidéo coûte plus cher que l'erreur de départ.
 - **Commande /report** : elle signale un problème grave pendant une scène. Elle ne sert pas à être soigné, réanimé, téléporté ou à récupérer une voiture.
-- **Boutique** : un achat ne donne aucun passe-droit. Les règles sont les mêmes pour tous.

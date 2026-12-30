@@ -23,6 +23,8 @@ Le RP (roleplay), c'est jouer un personnage comme dans un film : il a une histoi
 | **Freekill** | Tuer sans raison RP. Interdit. |
 | **NLR** | Après une mort RP, tu oublies ce qui s'est passé. |
 
+Tous les autres mots sont dans le [lexique du RP](/wiki/reglement/lexique/).
+
 ## Les bons réflexes
 
 - Pense à ce que ton personnage ferait vraiment, pas à ce qui t'arrange.

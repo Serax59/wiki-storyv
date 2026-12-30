@@ -16,8 +16,8 @@ Envoie un message privé au bot **Story V**, puis choisis la raison dans le menu
 - **Remboursement** : perte due à un bug, avec preuve vidéo.
 - **Demande de déban** : contester un ban.
 - **Plainte contre un staff** : un souci avec un membre du staff.
-- **Entreprise** : déposer ou suivre le dossier de ton entreprise.
-- **Gang/Organisation** : déposer ou suivre le dossier de ton groupe.
+- **Entreprise** : une question ou un souci sur ton entreprise. Pour en reprendre une, passe par le salon Offres-Emploi.
+- **Gang/Organisation** : une question ou un souci sur ton groupe. Pour en créer un, passe par le salon Offres-illégal.
 
 Continue ensuite dans la même conversation. Un seul ticket ouvert à la fois.
 
@@ -32,4 +32,4 @@ Un bug qui donne de l'argent, des objets ou un avantage se signale en ticket, ja
 
 ## Questions rapides
 
-Dans le salon **Questions**, ou avec la commande `/wiki` : le bot te propose l'article qui répond.
+Pose ta question dans le salon **Questions** : le bot répond tout seul quand il connaît la réponse. La commande `/wiki` cherche une page du site.

@@ -19,7 +19,6 @@ Les lieux où toute agression est interdite.
 - **Aux abords** : la règle vaut aussi pour l'entrée, le parking et la rue juste devant. Compte 50 mètres autour du lieu.
 - **Autres lieux protégés** : la même règle s'applique au tribunal, à la prison, dans les garages publics, à la fourrière et pendant les événements du staff.
 - **Pas un refuge** : il est interdit d'y courir pour couper une poursuite ou une agression. La scène reprend dehors.
-- **Au travail** : on n'agresse pas un joueur en plein métier légal, sauf s'il s'est lui-même mêlé à un conflit ou si tu braques sa boutique.
 - **Vol et enlèvement** : ils sont interdits dans tous ces lieux. Les insultes qui cherchent la bagarre le sont aussi.
 
 ## Mass RP : la ville te regarde

@@ -41,19 +41,16 @@ Comment recevoir une livraison, et quand tu peux en attaquer une.
 - **Véhicules** : le groupe vient avec les siens, pas avec ceux d'un ami de passage.
 - **Première livraison** : on n'attaque pas la toute première commande d'un nouveau groupe.
 - **Chacun son tour** : tu attends que le groupe servi avant toi soit parti.
-- **Convois** : un convoi compte 8 véhicules au maximum. Les faux convois pour attirer l'ennemi sont interdits.
+- **Convois** : un convoi compte 8 véhicules au maximum, dont deux du même modèle et une seule moto. Les faux convois pour attirer l'ennemi sont interdits.
 - **Après la remise** : on n'attaque une livraison qu'une fois le groupe client parti du point.
 - **Jusqu'à l'entrepôt** : le chargement reste dans la camionnette jusqu'à l'entrepôt. On ne le cache pas en route.
 - **Sortie libre** : on ne bloque pas la sortie d'un site avec des véhicules.
-- **Convoi varié** : un convoi compte deux véhicules du même modèle au maximum, et une seule moto.
 
 ## Labos et blanchiment
 
 Où installer son activité, et ce qu'on peut faire autour de celle des autres.
 
 - **Trouver un labo** : son adresse se découvre en RP, avec des preuves.
-- **L'attaquer** : l'attaque se fait sur dossier, dans les 2 jours après l'accord du staff.
-- **Répit** : un labo attaqué reste tranquille pendant 7 jours, que l'attaque ait réussi ou non.
 - **Blanchir** : tu blanchis ton argent dans un lieu crédible, comme un local ou un entrepôt, et pas au milieu d'un parc.
 - **Voler au labo** : tu ne voles que quelqu'un que tu as vu y travailler, et à plus de 500 mètres.
 - **Surveiller un labo** : il te faut une info obtenue en RP. Tu suis de loin, puis tu interceptes ailleurs.
@@ -63,7 +60,9 @@ Où installer son activité, et ce qu'on peut faire autour de celle des autres.
 
 Ce qu'il faut pour que le staff accepte ton attaque.
 
-- **Le dossier** : il nomme les deux groupes et prouve à qui est le labo. Le staff peut refuser.
+- **Le dossier** : aucune attaque sans dossier. Il nomme les deux groupes et prouve à qui est le labo. Le staff peut refuser.
+- **Délai** : l'attaque a lieu dans les 2 jours après l'accord du staff.
+- **Répit** : un labo attaqué reste tranquille pendant 7 jours, que l'attaque ait réussi ou non.
 - **Info volée** : si l'info vient d'un live ou du Discord, l'attaque est annulée et sanctionnée.
 - **Un contre un** : un groupe en attaque un autre, sans alliance. Un groupe au stade de projet n'y participe pas. C'est pareil pour une commande d'armes.
 - **Labo gagné** : le nouveau propriétaire propose un autre emplacement au staff sous 24 heures.

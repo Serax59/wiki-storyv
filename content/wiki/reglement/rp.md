@@ -38,6 +38,7 @@ Ce que tu dois aux autres joueurs de la scène, même quand tu perds.
 - **Savoir perdre** : se faire avoir, payer une dette ou finir en cellule, ça fait aussi une bonne histoire.
 - **Laisser répondre** : tu décris ton geste, puis tu laisses à l'autre le temps de réagir.
 - **Violence gratuite** : pour frapper, dépouiller ou humilier quelqu'un, il faut une vraie raison RP.
+- **Au travail** : on n'agresse pas un joueur en plein métier légal, sauf s'il s'est lui-même mêlé à un conflit ou si tu braques sa boutique.
 - **Plantage** : si ton jeu se ferme, tu reviens vite. Si la scène s'est finie sans toi, tu acceptes le résultat.
 - **Appeler à l'aide** : si tu n'as ni téléphone ni radio sur toi, personne ne vient t'aider. Prévenir un ami par Discord est du metagaming.
 

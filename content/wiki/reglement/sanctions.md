@@ -19,7 +19,7 @@ Ce que tu risques, de la petite erreur à la faute la plus grave.
 | **Rappel** | Petite erreur de bonne foi, souvent d'un nouveau joueur. | Une explication avec le staff. |
 | **Avertissement** | Règle ignorée volontairement, sans grosse conséquence. | Un avertissement inscrit à ton dossier. |
 | **Ban temporaire** | Freekill, metagaming, déco-RP, manque de respect, mensonge au staff, récidive. | De 24 heures à 30 jours. |
-| **Ban définitif** | Triche, propos haineux, bug exploité, double compte, vente contre de l'argent réel. | Exclusion du serveur et du Discord. |
+| **Ban définitif** | Triche, propos haineux, bug exploité, double compte, vente contre de l'argent réel. | Banni du serveur et du Discord. |
 
 **3 avertissements actifs** entraînent automatiquement un ban temporaire ou définitif, selon ton historique.
 
