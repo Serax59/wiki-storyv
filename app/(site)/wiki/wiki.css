@@ -62,15 +62,16 @@
 .bref__points li::before { content: ''; position: absolute; top: 0.76em; left: 0; width: 10px; height: 2px; background: var(--discret); }
 
 .plan { margin-top: 72px; }
-.plan__tete { display: flex; align-items: center; justify-content: space-between; gap: 12px 20px; margin-bottom: 14px; }
+.plan__tete { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; white-space: nowrap; }
+@media (max-width: 359px) { .plan__tete { display: grid; justify-content: stretch; } }
 .plan h2 { font-size: 1.25rem; }
-.plan__tout { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 44px; padding: 0 14px 0 16px; border: 0; border-radius: var(--rayon); background: var(--panneau); color: var(--blanc); font: inherit; font-size: 0.9375rem; font-weight: 700; cursor: pointer; transition: background var(--survol); }
+.plan__tout { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 44px; padding: 0 12px; border: 0; border-radius: var(--rayon); background: var(--panneau); color: var(--blanc); font: inherit; font-size: 0.9375rem; font-weight: 700; cursor: pointer; transition: background var(--survol); }
 .plan__tout .icone { color: var(--camp); }
 @media (hover: hover) { .plan__tout:hover { background: var(--panneau-haut); } }
 .plan details { border-top: 1px solid var(--trait); interpolate-size: allow-keywords; }
 .plan details::details-content { height: 0; overflow: clip; opacity: 0; transition: height 200ms var(--courbe), opacity 200ms var(--courbe), content-visibility 200ms allow-discrete; }
 .plan [open]::details-content { height: auto; opacity: 1; }
-.plan summary { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 56px; color: var(--blanc); font-weight: 700; line-height: 1.35; cursor: pointer; list-style: none; }
+.plan summary { position: relative; white-space: nowrap; display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 56px; color: var(--blanc); font-weight: 700; line-height: 1.35; cursor: pointer; list-style: none; }
 .plan summary::-webkit-details-marker { display: none; }
 .plan summary .icone { color: var(--discret); transition: rotate var(--survol), color var(--survol); }
 .plan summary:hover .icone { color: var(--blanc); }
@@ -160,8 +161,10 @@
   .article:has(> .plan) > .article__corps { grid-column: 2; }
   .article:has(> .plan) > .article__cote { grid-column: 3; }
   .plan { grid-area: 1 / 1; align-self: stretch; margin-top: 0; }
-  .plan__cadre { position: sticky; top: calc(var(--entete) + 40px); max-height: calc(100dvh - var(--entete) - 60px); margin: 0 -24px 0 -8px; padding: 6px 10px 32px 8px; overflow-y: auto; scrollbar-gutter: stable; mask: linear-gradient(#000 calc(100% - 32px), transparent); }
+  .plan__cadre { position: sticky; top: calc(var(--entete) + 40px); max-height: calc(100dvh - var(--entete) - 60px); margin: 0 -24px 0 -40px; padding: 6px 10px 32px 40px; overflow-y: auto; scrollbar-gutter: stable; mask: linear-gradient(#000 calc(100% - 32px), transparent); }
   .plan__tete { display: grid; justify-content: stretch; }
+  .plan details:not([open]) summary[data-ici] { padding-left: 0; }
+  .plan summary > .entailles { --texte: 0px; --ecart: 9px; }
   .plan summary { min-height: 48px; }
   .plan ul { padding-bottom: 10px; }
   .plan li a { min-height: 38px; font-size: 0.9375rem; }
