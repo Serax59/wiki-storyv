@@ -4,7 +4,7 @@ import { ajouterImage, enregistrerPage, listerPages, listerRetirees, listerVersi
 import { noter } from './journal.js';
 import { tropDeDemandes } from './limites.js';
 import { ecrirePage, lirePage, verifierChemin } from './page.js';
-import { auMoins, demarrerConnexion, envoyerCode, lireEtat, fermerSession, lireSession, ouvrirPanel, prolonger, terminerConnexion, verifierCode } from './session.js';
+import { auMoins, demarrerConnexion, envoyerCode, lireEtat, fermerSession, lireSession, ouvrirPanel, parCode, prolonger, retourDirect, terminerConnexion, verifierCode } from './session.js';
 
 const PAGE_MAX = 1024 * 1024;
 const CODE_MAX = 1024;
@@ -70,6 +70,13 @@ const limiterPublications = (user) => {
 
 const retour = (env, erreur, cookies, recherche = '') => ({ status: 302, location: `${env.SITE_URL}/staff/${recherche}${erreur ? `#erreur=${erreur}` : ''}`, cookies });
 
+const RETOUR = `const retour = new URLSearchParams(location.hash.slice(1));
+const etat = retour.get('state') ?? new URLSearchParams(location.search).get('state');
+history.replaceState(null, '', location.pathname);
+fetch('jeton', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ jeton: retour.get('access_token'), etat }) })
+  .then((reponse) => reponse.json())
+  .then(({ suite }) => location.replace(suite ?? '/staff/#erreur=attente'), () => location.replace('/staff/#erreur=discord'));`;
+
 const lireImage = (data) => {
   if (typeof data !== 'string' || data.length % 4 !== 0 || !/^[A-Za-z0-9+/]+={0,2}$/.test(data)) throw new HttpError(400, 'Image illisible. Réessaie avec un autre fichier.');
   const octets = Buffer.from(data, 'base64');
@@ -82,7 +89,7 @@ const lireImage = (data) => {
 const routes = {
   'GET /etat': async (env, { entetes }) => {
     await lireSession(env, entetes).catch(() => null);
-    return { ouvert: true, parCode: !env.DISCORD_CLIENT_SECRET, ...lireEtat(entetes) };
+    return { ouvert: true, parCode: parCode(env), ...lireEtat(entetes) };
   },
 
   'POST /code': async (env, demande) => envoyerCode(env, await demande.lireJson(CODE_MAX), demande.ip),
@@ -106,15 +113,24 @@ const routes = {
   },
 
   'GET /login': async (env) => {
-    if (!env.DISCORD_CLIENT_SECRET) return retour(env);
+    if (parCode(env)) return retour(env);
     const { adresse, cookies } = demarrerConnexion(env);
     return { status: 302, location: adresse, cookies };
   },
 
   'GET /callback': async (env, demande) => {
-    const { user, erreur, cookies } = await terminerConnexion(env, demande);
+    if (retourDirect(env)) return { status: 200, script: RETOUR };
+    const { user, erreur, cookies } = await terminerConnexion(env, { ...demande, etat: demande.parametres.get('state'), code: demande.parametres.get('code') });
     if (user) noter(env.JOURNAL_STAFF, user, 'connexion');
     return retour(env, erreur, cookies);
+  },
+
+  'POST /jeton': async (env, demande) => {
+    if (!retourDirect(env)) throw new HttpError(404, 'Introuvable.');
+    const { jeton, etat } = await demande.lireJson(CODE_MAX);
+    const { user, erreur, cookies } = await terminerConnexion(env, { ...demande, etat, jeton });
+    if (user) noter(env.JOURNAL_STAFF, user, 'connexion');
+    return { corps: { suite: retour(env, erreur).location }, cookies };
   },
 
   'POST /logout': async (env, { entetes }) => {

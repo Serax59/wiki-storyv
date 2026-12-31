@@ -192,6 +192,9 @@ export const verifierCode = async (env, { demande, code }) => {
   return ouvrirSession(membre, droits, null);
 };
 
+export const parCode = (env) => !env.DISCORD_CLIENT_ID || (!env.DISCORD_CLIENT_SECRET && !env.BOT_URL);
+export const retourDirect = (env) => !env.DISCORD_CLIENT_SECRET;
+
 export const demarrerConnexion = (env) => {
   const maintenant = Date.now();
   for (const [cle, { fin }] of connexions) {
@@ -204,27 +207,16 @@ export const demarrerConnexion = (env) => {
   const parametres = new URLSearchParams({
     client_id: env.DISCORD_CLIENT_ID,
     redirect_uri: `${env.API_URL}/callback`,
-    response_type: 'code',
+    response_type: retourDirect(env) ? 'token' : 'code',
     scope: env.BOT_URL ? 'identify' : 'identify guilds guilds.members.read',
     state: etat,
-    code_challenge: createHash('sha256').update(preuve).digest('base64url'),
-    code_challenge_method: 'S256',
+    ...(retourDirect(env) ? {} : { code_challenge: createHash('sha256').update(preuve).digest('base64url'), code_challenge_method: 'S256' }),
     prompt: 'none',
   });
   return { adresse: `https://discord.com/oauth2/authorize?${parametres}`, cookies: [biscuit(CONNEXION, etat, CONNEXION_S, 'Lax')] };
 };
 
-export const terminerConnexion = async (env, { entetes, parametres, ip }) => {
-  const effacer = biscuit(CONNEXION, '', 0, 'Lax');
-  const echec = (erreur) => ({ erreur, cookies: [effacer] });
-  const etat = parametres.get('state');
-  const connexion = etat === lireBiscuit(entetes, CONNEXION) && connexions.get(etat);
-  if (!connexion) return echec('expire');
-  connexions.delete(etat);
-  if (connexion.fin < Date.now()) return echec('expire');
-  const code = parametres.get('code');
-  if (!code) return echec('annule');
-  if (tropDeDemandes(`echange ${ip}`, ECHANGES_PAR_VISITEUR) || (!reseauxStaff.has(ip) && tropDeDemandes('discord', ECHANGES_PAR_MINUTE))) return echec('attente');
+const echangerCode = async (env, code, preuve) => {
   const echange = await demander(`${DISCORD}/oauth2/token`, {
     method: 'POST',
     headers: { 'content-type': 'application/x-www-form-urlencoded' },
@@ -234,11 +226,28 @@ export const terminerConnexion = async (env, { entetes, parametres, ip }) => {
       grant_type: 'authorization_code',
       code,
       redirect_uri: `${env.API_URL}/callback`,
-      code_verifier: connexion.preuve,
+      code_verifier: preuve,
     }),
   });
-  if (!echange?.ok) return echec('discord');
-  const acces = (await echange.json().catch(() => null))?.access_token;
+  return echange?.ok ? (await echange.json().catch(() => null))?.access_token : null;
+};
+
+const verifierJeton = async (env, acces) => {
+  const reponse = await demander(`${DISCORD}/oauth2/@me`, { headers: { authorization: `Bearer ${acces}` } });
+  const infos = reponse?.ok ? await reponse.json().catch(() => null) : null;
+  return infos?.application?.id === env.DISCORD_CLIENT_ID && infos.scopes?.includes('identify') ? acces : null;
+};
+
+export const terminerConnexion = async (env, { entetes, etat, code, jeton: recu, ip }) => {
+  const effacer = biscuit(CONNEXION, '', 0, 'Lax');
+  const echec = (erreur) => ({ erreur, cookies: [effacer] });
+  const connexion = etat === lireBiscuit(entetes, CONNEXION) && connexions.get(etat);
+  if (!connexion) return echec('expire');
+  connexions.delete(etat);
+  if (connexion.fin < Date.now()) return echec('expire');
+  if (retourDirect(env) ? typeof recu !== 'string' || !/^[\w.-]{10,900}$/.test(recu) : !code) return echec('annule');
+  if (tropDeDemandes(`echange ${ip}`, ECHANGES_PAR_VISITEUR) || (!reseauxStaff.has(ip) && tropDeDemandes('discord', ECHANGES_PAR_MINUTE))) return echec('attente');
+  const acces = await (retourDirect(env) ? verifierJeton(env, recu) : echangerCode(env, code, connexion.preuve));
   if (!acces) return echec('discord');
   const { statut, membre } = await (env.BOT_URL ? lireParBot : lireMembre)(env, acces);
   if (!membre) return echec([403, 404].includes(statut) ? 'pas-membre' : 'discord');

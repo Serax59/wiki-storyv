@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto';
 import { createServer } from 'node:http';
 import { existsSync } from 'node:fs';
 import { HttpError } from './src/erreurs.js';
@@ -44,15 +45,15 @@ const lireJson = async (req, max) => {
   return corps;
 };
 
-const envoyer = (req, res, { status, corps, location, cookies = [] }) => {
+const envoyer = (req, res, { status, corps, script, location, cookies = [] }) => {
   if (res.headersSent || res.destroyed) return;
-  const texte = corps === undefined ? '' : JSON.stringify(corps);
+  const texte = script ? `<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><meta name="color-scheme" content="dark"><title>Connexion</title><p>Connexion en cours…</p><script>${script}</script></html>` : corps === undefined ? '' : JSON.stringify(corps);
   res.writeHead(status, {
-    'content-type': 'application/json; charset=utf-8',
+    'content-type': `${script ? 'text/html' : 'application/json'}; charset=utf-8`,
     'content-length': Buffer.byteLength(texte),
     'cache-control': 'no-store',
     'x-content-type-options': 'nosniff',
-    'content-security-policy': "default-src 'none'; frame-ancestors 'none'",
+    'content-security-policy': `default-src 'none'; frame-ancestors 'none'${script ? `; connect-src 'self'; script-src 'sha256-${createHash('sha256').update(script).digest('base64')}'` : ''}`,
     ...(location ? { location } : {}),
     ...(cookies.length ? { 'set-cookie': cookies } : {}),
     ...(req.complete ? {} : { connection: 'close' }),
@@ -76,7 +77,7 @@ const traiter = async (req) => {
     return connexion && URL.canParse(env.SITE_URL) ? versSite('ferme') : refuser(503, 'L’Espace staff n’est pas encore ouvert.');
   }
   if (connexion && tropDeDemandes(`connexion ${ip}`, CONNEXIONS_PAR_MINUTE)) return versSite('attente');
-  if (['/code', '/connexion'].includes(chemin) && tropDeDemandes(`connexion ${ip}`, CONNEXIONS_PAR_MINUTE)) return refuser(429, 'Trop de connexions d’un coup. Attends une minute, puis réessaie.');
+  if (['/code', '/connexion', '/jeton'].includes(chemin) && tropDeDemandes(`connexion ${ip}`, CONNEXIONS_PAR_MINUTE)) return refuser(429, 'Trop de connexions d’un coup. Attends une minute, puis réessaie.');
   return repondre(env, { methode: req.method, chemin, parametres: url.searchParams, entetes: req.headers, ip, lireJson: (max) => lireJson(req, max) });
 };
 
