@@ -14,7 +14,7 @@ export const Carte = ({ article, onVoir, priorite }: Props) => {
   if (reglage?.etat === 'masque') return null;
   return (
     <li className="carte">
-      <Photo src={photos[0]} priorite={priorite} repli={<b aria-hidden="true">{nom}</b>} />
+      <Photo src={photos[0]} alt={nom} priorite={priorite} repli={<b aria-hidden="true">{nom}</b>} />
       <div className="carte__texte">
         <h3>
           {photos.length ? (

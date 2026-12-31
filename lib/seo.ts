@@ -20,6 +20,7 @@ const TITRES = new Map(Object.entries({
 }));
 
 const COMPLEMENTS = new Map(Object.entries({
+  'La boutique ouvre ses rayons': 'Dix exemplaires pour les modèles limités.',
   'Le bot Story V fait peau neuve': 'Découvre ce qui change.',
   'Nouveau look pour le Discord Story V': 'De nouveaux salons sont arrivés.',
   'Le wiki Story V est en ligne': 'Le bot te trouve directement le bon article.',

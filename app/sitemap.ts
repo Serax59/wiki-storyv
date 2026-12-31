@@ -18,7 +18,7 @@ const datesDesFichiers = () => {
   try {
     if (git('rev-parse', '--is-shallow-repository').trim() !== 'false') return dates;
     let date = '';
-    for (const ligne of git('log', '--format=@%cI', '--name-only', '--', 'content', PAGES, 'lib/site.ts').split('\n')) {
+    for (const ligne of git('log', '--format=@%cI', '--name-only', '--', 'content', PAGES, 'app/(boutique)', 'lib/site.ts', 'lib/boutique.ts').split('\n')) {
       if (ligne.startsWith('@')) date = ligne.slice(1);
       else if (ligne && !dates.has(ligne)) dates.set(ligne, date);
     }
@@ -48,6 +48,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
       return { href, date: plusRecente([...sources, ...articles.filter((article) => article.href.startsWith(href)).map(({ date }) => date)]) };
     })
     .sort((a, b) => a.href.localeCompare(b.href));
-  const boutique = ['', 'vip/', 'packs/', ...RAYONS.map(({ id }) => `${id}/`)].map((page) => ({ href: `/boutique/${page}`, date: undefined }));
+  const boutique = ['', 'vip/', 'packs/', ...RAYONS.map(({ id }) => `${id}/`)].map((page) => {
+    const source = RAYONS.some(({ id }) => page === `${id}/`) ? '[rayon]/' : page;
+    return { href: `/boutique/${page}`, date: plusRecente([dates.get(`app/(boutique)/boutique/${source}page.tsx`), dates.get('lib/boutique.ts')]) };
+  });
   return [...pages, ...boutique, ...articles].map(({ href, date }) => ({ url: `${SITE.url}${href}`, ...(date ? { lastModified: date } : {}) }));
 }

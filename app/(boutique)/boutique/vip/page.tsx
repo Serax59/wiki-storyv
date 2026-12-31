@@ -1,5 +1,6 @@
 import { Ajouter, Prix } from '@/components/boutique/Offre';
 import { Photo } from '@/components/boutique/Photo';
+import { Portes } from '@/components/boutique/Portes';
 import { Rangee } from '@/components/boutique/Reglages';
 import { TeteRayon } from '@/components/boutique/TeteRayon';
 import { Trace } from '@/components/Trace';
@@ -19,13 +20,13 @@ const COMMUNS = [
 export default function PageVip() {
   return (
     <div data-camp="guides" className="rayon">
-      <TeteRayon titre="VIP" texte="Trente jours par achat, sans abonnement." camp="guides" image="vip-cartes" />
+      <TeteRayon adresse="/boutique/vip/" titre="VIP" texte="Trente jours par achat, sans abonnement." camp="guides" image="vip-cartes" />
       <section className="cadre rayon__corps">
         <h2 className="sr-only">Les trois VIP</h2>
         <ul className="vips">
           {VIP.map((vip, i) => (
             <Rangee key={vip.nom} nom={vip.nom}>
-              <Photo src={vip.photos[0]} priorite />
+              <Photo src={vip.photos[0]} alt={vip.nom} priorite />
               <h3>{vip.nom}</h3>
               <p className="vips__prix">
                 <Prix nom={vip.nom} euros={vip.euros} /> les 30 jours
@@ -56,6 +57,7 @@ export default function PageVip() {
             ))}
           </ul>
         </div>
+        <Portes sauf="vip" />
       </section>
     </div>
   );

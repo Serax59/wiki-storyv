@@ -63,7 +63,7 @@ export const RAYONS: Rayon[] = [
     id: 'vehicules',
     titre: 'Véhicules',
     menu: 'Véhicules',
-    texte: 'Des modèles introuvables au concessionnaire.',
+    texte: 'Ce que le concessionnaire ne vend pas.',
     livraison: 'Livré dans ton garage. Il est à toi pour de bon.',
     camp: 'actualites',
     articles: [

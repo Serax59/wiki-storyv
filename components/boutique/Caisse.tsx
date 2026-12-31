@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useState, type FormEvent } from 'react';
+import { flushSync } from 'react-dom';
 import { articleDe, enCoins, enEuros, JETON_TEBEX } from '@/lib/boutique';
 import { changerQuantite, contenuPanier, usePanier, viderPanier } from '@/lib/panier';
 import { relireReglages, useReglages } from '@/lib/reglages';
@@ -9,6 +10,7 @@ import { Bouton } from '../Bouton';
 import { minus, plus, x } from '../icones/traces';
 import { Trace } from '../Trace';
 import { Photo } from './Photo';
+import { Portes } from './Portes';
 
 const MESSAGES = {
   change: 'La boutique a changé pendant ta connexion. Rien n’a été débité\u00a0: vérifie ton panier puis relance le paiement.',
@@ -25,6 +27,7 @@ export const Caisse = () => {
   const [identifiant, setIdentifiant] = useState('');
   const [fautif, setFautif] = useState(false);
   const [paquets, setPaquets] = useState<Record<string, Paquet | null>>({});
+  const [retire, setRetire] = useState('');
   const occupe = message === 'attente';
   const { lus, ouverte, articles } = useReglages();
   const retires = lignes.filter(({ nom }) => (articles[nom]?.etat ?? 'normal') !== 'normal' || paquets[nom] === null).map(({ nom }) => nom);
@@ -62,6 +65,16 @@ export const Caisse = () => {
   const prixDe = (nom: string) => paquets[nom]?.total_price ?? articleDe(nom)!.euros;
   const total = lignes.reduce((somme, { nom, quantite }) => somme + Math.round(prixDe(nom) * 100) * quantite, 0) / 100;
 
+  const retirer = (nom: string, rang: number) => {
+    flushSync(() => {
+      changerQuantite(nom, 0);
+      setRetire(nom);
+      if (lignes.length === 1) setMessage(null);
+    });
+    const restants = document.querySelectorAll<HTMLElement>('[data-retirer]');
+    (restants[Math.min(rang, restants.length - 1)] ?? document.querySelector<HTMLElement>('.porte'))?.focus();
+  };
+
   const envoyer = (event: FormEvent) => {
     event.preventDefault();
     if (bloque) return;
@@ -72,20 +85,20 @@ export const Caisse = () => {
 
   return (
     <>
-      <p className="caisse__message" role="status" hidden={!message}>
-        {message && MESSAGES[message]}
+      <p className={message ? 'caisse__message' : 'sr-only'} role="status">
+        {message ? MESSAGES[message] : retire && `Retiré du panier\u00a0: ${retire}.`}
       </p>
       {lignes.length === 0 ? (
         !message && (
-          <div className="caisse__vide">
-            <p>Ton panier est vide.</p>
-            <Bouton href="/boutique/">Voir les catégories</Bouton>
-          </div>
+          <>
+            <p className="caisse__vide">Ton panier est vide.</p>
+            <Portes titre="Choisis une catégorie" />
+          </>
         )
       ) : (
         <div className="caisse">
-          <ul className="caisse__lignes">
-            {lignes.map(({ nom, quantite }) => {
+          <ul className="caisse__lignes" inert={occupe}>
+            {lignes.map(({ nom, quantite }, rang) => {
               const { photos, detail, multiple } = articleDe(nom)!;
               return (
                 <li key={nom}>
@@ -96,17 +109,17 @@ export const Caisse = () => {
                   </div>
                   {multiple && (
                     <div className="caisse__quantite" role="group" aria-label={`Quantité de ${nom}`}>
-                      <button type="button" className="bouton-icone" aria-label="Un de moins" disabled={quantite === 1} onClick={() => changerQuantite(nom, quantite - 1)}>
+                      <button type="button" className="bouton-icone" aria-label="Un de moins" aria-disabled={quantite === 1} onClick={() => quantite > 1 && changerQuantite(nom, quantite - 1)}>
                         <Trace trace={minus} taille={18} />
                       </button>
                       <output>{quantite}</output>
-                      <button type="button" className="bouton-icone" aria-label="Un de plus" disabled={quantite === 10} onClick={() => changerQuantite(nom, quantite + 1)}>
+                      <button type="button" className="bouton-icone" aria-label="Un de plus" aria-disabled={quantite === 10} onClick={() => quantite < 10 && changerQuantite(nom, quantite + 1)}>
                         <Trace trace={plus} taille={18} />
                       </button>
                     </div>
                   )}
                   <span className="prix">{enCoins(prixDe(nom) * quantite)}</span>
-                  <button type="button" className="bouton-icone" aria-label={`Retirer ${nom}`} onClick={() => changerQuantite(nom, 0)}>
+                  <button type="button" className="bouton-icone" aria-label={`Retirer ${nom}`} data-retirer onClick={() => retirer(nom, rang)}>
                     <Trace trace={x} taille={20} />
                   </button>
                 </li>
