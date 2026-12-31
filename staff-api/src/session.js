@@ -50,7 +50,7 @@ export const liste = (valeur) => (valeur ?? '').split(',').map((element) => elem
 export const auMoins = (user, grade) => GRADES.indexOf(user.level) >= GRADES.indexOf(grade);
 const gradeDe = (env, { roles = [], proprietaire }) => (proprietaire ? 'admin' : GRADES.findLast((grade) => liste(env[`ROLES_${grade.toUpperCase()}`]).some((role) => roles.includes(role))) ?? null);
 const droitsDe = (env, membre) => {
-  if (!env.DISCORD_CLIENT_SECRET) {
+  if (env.BOT_URL) {
     const { level, categories } = membre.wiki ?? {};
     return GRADES.includes(level) && Array.isArray(categories) ? { level, categories } : null;
   }
@@ -85,6 +85,13 @@ const demanderBot = async (env, chemin, corps) => {
     return null;
   });
   return { statut: reponse?.status ?? null, donnees: (await reponse?.json().catch(() => null)) ?? null };
+};
+const lireParBot = async (env, acces) => {
+  const reponse = await demander(`${DISCORD}/users/@me`, { headers: { authorization: `Bearer ${acces}` } });
+  const { id } = (reponse?.ok && (await reponse.json().catch(() => null))) || {};
+  if (!id) return { statut: null, membre: null };
+  const { statut, donnees } = await demanderBot(env, 'membre', { id });
+  return { statut, membre: statut === 200 ? donnees : null };
 };
 const exigerBot = async (env, chemin, corps) => {
   if (!env.BOT_URL) throw new HttpError(404, 'Introuvable.');
@@ -198,7 +205,7 @@ export const demarrerConnexion = (env) => {
     client_id: env.DISCORD_CLIENT_ID,
     redirect_uri: `${env.API_URL}/callback`,
     response_type: 'code',
-    scope: 'identify guilds guilds.members.read',
+    scope: env.BOT_URL ? 'identify' : 'identify guilds guilds.members.read',
     state: etat,
     code_challenge: createHash('sha256').update(preuve).digest('base64url'),
     code_challenge_method: 'S256',
@@ -233,11 +240,11 @@ export const terminerConnexion = async (env, { entetes, parametres, ip }) => {
   if (!echange?.ok) return echec('discord');
   const acces = (await echange.json().catch(() => null))?.access_token;
   if (!acces) return echec('discord');
-  const { statut, membre } = await lireMembre(env, acces);
+  const { statut, membre } = await (env.BOT_URL ? lireParBot : lireMembre)(env, acces);
   if (!membre) return echec([403, 404].includes(statut) ? 'pas-membre' : 'discord');
   const droits = droitsDe(env, membre);
   if (!droits) return echec('pas-staff');
   reseauxStaff.add(ip);
-  const { user, cookies } = ouvrirSession(membre, droits, acces);
+  const { user, cookies } = ouvrirSession(membre, droits, env.BOT_URL ? null : acces);
   return { user, cookies: [effacer, ...cookies] };
 };

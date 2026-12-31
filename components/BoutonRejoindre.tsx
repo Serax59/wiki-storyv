@@ -3,12 +3,11 @@
 import { useEffect, useState, type MouseEvent } from 'react';
 import { createPortal } from 'react-dom';
 import { SITE } from '@/lib/site';
-import { retenirAcces, verifierAcces } from '@/lib/staff/admin';
-import { panelUrl } from '@/lib/staff/api';
+import { verifierAcces } from '@/lib/staff/admin';
+import { loginUrl, panelUrl } from '@/lib/staff/api';
 import { Bouton } from './Bouton';
 import { Fenetre } from './Fenetre';
-import { FormulaireCode } from './FormulaireCode';
-import { shieldCheck } from './icones/traces';
+import { discord, shieldCheck } from './icones/traces';
 import { Trace } from './Trace';
 
 type Props = { className?: string; taille: 'grand' | 'compact'; variante?: 'principal' | 'secondaire' };
@@ -48,13 +47,11 @@ export const BoutonRejoindre = ({ className = '', taille, variante = 'principal'
               Rejoindre le Discord
             </Bouton>
             <h3>Tu es dans le staff&nbsp;?</h3>
-            <p>Connecte-toi ici. Si ton grade donne accès au site, le bouton Admin remplace celui du Discord.</p>
-            <FormulaireCode
-              onConnecte={() => {
-                retenirAcces(true);
-                window.location.reload();
-              }}
-            />
+            <p>Connecte-toi avec ton compte Discord. Si ton grade donne accès au site, le bouton Admin remplace celui du Discord.</p>
+            <a className="bouton bouton--secondaire bouton--grand" href={loginUrl}>
+              <Trace trace={discord} taille={22} />
+              Se connecter
+            </a>
           </Fenetre>,
           document.body,
         )}
