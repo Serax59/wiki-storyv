@@ -52,7 +52,6 @@
 :is(.phare__choix, .galerie__vues) button[aria-pressed='true'] { opacity: 1; box-shadow: 0 6px 0 -3px var(--camp); }
 
 .portes { display: grid; gap: 12px; }
-.portes-suite .portes { margin-top: 22px; }
 .porte { position: relative; isolation: isolate; display: grid; grid-template-columns: 1fr 42%; align-items: center; min-height: 132px; padding: 16px 14px 16px 22px; border-radius: var(--rayon); overflow: hidden; box-shadow: var(--ombre-contact); }
 .porte__fond { position: absolute; inset: 0; z-index: -1; }
 .porte__fond::after { content: ''; position: absolute; inset: 0; background: radial-gradient(closest-side, rgb(var(--camp-rvb) / 0.14), transparent) var(--halo, 105% 50%) / 75% 170% no-repeat, rgb(11 13 12 / 0.62); }
@@ -96,7 +95,12 @@
 
 .fiche .fenetre__griffe { display: none; }
 .fiche .fenetre__contenu { padding-top: 16px; }
-.galerie__photo .photo { border-radius: var(--rayon); }
+.galerie__photo { border-radius: var(--rayon); overflow: hidden; }
+.galerie__photo > div { will-change: opacity; }
+:is(.galerie__photo, .galerie__vues) .photo--rendu { background: url('/fonds/scene-violet-960.avif') center / cover, var(--couche); }
+:is(.galerie__photo, .galerie__vues, .vips) .photo--vip { background: url('/fonds/scene-jaune-960.avif') center / cover, var(--couche); }
+:is(.galerie__photo, .galerie__vues) .photo--arme { background: url('/fonds/scene-rouge-960.avif') center / cover, var(--couche); }
+.galerie__vues .photo img { will-change: transform; }
 .galerie__vues { display: flex; gap: 8px; margin-top: 10px; }
 .fiche__bas { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px 28px; margin-top: 22px; }
 .fiche__bas > div { flex: 1 1 16rem; }
@@ -133,8 +137,8 @@
 :is(.vips, .packs) dd { flex: none; color: var(--blanc); font-weight: 700; font-variant-numeric: tabular-nums; }
 .vips [data-vide] dd { color: var(--trait-fort); }
 .vips dd { flex: 0 1 auto; max-width: 58%; text-align: right; text-wrap: balance; }
-.communs, .portes-suite { margin-top: clamp(2.5rem, 2rem + 2vw, 4rem); }
-:is(.communs, .portes-suite) h2 { font-size: clamp(1.5rem, 1.3rem + 0.9vw, 2.125rem); letter-spacing: -0.025em; }
+.communs { margin-top: clamp(2.5rem, 2rem + 2vw, 4rem); }
+.communs h2 { font-size: clamp(1.5rem, 1.3rem + 0.9vw, 2.125rem); letter-spacing: -0.025em; }
 .communs ul { display: grid; gap: 1px; margin-top: 22px; padding: 0; overflow: hidden; border-radius: var(--rayon); background: var(--trait); list-style: none; }
 .communs li { display: flex; align-items: center; gap: 18px; padding: 18px 22px; background: var(--panneau); }
 .communs .icone { flex: none; color: var(--camp); }

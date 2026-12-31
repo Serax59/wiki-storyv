@@ -17,6 +17,7 @@ const LAMES = [
   { debut: 0.24, longueur: 0.56, epaisseur: 0.1, retard: 0.08 },
 ];
 const HAUTEUR = 0.46;
+const CADENCE = 13;
 
 const entre = (min: number, max: number) => min + Math.random() * (max - min);
 const parmi = ([min, max]: [number, number]) => entre(min, max);
@@ -220,6 +221,10 @@ export const allumer = (toile: HTMLCanvasElement, { griffures = false, fixe = fa
 
   const boucler = (instant: number) => {
     image = 0;
+    if (instant - avant < CADENCE) {
+      relancer();
+      return;
+    }
     const pas = (instant - avant) / 1000;
     lourdeur = pas > 0.024 && pas < 0.2 ? lourdeur + 1 : Math.max(0, lourdeur - 0.5);
     if (lourdeur > 40 && braises.length > 24) {
@@ -239,7 +244,7 @@ export const allumer = (toile: HTMLCanvasElement, { griffures = false, fixe = fa
     if (toile.clientWidth === largeur && Math.abs(toile.clientHeight - hauteur) < 120) return;
     largeur = toile.clientWidth;
     hauteur = toile.clientHeight;
-    zoom = Math.min(devicePixelRatio || 1, 2, Math.sqrt(5e6 / (largeur * hauteur)));
+    zoom = Math.min(devicePixelRatio || 1, 1.5, Math.sqrt(2.6e6 / (largeur * hauteur)));
     toile.width = largeur * zoom;
     toile.height = hauteur * zoom;
     griffure = null;

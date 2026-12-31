@@ -1,6 +1,5 @@
 import { Ajouter, Prix } from '@/components/boutique/Offre';
 import { Photo } from '@/components/boutique/Photo';
-import { Portes } from '@/components/boutique/Portes';
 import { Rangee } from '@/components/boutique/Reglages';
 import { TeteRayon } from '@/components/boutique/TeteRayon';
 import { Trace } from '@/components/Trace';
@@ -57,7 +56,6 @@ export default function PageVip() {
             ))}
           </ul>
         </div>
-        <Portes sauf="vip" />
       </section>
     </div>
   );

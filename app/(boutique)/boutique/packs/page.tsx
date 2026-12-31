@@ -1,6 +1,5 @@
 import { Ajouter, Prix } from '@/components/boutique/Offre';
 import { Photo } from '@/components/boutique/Photo';
-import { Portes } from '@/components/boutique/Portes';
 import { Rangee } from '@/components/boutique/Reglages';
 import { TeteRayon } from '@/components/boutique/TeteRayon';
 import { PACKS } from '@/lib/boutique';
@@ -40,7 +39,6 @@ export default function PagePacks() {
             </Rangee>
           ))}
         </ul>
-        <Portes sauf="packs" />
       </section>
     </div>
   );

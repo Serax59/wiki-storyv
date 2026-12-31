@@ -1,5 +1,4 @@
 import { Etal } from '@/components/boutique/Etal';
-import { Portes } from '@/components/boutique/Portes';
 import { TeteRayon } from '@/components/boutique/TeteRayon';
 import { RAYONS } from '@/lib/boutique';
 import { metaPage } from '@/lib/site';
@@ -28,7 +27,6 @@ export default async function PageRayon({ params }: Props) {
       <section className="cadre rayon__corps">
         <h2 className="sr-only">Articles</h2>
         <Etal articles={articles} livraison={livraison} complet />
-        <Portes sauf={id} />
       </section>
     </div>
   );

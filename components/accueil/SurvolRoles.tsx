@@ -5,14 +5,23 @@ import { useEffect, useRef } from 'react';
 const DIRECT = 30;
 const VERS_LA_SCENE = 140;
 const PREPARATION = 600;
+const PAUSE = 90;
+
+const attendre = (ms: number) => new Promise((suite) => window.setTimeout(suite, ms));
 
 const preparer = async (section: HTMLElement) => {
   if (!matchMedia('(min-width: 1024px)').matches) return;
-  const images = [...section.querySelectorAll<HTMLImageElement>('.roles__fonds img, .role__objet img')];
-  for (const image of images) image.loading = 'eager';
-  await Promise.allSettled(images.map((image) => image.decode()));
-  section.dataset.prepare = '';
-  window.setTimeout(() => delete section.dataset.prepare, PREPARATION);
+  const teintes = [...section.querySelectorAll<HTMLElement>('.roles__teinte')];
+  const roles = [...section.querySelectorAll<HTMLElement>('.role')];
+  for (const calque of teintes.flatMap((teinte, i) => [teinte, roles[i]!])) {
+    const images = [...calque.querySelectorAll<HTMLImageElement>('.roles__teinte img, .role__objet img')];
+    for (const image of images) image.loading = 'eager';
+    await Promise.allSettled(images.map((image) => image.decode()));
+    calque.dataset.prepare = '';
+    await attendre(PAUSE);
+  }
+  await attendre(PREPARATION);
+  for (const calque of [...teintes, ...roles]) delete calque.dataset.prepare;
 };
 
 export const SurvolRoles = () => {
@@ -30,7 +39,7 @@ export const SurvolRoles = () => {
         approche.disconnect();
         void preparer(section);
       },
-      { rootMargin: '500px' },
+      { rootMargin: '900px' },
     );
     approche.observe(section);
 

@@ -12,9 +12,9 @@ const PORTES: { id: string; titre: string; texte: string; camp: Camp; image: str
   { id: 'objets', titre: 'Objets', texte: 'Boosts, nitros, slot personnage', camp: 'faq', image: 'objets' },
 ];
 
-const Liste = ({ sauf }: { sauf?: string }) => (
+export const Portes = () => (
   <ul className="portes">
-    {PORTES.filter(({ id }) => id !== sauf).map(({ id, titre, texte, camp, image }) => (
+    {PORTES.map(({ id, titre, texte, camp, image }) => (
       <li key={id} data-camp={camp}>
         <Lien href={`/boutique/${id}/`} className="porte">
           <Fond camp={camp} sizes="(min-width: 600px) 700px, 100vw" className="porte__fond" />
@@ -28,13 +28,3 @@ const Liste = ({ sauf }: { sauf?: string }) => (
     ))}
   </ul>
 );
-
-export const Portes = ({ sauf, titre = sauf && 'Il te faut quoi d’autre\u00a0?' }: { sauf?: string; titre?: string }) =>
-  !titre ? (
-    <Liste />
-  ) : (
-    <div className="portes-suite">
-      <h2>{titre}</h2>
-      <Liste sauf={sauf} />
-    </div>
-  );

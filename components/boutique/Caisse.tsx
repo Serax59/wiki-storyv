@@ -10,7 +10,6 @@ import { Bouton } from '../Bouton';
 import { minus, plus, x } from '../icones/traces';
 import { Trace } from '../Trace';
 import { Photo } from './Photo';
-import { Portes } from './Portes';
 
 const MESSAGES = {
   change: 'La boutique a changé pendant ta connexion. Rien n’a été débité\u00a0: vérifie ton panier puis relance le paiement.',
@@ -72,7 +71,7 @@ export const Caisse = () => {
       if (lignes.length === 1) setMessage(null);
     });
     const restants = document.querySelectorAll<HTMLElement>('[data-retirer]');
-    (restants[Math.min(rang, restants.length - 1)] ?? document.querySelector<HTMLElement>('.porte'))?.focus();
+    (restants[Math.min(rang, restants.length - 1)] ?? document.querySelector<HTMLElement>('.caisse__vide a'))?.focus();
   };
 
   const envoyer = (event: FormEvent) => {
@@ -90,10 +89,10 @@ export const Caisse = () => {
       </p>
       {lignes.length === 0 ? (
         !message && (
-          <>
-            <p className="caisse__vide">Ton panier est vide.</p>
-            <Portes titre="Choisis une catégorie" />
-          </>
+          <div className="caisse__vide">
+            <p>Ton panier est vide.</p>
+            <Bouton href="/boutique/">Voir les catégories</Bouton>
+          </div>
         )
       ) : (
         <div className="caisse">
