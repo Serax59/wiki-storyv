@@ -107,7 +107,7 @@ turndown.addRule('image', {
   replacement: (_content, node) => {
     const img = node as HTMLImageElement;
     const src = img.getAttribute('data-path') || img.getAttribute('src')?.replace(BASE_PATH, '') || '';
-    return src ? `![${(img.getAttribute('alt') ?? '').replace(/[[\]\s]+/g, ' ')}](${src})` : '';
+    return src ? `![${(img.getAttribute('alt') ?? '').replace(/[[\]\\\s]+/g, ' ')}](${src})` : '';
   },
 });
 turndown.addRule('titre', {

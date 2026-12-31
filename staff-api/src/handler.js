@@ -92,9 +92,13 @@ const routes = {
     return { ouvert: true, parCode: parCode(env), ...lireEtat(entetes) };
   },
 
-  'POST /code': async (env, demande) => envoyerCode(env, await demande.lireJson(CODE_MAX), demande.ip),
+  'POST /code': async (env, demande) => {
+    if (!parCode(env)) throw new HttpError(404, 'Introuvable.');
+    return envoyerCode(env, await demande.lireJson(CODE_MAX), demande.ip);
+  },
 
   'POST /connexion': async (env, demande) => {
+    if (!parCode(env)) throw new HttpError(404, 'Introuvable.');
     const { user, cookies } = await verifierCode(env, await demande.lireJson(CODE_MAX));
     noter(env.JOURNAL_STAFF, user, 'connexion');
     return { corps: { ok: true }, cookies };

@@ -77,7 +77,8 @@ export const Partie = ({ reserve, manche }: { reserve: QuestionQuiz[]; manche: n
     if (finie || repondue) return;
     const surTouche = (event: KeyboardEvent) => {
       if (event.ctrlKey || event.metaKey || event.altKey || document.querySelector('dialog[open]')) return;
-      if ((event.target as Element).closest('input, textarea, select')) return;
+      const cible = event.target as Element;
+      if (!cible.matches('body, main') && !cible.closest('.partie')) return;
       liste.current?.querySelectorAll('button')[Number(event.key) - 1]?.click();
     };
     window.addEventListener('keydown', surTouche);

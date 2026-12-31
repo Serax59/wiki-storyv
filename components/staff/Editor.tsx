@@ -254,6 +254,7 @@ export const Toolbar = ({ onPickImage, onChange }: { onPickImage: () => void; on
 
 export const Editor = ({ initialHtml, onChange, onImage, onOutline, editorRef }: Props) => {
   const timer = useRef<number | undefined>(undefined);
+  const [choisie, setChoisie] = useState<{ img: HTMLImageElement; alt: string } | null>(null);
 
   const refreshOutline = () => {
     const root = editorRef.current;
@@ -270,10 +271,12 @@ export const Editor = ({ initialHtml, onChange, onImage, onOutline, editorRef }:
     if (editorRef.current) editorRef.current.innerHTML = initialHtml;
     exec('defaultParagraphSeparator', 'p');
     refreshOutline();
+    setChoisie(null);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [initialHtml]);
 
   const changed = () => {
+    if (choisie && !choisie.img.isConnected) setChoisie(null);
     onChange();
     window.clearTimeout(timer.current);
     timer.current = window.setTimeout(refreshOutline, 250);
@@ -300,30 +303,49 @@ export const Editor = ({ initialHtml, onChange, onImage, onOutline, editorRef }:
     if ((e.key === 'Delete' || e.key === 'Backspace') && document.querySelector('.staff-editor img.is-selected')) {
       e.preventDefault();
       document.querySelector('.staff-editor img.is-selected')?.remove();
+      setChoisie(null);
       changed();
     }
   };
 
   const onClick = (e: React.MouseEvent<HTMLDivElement>) => {
     editorRef.current?.querySelectorAll('img.is-selected').forEach((img) => img.classList.remove('is-selected'));
-    if (e.target instanceof HTMLImageElement) e.target.classList.add('is-selected');
+    const img = e.target instanceof HTMLImageElement ? e.target : null;
+    img?.classList.add('is-selected');
+    setChoisie(img && { img, alt: img.alt });
   };
 
   return (
-    <div
-      ref={editorRef}
-      className="staff-editor prose"
-      contentEditable
-      suppressContentEditableWarning
-      role="textbox"
-      aria-multiline="true"
-      aria-label="Contenu de la page"
-      spellCheck
-      onInput={changed}
-      onPaste={onPaste}
-      onDrop={onDrop}
-      onKeyDown={onKeyDown}
-      onClick={onClick}
-    />
+    <>
+      <div
+        ref={editorRef}
+        className="staff-editor prose"
+        contentEditable
+        suppressContentEditableWarning
+        role="textbox"
+        aria-multiline="true"
+        aria-label="Contenu de la page"
+        spellCheck
+        onInput={changed}
+        onPaste={onPaste}
+        onDrop={onDrop}
+        onKeyDown={onKeyDown}
+        onClick={onClick}
+      />
+      {choisie && (
+        <label className="staff-image">
+          <span className="etiquette">Description de l’image</span>
+          <input
+            className="champ"
+            value={choisie.alt}
+            onChange={(e) => {
+              choisie.img.alt = e.target.value;
+              setChoisie({ img: choisie.img, alt: e.target.value });
+              onChange();
+            }}
+          />
+        </label>
+      )}
+    </>
   );
 };

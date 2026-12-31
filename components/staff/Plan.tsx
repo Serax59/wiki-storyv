@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useId, useRef, useState, type RefObject } from 'react';
+import { animationsLancees } from '@/lib/animations';
 import type { OutlineItem } from './Editor';
 
 type Props = { items: OutlineItem[]; editorRef: RefObject<HTMLDivElement | null> };
@@ -37,7 +38,7 @@ export const Plan = ({ items, editorRef }: Props) => {
   useEffect(() => {
     const boite = liste.current;
     const ligne = boite?.children[active] as HTMLElement | undefined;
-    if (boite && ligne) boite.scrollTo({ top: ligne.offsetTop - (boite.clientHeight - ligne.offsetHeight) / 2, behavior: 'smooth' });
+    if (boite && ligne) boite.scrollTo({ top: ligne.offsetTop - (boite.clientHeight - ligne.offsetHeight) / 2, behavior: animationsLancees() ? 'smooth' : 'instant' });
   }, [active]);
 
   if (items.length === 0) return null;
@@ -47,7 +48,7 @@ export const Plan = ({ items, editorRef }: Props) => {
       <ol className="staff-outline" ref={liste}>
         {items.map((o) => (
           <li key={o.index} className={o.level === 3 ? 'is-sub' : ''}>
-            <button type="button" aria-current={active === o.index ? 'location' : undefined} onClick={() => titres()[o.index]?.scrollIntoView({ behavior: 'smooth', block: 'start' })}>
+            <button type="button" aria-current={active === o.index ? 'location' : undefined} onClick={() => titres()[o.index]?.scrollIntoView({ behavior: animationsLancees() ? 'smooth' : 'instant', block: 'start' })}>
               {o.text}
             </button>
           </li>
