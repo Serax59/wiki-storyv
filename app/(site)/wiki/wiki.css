@@ -42,6 +42,8 @@
 .regle:target .regle__numero { color: var(--camp); }
 .copie-regle { position: fixed; bottom: 24px; left: 50%; z-index: 30; width: max-content; max-width: calc(100% - 2 * var(--marge)); padding: 12px 20px; border-radius: var(--rayon); background: var(--panneau-haut); box-shadow: var(--ombre-contact); color: var(--blanc); font-weight: 700; line-height: 1.4; translate: -50% 0; pointer-events: none; }
 .copie-regle:empty { padding: 0; }
+:where(html[data-anime='oui']) :is(.copier__bulle, .copie-regle):not(:empty) { animation: surgir 180ms var(--courbe); }
+@keyframes surgir { from { opacity: 0; transform: translateY(6px); } }
 
 .prose > .exemples { grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: 12px; margin-top: 0.9em; }
 .exemple { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 12px; padding: 18px 20px; border-radius: var(--rayon); background: var(--panneau); line-height: 1.55; }

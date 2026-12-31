@@ -45,7 +45,7 @@ export const Reglement = () => {
       {VOLETS.map(({ cle, titre, camp, chapitres }) => (
         <section key={cle} className={`code__volet code__volet--${cle}`} data-camp={camp}>
           <Griffes coin="bas" camp={camp} sizes="260px" />
-          {cle === 'tous' && <p className="code__regle">Une scène perdue mais bien jouée vaut mieux qu’une victoire gagnée en trichant avec les règles.</p>}
+          {cle === 'tous' && <p className="code__regle">Une scène perdue mais bien jouée vaut mieux qu’une victoire gagnée en trichant.</p>}
           <h3>{titre}</h3>
           <Liste
             niveau="h4"

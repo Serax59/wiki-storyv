@@ -62,7 +62,7 @@ export const FAQ: Question[] = [
   },
   {
     q: 'Story V est-il gratuit\u00a0?',
-    a: 'Oui. FiveM est gratuit et le serveur aussi. Il te faut seulement une copie de GTA\u00a0V sur PC.',
+    a: 'Oui. FiveM et le serveur sont gratuits. GTA\u00a0V sur PC\u00a0? La ville t’est ouverte.',
     lien: { href: '/guides/installer-fivem/', texte: 'Installer FiveM' },
   },
   {
