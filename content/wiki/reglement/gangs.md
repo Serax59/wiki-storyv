@@ -17,14 +17,13 @@ La force d'un groupe se mesure à la qualité de son RP, pas au nombre d'armes d
 
 | Statut | C'est quoi | Membres minimum |
 |---|---|---|
-| **Projet** | Un groupe qui fait ses preuves dans la rue. Il n'a pas de territoire officiel. | 6 |
-| **Gang / organisation** | Un groupe reconnu, avec une histoire validée et un quartier. | 10 |
-| **Cartel / syndicat** | Une organisation d'élite qui pèse sur toute l'économie illégale. | 12 |
+| **Gang / organisation** | Un groupe reconnu, avec une histoire validée et un quartier. | 6 |
+| **Cartel / syndicat** | Une organisation d'élite qui pèse sur toute l'économie illégale. | 8 |
 
 - **Nom du groupe** : c'est vous qui l'inventez. On ne reprend pas le nom d'un gang de GTA, ni celui d'un groupe vu sur un autre serveur.
 - **Réputation** : tant que vous n'avez rien revendiqué, personne ne vous connaît en ville.
-- **Petits et grands** : un projet craint un gang installé. Il ne lui parle pas d'égal à égal.
-- **Véhicules** : ils vont avec le style du groupe, et vous avez deux exemplaires au maximum du même modèle. Un projet se déplace avec 5 véhicules au maximum.
+- **Petits et grands** : un groupe pas encore validé craint un gang installé. Il ne lui parle pas d'égal à égal.
+- **Véhicules** : ils vont avec le style du groupe, et vous avez deux exemplaires au maximum du même modèle. Un groupe pas encore validé se déplace avec 5 véhicules au maximum.
 
 ## La vie du groupe
 

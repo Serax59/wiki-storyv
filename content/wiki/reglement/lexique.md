@@ -65,6 +65,6 @@ Ta réputation suit ton palier. Avant d'être reconnu, reste modeste.
 |---|---|
 | **Seul** | « Je travaille pour moi. » |
 | **Entre amis** | « On est une petite équipe. » |
-| **Projet** | « On monte quelque chose dans le coin. » |
+| **Groupe pas encore validé** | « On monte quelque chose dans le coin. » |
 | **Gang ou organisation** | Ton nom et ton quartier. |
 | **Cartel ou syndicat** | Ton nom suffit : la ville le connaît. |

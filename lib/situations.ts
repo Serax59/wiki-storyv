@@ -412,11 +412,11 @@ export const SITUATIONS: Situation[] = [
     objet: 'cles',
   },
   {
-    situation: "Ton groupe débute au statut Projet. Combien de membres au minimum ?",
-    choix: ["6", "10", "12"],
+    situation: "Ton groupe veut être reconnu comme gang. Combien de membres au minimum ?",
+    choix: ["6", "8", "12"],
     page: '/wiki/reglement/gangs/',
     ancre: 'les-paliers-d-un-groupe',
-    regle: "Projet. C'est quoi : Un groupe qui fait ses preuves dans la rue. Il n'a pas de territoire officiel. Membres minimum : 6.",
+    regle: "Gang / organisation. C'est quoi : Un groupe reconnu, avec une histoire validée et un quartier. Membres minimum : 6.",
     objet: 'bombe',
   },
   {

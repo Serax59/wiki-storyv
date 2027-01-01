@@ -64,5 +64,5 @@ Ce qu'il faut pour que le staff accepte ton attaque.
 - **Délai** : l'attaque a lieu dans les 2 jours après l'accord du staff.
 - **Répit** : un labo attaqué reste tranquille pendant 7 jours, que l'attaque ait réussi ou non.
 - **Info volée** : si l'info vient d'un live ou du Discord, l'attaque est annulée et sanctionnée.
-- **Un contre un** : un groupe en attaque un autre, sans alliance. Un groupe au stade de projet n'y participe pas. C'est pareil pour une commande d'armes.
+- **Un contre un** : un groupe en attaque un autre, sans alliance. Un groupe pas encore validé n'y participe pas. C'est pareil pour une commande d'armes.
 - **Labo gagné** : le nouveau propriétaire propose un autre emplacement au staff sous 24 heures.
