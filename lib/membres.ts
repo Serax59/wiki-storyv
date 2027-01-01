@@ -1,15 +1,19 @@
 import donnees from './membres.json';
 
-type Palier = { nom: string; minimum: number; phrase: string };
+type Palier = { nom: string; minimum: number; maximum?: number; phrase: string };
 
 const { legal, illegal }: Record<'legal' | 'illegal', Palier[]> = donnees;
 
 const net = (texte: string) => texte.replace(/[|<>*_`[\]\\]/g, '');
 
-const tableau = (titre: string, chef: string, paliers: Palier[]) =>
-  paliers.length
-    ? [`| ${titre} | Membres minimum, ${chef} compris |`, '|---|---|', ...paliers.map(({ nom, minimum, phrase }) => `| **${net(nom)}**${phrase ? `, ${net(phrase)}` : ''} | ${minimum} |`)].join('\n')
+const nombre = ({ minimum, maximum }: Palier) => (!maximum ? `${minimum} minimum` : maximum === minimum ? `${minimum}` : `${minimum} à ${maximum}`);
+
+const tableau = (titre: string, chef: string, paliers: Palier[]) => {
+  const limite = paliers.some(({ maximum }) => maximum);
+  return paliers.length
+    ? [`| ${titre} | Membres${limite ? '' : ' minimum'}, ${chef} compris |`, '|---|---|', ...paliers.map((palier) => `| **${net(palier.nom)}**${palier.phrase ? `, ${net(palier.phrase)}` : ''} | ${limite ? nombre(palier) : palier.minimum} |`)].join('\n')
     : '';
+};
 
 const plusPetit = Math.min(...illegal.map(({ minimum }) => minimum));
 
