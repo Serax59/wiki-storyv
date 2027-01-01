@@ -1,0 +1,8 @@
+{
+  "legal": [],
+  "illegal": [
+    { "nom": "Gang", "minimum": 6, "phrase": "avec un quartier" },
+    { "nom": "Organisation", "minimum": 6, "phrase": "avec un quartier" },
+    { "nom": "Cartel ou syndicat", "minimum": 8, "phrase": "l’élite du milieu" }
+  ]
+}

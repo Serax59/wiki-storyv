@@ -15,6 +15,8 @@ essentiel:
 
 Ce qu'on attend d'un patron et de son co-patron.
 
+{{paliersLegal}}
+
 - **Direction** : une entreprise a un patron et un co-patron. Les deux sont obligatoires, et ils ne sont jamais plus de deux.
 - **Une seule affaire** : tu ne diriges pas deux entreprises en même temps, même si la seconde est sur un autre serveur.
 - **Absence** : à partir de 3 jours d'absence, ou si tu es banni, tu préviens ton référent et tu laisses la main au co-patron.

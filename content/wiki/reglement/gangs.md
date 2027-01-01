@@ -15,21 +15,19 @@ essentiel:
 
 La force d'un groupe se mesure à la qualité de son RP, pas au nombre d'armes dans son coffre.
 
-| Statut | C'est quoi | Membres minimum |
-|---|---|---|
-| **Gang / organisation** | Un groupe reconnu, avec une histoire validée et un quartier. | 6 |
-| **Cartel / syndicat** | Une organisation d'élite qui pèse sur toute l'économie illégale. | 8 |
+{{paliersIllegal}}
 
-- **Nom du groupe** : c'est vous qui l'inventez. On ne reprend pas le nom d'un gang de GTA, ni celui d'un groupe vu sur un autre serveur.
+- **Membres** : sans le nombre de membres demandé, chef compris, ton dossier ne part pas.
+- **Groupes à reprendre** : la liste est dans le salon Offres-illégal du Discord. Chaque groupe a besoin d'un chef actif.
 - **Réputation** : tant que vous n'avez rien revendiqué, personne ne vous connaît en ville.
 - **Petits et grands** : un groupe pas encore validé craint un gang installé. Il ne lui parle pas d'égal à égal.
 - **Véhicules** : ils vont avec le style du groupe, et vous avez deux exemplaires au maximum du même modèle. Un groupe pas encore validé se déplace avec 5 véhicules au maximum.
 
 ## La vie du groupe
 
-Monter ton groupe, le faire vivre et rester joignable.
+Reprendre un groupe, le faire vivre et rester joignable.
 
-- **Dossier** : il contient l'histoire du groupe, le quartier visé, les membres avec leurs ID, le nom du chef et celui du second. Il présente aussi vos tenues, vos véhicules, vos grades, votre vocabulaire et vos objectifs.
+- **Dossier** : tu donnes son lien quand tu reprends un groupe. Il contient l'histoire du groupe, le quartier visé, les membres avec leurs ID, le nom du chef et celui du second. Il présente aussi vos tenues, vos véhicules, vos grades, votre vocabulaire et vos objectifs.
 - **Référent** : un membre du staff suit ton groupe. Tu lui signales les arrivées et les départs, avec les ID, et tout changement de chef.
 - **Recruter** : on recrute en jeu, par des scènes. On ne demande pas de vidéo de tirs pour entrer.
 - **Renvoyer** : un renvoi demande une vraie scène et une vraie raison. On ne renvoie jamais quelqu'un pour garder ses affaires.

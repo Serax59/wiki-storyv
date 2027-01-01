@@ -1,6 +1,7 @@
 import { execFileSync } from 'node:child_process';
 import { load } from 'js-yaml';
 import { comparer, type Changement, type Texte } from './comparer';
+import { remplir } from './membres';
 
 export type Version = {
   id: string;
@@ -55,8 +56,9 @@ const lireObjets = (noms: string[]) => {
 
 const enTexte = (valeur: unknown) => (typeof valeur === 'string' || typeof valeur === 'number' ? String(valeur).replace(/\s+/g, ' ').trim() : '');
 
-const lireTexte = (source: string | null, href: string): Texte | null => {
-  if (source === null) return null;
+const lireTexte = (brut: string | null, href: string): Texte | null => {
+  if (brut === null) return null;
+  const source = remplir(brut);
   const entete = HEADER.exec(source);
   let data: Record<string, unknown> = {};
   try {

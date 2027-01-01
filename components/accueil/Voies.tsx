@@ -21,7 +21,7 @@ const VOIES: Voie[] = [
     camp: 'illegal',
     nom: 'Illégal',
     phrase: 'Fais-toi un nom sans laisser de traces.',
-    texte: 'Les groupes se créent sur dossier, partent de zéro et se font un nom par le\u00a0RP.',
+    texte: 'Les groupes se reprennent sur dossier, partent de zéro et se font un nom par le\u00a0RP.',
     href: '/wiki/illegal/',
   },
   {

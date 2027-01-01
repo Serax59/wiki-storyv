@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { load } from 'js-yaml';
 import { ancreDe } from './ancre';
+import { remplir } from './membres';
 import { rendreSite, sansNumeros, texteBrut, titreBrut, typographie, typographieHtml } from './rendu';
 
 const ROOT = path.join(process.cwd(), 'content');
@@ -57,7 +58,7 @@ const toLines = (value: unknown) => {
 };
 
 const readPage = (file: string) => {
-  const source = fs.readFileSync(file, 'utf8');
+  const source = remplir(fs.readFileSync(file, 'utf8'));
   const header = HEADER.exec(source);
   const body = header ? source.slice(header[0].length) : source;
   try {

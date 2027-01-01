@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { MEMBRES } from './membres';
 
 
 export const SITE = {
@@ -76,8 +77,8 @@ export const FAQ: Question[] = [
     lien: { href: SITE.discord, texte: 'Rejoindre le Discord' },
   },
   {
-    q: 'Comment créer un groupe illégal\u00a0?',
-    a: 'Sur dossier, dans le salon Offres-illégal du Discord\u00a0: histoire, 6 membres minimum, territoire visé. Chaque groupe part de zéro.',
+    q: 'Comment avoir un groupe illégal\u00a0?',
+    a: `Sur dossier, dans le salon Offres-illégal du Discord\u00a0: clique sur «\u00a0Reprendre\u00a0», colle le lien de ton dossier et ajoute tes membres. Il te faut ${MEMBRES}.`,
     lien: { href: '/wiki/illegal/', texte: 'Découvrir l’illégal' },
   },
   {

@@ -1,5 +1,6 @@
 import type { CSSProperties } from 'react';
 import type { Camp } from '@/lib/camp';
+import { MEMBRES } from '@/lib/membres';
 import { SITE } from '@/lib/site';
 import { OBJETS, type Objet } from '@/lib/visuels';
 import { Fond } from '../Fond';
@@ -63,7 +64,7 @@ const ROLES: Role[] = [
     objet: 'cagoule',
     camp: 'illegal',
     phrase: 'Prépare ton coup, assume la suite.',
-    detail: 'Un groupe se crée sur dossier, à 6\u00a0membres minimum, et part de zéro.',
+    detail: `Un groupe se reprend sur dossier, avec ${MEMBRES}, et part de zéro.`,
     href: '/wiki/illegal/',
     lien: 'Découvrir l’illégal',
   },

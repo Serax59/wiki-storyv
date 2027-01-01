@@ -17,7 +17,7 @@ Envoie un message privé au bot **Story V**, puis choisis la raison dans le menu
 - **Demande de déban** : contester un ban.
 - **Plainte contre un staff** : un souci avec un membre du staff.
 - **Entreprise** : une question ou un souci sur ton entreprise. Pour en reprendre une, passe par le salon Offres-Emploi.
-- **Gang/Organisation** : une question ou un souci sur ton groupe. Pour en créer un, passe par le salon Offres-illégal.
+- **Gang/Organisation** : une question ou un souci sur ton groupe. Pour en reprendre un, passe par le salon Offres-illégal.
 
 Continue ensuite dans la même conversation. Un seul ticket ouvert à la fois.
 

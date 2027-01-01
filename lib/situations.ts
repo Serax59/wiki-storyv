@@ -304,7 +304,7 @@ export const SITUATIONS: Situation[] = [
     choix: ["Il doit être validé par le staff.", "Vous le prenez, le premier arrivé le garde.", "Il suffit d'être quatre et d'avoir une couleur."],
     page: '/wiki/reglement/illegal/',
     ancre: 'groupes-et-effectifs',
-    regle: "Validation : tout gang, organisation ou mafia doit être validé par le staff avant de revendiquer un statut ou un territoire. Le dossier se dépose en ticket Gang/Organisation.",
+    regle: "Validation : tout gang, organisation ou mafia doit être validé par le staff avant de revendiquer un statut ou un territoire. Le dossier se dépose dans le salon Offres-illégal du Discord.",
     objet: 'bombe',
   },
   {
@@ -412,11 +412,11 @@ export const SITUATIONS: Situation[] = [
     objet: 'cles',
   },
   {
-    situation: "Ton groupe veut être reconnu comme gang. Combien de membres au minimum ?",
-    choix: ["6", "8", "12"],
+    situation: "Tu veux reprendre un gang, mais il te manque des membres.",
+    choix: ["Tu complètes d'abord ton équipe.", "Tu envoies ton dossier et tu recrutes après.", "Tu comptes des joueurs qui ne sont pas au courant."],
     page: '/wiki/reglement/gangs/',
     ancre: 'les-paliers-d-un-groupe',
-    regle: "Gang / organisation. C'est quoi : Un groupe reconnu, avec une histoire validée et un quartier. Membres minimum : 6.",
+    regle: "Membres : sans le nombre de membres demandé, chef compris, ton dossier ne part pas.",
     objet: 'bombe',
   },
   {
