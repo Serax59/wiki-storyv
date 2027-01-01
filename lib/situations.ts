@@ -304,7 +304,7 @@ export const SITUATIONS: Situation[] = [
     choix: ["Il doit être validé par le staff.", "Vous le prenez, le premier arrivé le garde.", "Il suffit d'être quatre et d'avoir une couleur."],
     page: '/wiki/reglement/illegal/',
     ancre: 'groupes-et-effectifs',
-    regle: "Validation : tout gang, organisation ou mafia doit être validé par le staff avant de revendiquer un statut ou un territoire. Le dossier se dépose dans le salon Offres-illégal du Discord.",
+    regle: "Validation : tout gang, organisation ou mafia doit être validé par le staff avant de revendiquer un statut ou un territoire. Le dossier se dépose dans le salon Offres-Illégales du Discord.",
     objet: 'bombe',
   },
   {

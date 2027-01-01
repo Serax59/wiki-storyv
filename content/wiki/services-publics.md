@@ -6,7 +6,7 @@ order: 1
 essentiel:
   - "Police et EMS recrutent : tu postules, puis tu suis une formation."
   - Le gouvernement fonctionne par postes nommés ou élus en RP.
-  - Les recrutements ouverts sont annoncés dans le salon Offres-Emploi du Discord.
+  - Les recrutements ouverts sont annoncés dans le salon Offres-Légales du Discord.
 ---
 
 Chaque métier a ses règles : [police](/wiki/reglement/police/), [EMS](/wiki/reglement/ems/), [lois et justice](/wiki/reglement/lois-justice/).
@@ -22,7 +22,7 @@ Chaque métier a ses règles : [police](/wiki/reglement/police/), [EMS](/wiki/re
 
 ## Rejoindre un service
 
-Les services qui recrutent publient leurs annonces dans le salon Offres-Emploi du Discord : c'est là que tu postules. Il faut avoir **16 ans minimum**.
+Les services qui recrutent publient leurs annonces dans le salon Offres-Légales du Discord : c'est là que tu postules. Il faut avoir **16 ans minimum**.
 
 [Voir les offres d'emploi](https://discord.gg/TZwAuqecZ5)
 

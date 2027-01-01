@@ -78,7 +78,7 @@ export const FAQ: Question[] = [
   },
   {
     q: 'Comment avoir un groupe illégal\u00a0?',
-    a: `Sur dossier, dans le salon Offres-illégal du Discord\u00a0: clique sur «\u00a0Reprendre\u00a0», colle le lien de ton dossier et ajoute tes membres. Il te faut ${MEMBRES}.`,
+    a: `Sur dossier, dans le salon Offres-Illégales du Discord\u00a0: clique sur «\u00a0Reprendre\u00a0», colle le lien de ton dossier et ajoute tes membres. Il te faut ${MEMBRES}.`,
     lien: { href: '/wiki/illegal/', texte: 'Découvrir l’illégal' },
   },
   {

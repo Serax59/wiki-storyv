@@ -17,7 +17,7 @@ L'illégal crée de la tension et de belles scènes pour tout le monde : crimine
 
 Qui peut former un groupe officiel, et à combien vous venez sur une scène.
 
-- **Validation** : tout gang, organisation ou mafia doit être validé par le staff avant de revendiquer un statut ou un territoire. Le dossier se dépose dans le salon **Offres-illégal** du Discord.
+- **Validation** : tout gang, organisation ou mafia doit être validé par le staff avant de revendiquer un statut ou un territoire. Le dossier se dépose dans le salon **Offres-Illégales** du Discord.
 - **Effectif** : un groupe vient à 8 personnes au maximum sur une même scène armée.
 - **Renforts** : pendant une fusillade, on ne s'allie pas à un autre groupe pour dépasser cette limite.
 

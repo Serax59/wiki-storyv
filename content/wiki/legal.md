@@ -6,7 +6,7 @@ order: 1
 essentiel:
   - Les métiers libres sont ouverts à tous, sans entretien.
   - Chaque entreprise a un patron joueur qui recrute.
-  - Reprendre une entreprise se fait sur dossier, dans le salon Offres-Emploi du Discord.
+  - Reprendre une entreprise se fait sur dossier, dans le salon Offres-Légales du Discord.
 ---
 
 ## Métiers libres
@@ -18,7 +18,7 @@ Accessibles à tous, sans entretien : livreur, mineur, bûcheron, pêcheur, chau
 Garages, restaurants, concessionnaires, taxis, transport… Chaque entreprise a un **patron joueur** qui recrute ses employés.
 
 - Pour être embauché : contacte le patron en jeu ou regarde les annonces sur le Discord.
-- Pour **reprendre** une entreprise : clique sur « Reprendre une entreprise » dans le salon **Offres-Emploi** du Discord et remplis ton dossier. Le staff étudie chaque demande.
+- Pour **reprendre** une entreprise : clique sur « Reprendre une entreprise » dans le salon **Offres-Légales** du Discord et remplis ton dossier. Le staff étudie chaque demande.
 - Pour diriger ou travailler dans les règles : lis les [règles des entreprises](/wiki/reglement/entreprises/).
 
 ## Immobilier

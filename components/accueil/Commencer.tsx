@@ -23,7 +23,7 @@ const PARCOURS: { cle: string; nom: string; camp: Camp; etapes: Etape[] }[] = [
     camp: 'illegal',
     etapes: [
       { titre: 'Prépare ton dossier', texte: `Ton équipe et votre histoire, dans un document en ligne. Il te faut ${MEMBRES}.`, href: '/wiki/illegal/', lien: 'Découvrir l’illégal', objet: 'cagoule' },
-      { titre: 'Reprends un groupe', texte: 'Dans le salon Offres-illégal du Discord, colle le lien de ton dossier\u00a0: le staff étudie chaque demande.', href: SITE.discord, lien: 'Ouvrir le Discord', objet: 'telephone' },
+      { titre: 'Reprends un groupe', texte: 'Dans le salon Offres-Illégales du Discord, colle le lien de ton dossier\u00a0: le staff étudie chaque demande.', href: SITE.discord, lien: 'Ouvrir le Discord', objet: 'telephone' },
       { titre: 'Fais tes preuves', texte: 'Une fois validé, ton groupe part de zéro et grandit par paliers.', href: '/wiki/reglement/gangs/', lien: 'Voir les paliers', objet: 'billets' },
     ],
   },

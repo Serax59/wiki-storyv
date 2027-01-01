@@ -16,8 +16,8 @@ Envoie un message privé au bot **Story V**, puis choisis la raison dans le menu
 - **Remboursement** : perte due à un bug, avec preuve vidéo.
 - **Demande de déban** : contester un ban.
 - **Plainte contre un staff** : un souci avec un membre du staff.
-- **Entreprise** : une question ou un souci sur ton entreprise. Pour en reprendre une, passe par le salon Offres-Emploi.
-- **Gang/Organisation** : une question ou un souci sur ton groupe. Pour en reprendre un, passe par le salon Offres-illégal.
+- **Entreprise** : une question ou un souci sur ton entreprise. Pour en reprendre une, passe par le salon Offres-Légales.
+- **Gang/Organisation** : une question ou un souci sur ton groupe. Pour en reprendre un, passe par le salon Offres-Illégales.
 
 Continue ensuite dans la même conversation. Un seul ticket ouvert à la fois.
 

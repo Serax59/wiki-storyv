@@ -18,7 +18,7 @@ La force d'un groupe se mesure à la qualité de son RP, pas au nombre d'armes d
 {{paliersIllegal}}
 
 - **Membres** : sans le nombre de membres demandé, chef compris, ton dossier ne part pas.
-- **Groupes à reprendre** : la liste est dans le salon Offres-illégal du Discord. Chaque groupe a besoin d'un chef actif.
+- **Groupes à reprendre** : la liste est dans le salon Offres-Illégales du Discord. Chaque groupe a besoin d'un chef actif.
 - **Réputation** : tant que vous n'avez rien revendiqué, personne ne vous connaît en ville.
 - **Petits et grands** : un groupe pas encore validé craint un gang installé. Il ne lui parle pas d'égal à égal.
 - **Véhicules** : ils vont avec le style du groupe, et vous avez deux exemplaires au maximum du même modèle. Un groupe pas encore validé se déplace avec 5 véhicules au maximum.
